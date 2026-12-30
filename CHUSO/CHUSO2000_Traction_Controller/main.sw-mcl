@@ -132,7 +132,7 @@
   ],
   "instances": [
     {
-      "id": "n8",
+      "id": "prepared_traction_effort_calc",
       "type": "FUNC_NUM_8",
       "position": {
         "x": 7.5,
@@ -140,7 +140,7 @@
       }
     },
     {
-      "id": "n18",
+      "id": "catenary_current_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -1.25,
@@ -148,7 +148,7 @@
       }
     },
     {
-      "id": "n36",
+      "id": "prepared_brake_effort_calc",
       "type": "FUNC_NUM_3",
       "position": {
         "x": -2.5,
@@ -156,7 +156,7 @@
       }
     },
     {
-      "id": "n41",
+      "id": "bc_pressure_iir",
       "type": "FUNC_NUM_3",
       "position": {
         "x": -2.5,
@@ -164,7 +164,7 @@
       }
     },
     {
-      "id": "n76",
+      "id": "catenary_rated_voltage",
       "type": "CONST",
       "position": {
         "x": -3.75,
@@ -172,7 +172,7 @@
       }
     },
     {
-      "id": "n79",
+      "id": "catenary_voltage_mux",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -2.5,
@@ -180,7 +180,7 @@
       }
     },
     {
-      "id": "n80",
+      "id": "catenary_input_zero",
       "type": "THRESHOLD",
       "position": {
         "x": -2.5,
@@ -188,7 +188,7 @@
       }
     },
     {
-      "id": "n84",
+      "id": "catenary_power_calc",
       "type": "FUNC_NUM_3",
       "position": {
         "x": 0,
@@ -196,7 +196,7 @@
       }
     },
     {
-      "id": "n203",
+      "id": "power_notch_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -1.25,
@@ -204,7 +204,7 @@
       }
     },
     {
-      "id": "n204",
+      "id": "brake_command_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -1.25,
@@ -212,7 +212,7 @@
       }
     },
     {
-      "id": "n207",
+      "id": "motor_current_per_motor_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -1.25,
@@ -220,7 +220,7 @@
       }
     },
     {
-      "id": "n240",
+      "id": "traction_supply_voltage",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -1.25,
@@ -228,7 +228,7 @@
       }
     },
     {
-      "id": "n301",
+      "id": "bc_delta",
       "type": "DELTA",
       "position": {
         "x": -5,
@@ -236,7 +236,7 @@
       }
     },
     {
-      "id": "n303",
+      "id": "brake_sound_calc",
       "type": "FUNC_NUM_1",
       "position": {
         "x": -3.75,
@@ -244,7 +244,7 @@
       }
     },
     {
-      "id": "n305",
+      "id": "reverse_dir_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -6.25,
@@ -252,7 +252,7 @@
       }
     },
     {
-      "id": "n306",
+      "id": "const_reverse_dir",
       "type": "CONST",
       "position": {
         "x": -7.5,
@@ -260,7 +260,7 @@
       }
     },
     {
-      "id": "n307",
+      "id": "forward_dir_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -6.25,
@@ -268,7 +268,7 @@
       }
     },
     {
-      "id": "n308",
+      "id": "const_forward_dir",
       "type": "CONST",
       "position": {
         "x": -7.5,
@@ -276,7 +276,7 @@
       }
     },
     {
-      "id": "n310",
+      "id": "reverse_signal_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -7.5,
@@ -284,7 +284,7 @@
       }
     },
     {
-      "id": "n311",
+      "id": "forward_signal_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -7.5,
@@ -292,7 +292,7 @@
       }
     },
     {
-      "id": "n320",
+      "id": "direction_sum",
       "type": "ADD",
       "position": {
         "x": -5,
@@ -300,7 +300,7 @@
       }
     },
     {
-      "id": "n334",
+      "id": "emergency_brake_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -7.5,
@@ -308,7 +308,7 @@
       }
     },
     {
-      "id": "n342",
+      "id": "db_auto_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -7.5,
@@ -316,7 +316,7 @@
       }
     },
     {
-      "id": "n344",
+      "id": "db_auto_disabled",
       "type": "NOT",
       "position": {
         "x": -6.25,
@@ -324,7 +324,7 @@
       }
     },
     {
-      "id": "n349",
+      "id": "rs_status_output_write",
       "type": "COMPOSITE_WRITE_BOOLEAN",
       "position": {
         "x": 1.25,
@@ -332,7 +332,7 @@
       }
     },
     {
-      "id": "n352",
+      "id": "lua_watchdog_changed",
       "type": "XOR",
       "position": {
         "x": 1.25,
@@ -340,7 +340,7 @@
       }
     },
     {
-      "id": "n354",
+      "id": "lua_watchdog_delay",
       "type": "OR",
       "position": {
         "x": 0,
@@ -348,7 +348,7 @@
       }
     },
     {
-      "id": "n356",
+      "id": "motor_lua_fault_cap",
       "type": "CAPACITOR",
       "position": {
         "x": 3.75,
@@ -356,7 +356,7 @@
       }
     },
     {
-      "id": "n357",
+      "id": "lua_watchdog_stale",
       "type": "NOT",
       "position": {
         "x": 2.5,
@@ -364,7 +364,7 @@
       }
     },
     {
-      "id": "n358",
+      "id": "rs_status_num_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 1.25,
@@ -372,7 +372,7 @@
       }
     },
     {
-      "id": "n365",
+      "id": "fallback_select_or",
       "type": "OR",
       "position": {
         "x": 0,
@@ -380,7 +380,7 @@
       }
     },
     {
-      "id": "n366",
+      "id": "emergency_brake_hold_cap",
       "type": "CAPACITOR",
       "position": {
         "x": -1.25,
@@ -388,7 +388,7 @@
       }
     },
     {
-      "id": "n368",
+      "id": "traction_lua_bool_input",
       "type": "COMPOSITE_WRITE_BOOLEAN",
       "position": {
         "x": -2.5,
@@ -396,7 +396,7 @@
       }
     },
     {
-      "id": "n373",
+      "id": "cv_target_memory",
       "type": "MEMORY_REGISTER",
       "position": {
         "x": -3.75,
@@ -404,7 +404,7 @@
       }
     },
     {
-      "id": "n374",
+      "id": "cv_capture_armed_latch",
       "type": "SR_LATCH",
       "position": {
         "x": -8.75,
@@ -412,7 +412,7 @@
       }
     },
     {
-      "id": "n378",
+      "id": "brake_command_zero",
       "type": "THRESHOLD",
       "position": {
         "x": -11.25,
@@ -420,7 +420,7 @@
       }
     },
     {
-      "id": "n379",
+      "id": "brake_command_active",
       "type": "NOT",
       "position": {
         "x": -10,
@@ -428,7 +428,7 @@
       }
     },
     {
-      "id": "n380",
+      "id": "power_notch_p2",
       "type": "THRESHOLD",
       "position": {
         "x": -10,
@@ -436,7 +436,7 @@
       }
     },
     {
-      "id": "n382",
+      "id": "power_notch_p2_hold_rise",
       "type": "PULSE",
       "position": {
         "x": -7.5,
@@ -444,7 +444,7 @@
       }
     },
     {
-      "id": "n383",
+      "id": "vehicle_speed_abs",
       "type": "FUNC_NUM_1",
       "position": {
         "x": -7.5,
@@ -452,7 +452,7 @@
       }
     },
     {
-      "id": "n385",
+      "id": "cv_target_capture_trigger",
       "type": "AND",
       "position": {
         "x": -6.25,
@@ -460,7 +460,7 @@
       }
     },
     {
-      "id": "n386",
+      "id": "power_notch_zero",
       "type": "THRESHOLD",
       "position": {
         "x": -11.25,
@@ -468,7 +468,7 @@
       }
     },
     {
-      "id": "n387",
+      "id": "cv_capture_arm_cond",
       "type": "AND",
       "position": {
         "x": -10,
@@ -476,7 +476,7 @@
       }
     },
     {
-      "id": "n388",
+      "id": "cv_target_reset",
       "type": "OR",
       "position": {
         "x": -6.25,
@@ -484,7 +484,7 @@
       }
     },
     {
-      "id": "n389",
+      "id": "power_notch_not_p2",
       "type": "NOT",
       "position": {
         "x": -8.75,
@@ -492,7 +492,7 @@
       }
     },
     {
-      "id": "n390",
+      "id": "power_notch_p2_hold_cap",
       "type": "CAPACITOR",
       "position": {
         "x": -8.75,
@@ -500,7 +500,7 @@
       }
     },
     {
-      "id": "n391",
+      "id": "bc_pressure_kpa",
       "type": "FUNC_NUM_1",
       "position": {
         "x": 0,
@@ -508,7 +508,7 @@
       }
     },
     {
-      "id": "n408",
+      "id": "panta_front_lock_latch",
       "type": "SR_LATCH",
       "position": {
         "x": 8.75,
@@ -516,7 +516,7 @@
       }
     },
     {
-      "id": "n409",
+      "id": "panta_rear_lock_latch",
       "type": "SR_LATCH",
       "position": {
         "x": 8.75,
@@ -524,7 +524,7 @@
       }
     },
     {
-      "id": "n410",
+      "id": "panta_front_up_latch",
       "type": "SR_LATCH",
       "position": {
         "x": 11.25,
@@ -532,7 +532,7 @@
       }
     },
     {
-      "id": "n411",
+      "id": "panta_rear_up_latch",
       "type": "SR_LATCH",
       "position": {
         "x": 11.25,
@@ -540,7 +540,7 @@
       }
     },
     {
-      "id": "n412",
+      "id": "panta_front_raise_cond",
       "type": "AND",
       "position": {
         "x": 10,
@@ -548,7 +548,7 @@
       }
     },
     {
-      "id": "n413",
+      "id": "panta_any_up",
       "type": "OR",
       "position": {
         "x": 15.75,
@@ -556,7 +556,7 @@
       }
     },
     {
-      "id": "n416",
+      "id": "panta_rear_raise_cond",
       "type": "AND",
       "position": {
         "x": 10,
@@ -564,7 +564,7 @@
       }
     },
     {
-      "id": "n417",
+      "id": "panta_raise_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 10,
@@ -572,7 +572,7 @@
       }
     },
     {
-      "id": "n418",
+      "id": "panta_all_down_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 10,
@@ -580,7 +580,7 @@
       }
     },
     {
-      "id": "n419",
+      "id": "panta_front_lock_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 7.5,
@@ -588,7 +588,7 @@
       }
     },
     {
-      "id": "n420",
+      "id": "panta_front_unlock_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 7.5,
@@ -596,7 +596,7 @@
       }
     },
     {
-      "id": "n421",
+      "id": "panta_rear_lock_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 7.5,
@@ -604,7 +604,7 @@
       }
     },
     {
-      "id": "n423",
+      "id": "panta_rear_unlock_signal",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 7.5,
@@ -612,7 +612,7 @@
       }
     },
     {
-      "id": "n449",
+      "id": "momelink_id_match",
       "type": "THRESHOLD",
       "position": {
         "x": -5,
@@ -620,7 +620,7 @@
       }
     },
     {
-      "id": "n450",
+      "id": "momelink_id_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -5,
@@ -628,7 +628,7 @@
       }
     },
     {
-      "id": "n479",
+      "id": "high_accel_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -3.75,
@@ -636,7 +636,7 @@
       }
     },
     {
-      "id": "n485",
+      "id": "traction_ctrl_lua",
       "type": "LUA",
       "position": {
         "x": 1.25,
@@ -644,7 +644,7 @@
       }
     },
     {
-      "id": "n486",
+      "id": "traction_lua_input",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 0,
@@ -652,7 +652,7 @@
       }
     },
     {
-      "id": "n487",
+      "id": "traction_accel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 3.75,
@@ -660,7 +660,7 @@
       }
     },
     {
-      "id": "n488",
+      "id": "traction_result_sw",
       "type": "COMPOSITE_SWITCHBOX",
       "position": {
         "x": 2.5,
@@ -668,7 +668,7 @@
       }
     },
     {
-      "id": "n492",
+      "id": "bc_target_calc",
       "type": "FUNC_NUM_3",
       "position": {
         "x": -5,
@@ -676,7 +676,7 @@
       }
     },
     {
-      "id": "n493",
+      "id": "air_brake_decel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -8.75,
@@ -684,7 +684,7 @@
       }
     },
     {
-      "id": "n494",
+      "id": "air_brake_decel_positive",
       "type": "GREATER_THAN",
       "position": {
         "x": -8.75,
@@ -692,7 +692,7 @@
       }
     },
     {
-      "id": "n495",
+      "id": "brake_active_or",
       "type": "OR",
       "position": {
         "x": -7.5,
@@ -700,7 +700,7 @@
       }
     },
     {
-      "id": "n496",
+      "id": "electric_brake_active_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -8.75,
@@ -708,7 +708,7 @@
       }
     },
     {
-      "id": "n497",
+      "id": "bc_preload_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -6.25,
@@ -716,7 +716,7 @@
       }
     },
     {
-      "id": "n498",
+      "id": "bc_preload",
       "type": "CONST",
       "position": {
         "x": -7.5,
@@ -724,7 +724,7 @@
       }
     },
     {
-      "id": "n499",
+      "id": "momelink_gate_sw",
       "type": "COMPOSITE_SWITCHBOX",
       "position": {
         "x": -3.75,
@@ -732,7 +732,7 @@
       }
     },
     {
-      "id": "n502",
+      "id": "momelink_params_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 0,
@@ -740,7 +740,7 @@
       }
     },
     {
-      "id": "n503",
+      "id": "const_momelink_id",
       "type": "CONST",
       "position": {
         "x": -1.25,
@@ -748,7 +748,7 @@
       }
     },
     {
-      "id": "n504",
+      "id": "t_car_count",
       "type": "CONST",
       "position": {
         "x": -1.25,
@@ -756,7 +756,7 @@
       }
     },
     {
-      "id": "n505",
+      "id": "max_lack_brake",
       "type": "CONST",
       "position": {
         "x": -1.25,
@@ -764,7 +764,7 @@
       }
     },
     {
-      "id": "n506",
+      "id": "fallback_brake_decel_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -1.25,
@@ -772,7 +772,7 @@
       }
     },
     {
-      "id": "n507",
+      "id": "emergency_brake_decel",
       "type": "CONST",
       "position": {
         "x": -2.5,
@@ -780,7 +780,7 @@
       }
     },
     {
-      "id": "n508",
+      "id": "fallback_brake_decel_from_command",
       "type": "FUNC_NUM_1",
       "position": {
         "x": -2.5,
@@ -788,7 +788,7 @@
       }
     },
     {
-      "id": "n509",
+      "id": "eb_speed_current_memory",
       "type": "MEMORY_REGISTER",
       "position": {
         "x": 6.25,
@@ -796,7 +796,7 @@
       }
     },
     {
-      "id": "n510",
+      "id": "eb_speed_sample_blinker",
       "type": "BLINKER",
       "position": {
         "x": 3.75,
@@ -804,7 +804,7 @@
       }
     },
     {
-      "id": "n511",
+      "id": "eb_speed_sample_pulse",
       "type": "PULSE",
       "position": {
         "x": 5,
@@ -812,7 +812,7 @@
       }
     },
     {
-      "id": "n512",
+      "id": "emergency_brake_3s_cap",
       "type": "CAPACITOR",
       "position": {
         "x": 8.75,
@@ -820,7 +820,7 @@
       }
     },
     {
-      "id": "n513",
+      "id": "eb_speed_previous_memory",
       "type": "MEMORY_REGISTER",
       "position": {
         "x": 7.5,
@@ -828,7 +828,7 @@
       }
     },
     {
-      "id": "n514",
+      "id": "eb_speed_sample_delay",
       "type": "OR",
       "position": {
         "x": 6.25,
@@ -836,7 +836,7 @@
       }
     },
     {
-      "id": "n515",
+      "id": "eb_speed_increasing",
       "type": "GREATER_THAN",
       "position": {
         "x": 7.5,
@@ -844,7 +844,7 @@
       }
     },
     {
-      "id": "n516",
+      "id": "eb_speed_increase_hold",
       "type": "CAPACITOR",
       "position": {
         "x": 8.75,
@@ -852,7 +852,7 @@
       }
     },
     {
-      "id": "n517",
+      "id": "prepared_traction_cutout_set",
       "type": "AND",
       "position": {
         "x": 10,
@@ -860,7 +860,7 @@
       }
     },
     {
-      "id": "n518",
+      "id": "prepared_traction_scale_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": 8.75,
@@ -868,7 +868,7 @@
       }
     },
     {
-      "id": "n519",
+      "id": "const_one",
       "type": "CONST",
       "position": {
         "x": 7.5,
@@ -876,7 +876,7 @@
       }
     },
     {
-      "id": "n523",
+      "id": "prepared_traction_cutout_latch",
       "type": "SR_LATCH",
       "position": {
         "x": 10,
@@ -884,7 +884,7 @@
       }
     },
     {
-      "id": "n524",
+      "id": "emergency_brake_release_pulse",
       "type": "PULSE",
       "position": {
         "x": 8.75,
@@ -892,7 +892,7 @@
       }
     },
     {
-      "id": "n525",
+      "id": "eb_speed_abs_sample",
       "type": "ABS",
       "position": {
         "x": 5,
@@ -900,7 +900,7 @@
       }
     },
     {
-      "id": "n526",
+      "id": "motor_current_total",
       "type": "FUNC_NUM_1",
       "position": {
         "x": 0,
@@ -908,7 +908,7 @@
       }
     },
     {
-      "id": "n527",
+      "id": "panta_front_height_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": 13.75,
@@ -916,7 +916,7 @@
       }
     },
     {
-      "id": "n531",
+      "id": "panta_raised_height",
       "type": "CONST",
       "position": {
         "x": 12.5,
@@ -924,7 +924,7 @@
       }
     },
     {
-      "id": "n532",
+      "id": "panta_lowered_height",
       "type": "CONST",
       "position": {
         "x": 12.5,
@@ -932,7 +932,7 @@
       }
     },
     {
-      "id": "n533",
+      "id": "panta_rear_height_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": 13.75,
@@ -940,7 +940,7 @@
       }
     },
     {
-      "id": "n536",
+      "id": "panta_front_up_m_car",
       "type": "AND",
       "position": {
         "x": 12.5,
@@ -948,7 +948,7 @@
       }
     },
     {
-      "id": "n537",
+      "id": "panta_rear_up_m_car",
       "type": "AND",
       "position": {
         "x": 12.5,
@@ -956,7 +956,7 @@
       }
     },
     {
-      "id": "n540",
+      "id": "inertia_coeff_a_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 6.25,
@@ -964,7 +964,7 @@
       }
     },
     {
-      "id": "n541",
+      "id": "inertia_coeff_b_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 6.25,
@@ -972,7 +972,7 @@
       }
     },
     {
-      "id": "n543",
+      "id": "inertia_coeff_c_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 6.25,
@@ -980,7 +980,7 @@
       }
     },
     {
-      "id": "n544",
+      "id": "inertia_coeff_d_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -2.5,
@@ -988,7 +988,7 @@
       }
     },
     {
-      "id": "n545",
+      "id": "is_motor_car_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -3.75,
@@ -996,7 +996,7 @@
       }
     },
     {
-      "id": "n556",
+      "id": "emergency_bc_min_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -3.75,
@@ -1004,7 +1004,7 @@
       }
     },
     {
-      "id": "n557",
+      "id": "emergency_bc_min_cond",
       "type": "AND",
       "position": {
         "x": -5,
@@ -1012,7 +1012,7 @@
       }
     },
     {
-      "id": "n558",
+      "id": "emergency_bc_min",
       "type": "CONST",
       "position": {
         "x": -6.25,
@@ -1020,7 +1020,7 @@
       }
     },
     {
-      "id": "n560",
+      "id": "bc_below_emergency_min",
       "type": "LESS_THAN",
       "position": {
         "x": -6.25,
@@ -1028,7 +1028,7 @@
       }
     },
     {
-      "id": "n569",
+      "id": "catenary_voltage_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 0,
@@ -1036,7 +1036,7 @@
       }
     },
     {
-      "id": "n572",
+      "id": "momelink_select_sw",
       "type": "COMPOSITE_SWITCHBOX",
       "position": {
         "x": -2.5,
@@ -1044,7 +1044,7 @@
       }
     },
     {
-      "id": "n574",
+      "id": "fallback_composite_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 0,
@@ -1052,7 +1052,7 @@
       }
     },
     {
-      "id": "n575",
+      "id": "unused_and",
       "type": "AND",
       "position": {
         "x": 4.5,
@@ -1060,7 +1060,7 @@
       }
     },
     {
-      "id": "n576",
+      "id": "voltage_composite_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -3.75,
@@ -1068,7 +1068,7 @@
       }
     },
     {
-      "id": "n577",
+      "id": "panta_front_lock_m_car",
       "type": "AND",
       "position": {
         "x": 8.75,
@@ -1076,7 +1076,7 @@
       }
     },
     {
-      "id": "n578",
+      "id": "panta_rear_lock_m_car",
       "type": "AND",
       "position": {
         "x": 8.75,
@@ -1084,7 +1084,7 @@
       }
     },
     {
-      "id": "n581",
+      "id": "momelink_id_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 0,
@@ -1092,7 +1092,7 @@
       }
     },
     {
-      "id": "n582",
+      "id": "momelink_output_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": 3.75,
@@ -1100,7 +1100,7 @@
       }
     },
     {
-      "id": "n583",
+      "id": "friction_brake_decel",
       "type": "FUNC_NUM_1",
       "position": {
         "x": -1.25,
@@ -1108,7 +1108,7 @@
       }
     },
     {
-      "id": "n587",
+      "id": "vehicle_speed_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -1.25,
@@ -1116,7 +1116,7 @@
       }
     },
     {
-      "id": "n589",
+      "id": "effective_bc_sw",
       "type": "NUM_SWITCHBOX",
       "position": {
         "x": -5,
@@ -1124,7 +1124,7 @@
       }
     },
     {
-      "id": "n590",
+      "id": "bc_mode_property",
       "type": "PROPERTY_TOGGLE",
       "position": {
         "x": -6.25,
