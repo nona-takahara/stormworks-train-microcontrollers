@@ -90,7 +90,9 @@
 
 押し続けの繰り返しは、0.3 秒押し続けた後、0.1 秒周期で出す（`CAPACITOR` と `BLINKER`）。
 
-`COUNTER` の指定は `min=4, max=-7, clamp=on` で、大小が逆である。範囲は -7〜+4 と読むが、`min` が `max` より大きいときの `clamp` の挙動は storm-mcl に記録がない `[unconfirmed]`。この指定は、取り込み元の `CHUSO2000_Cab_Controller_IV.xml`（6/16 更新）にある値のとおりである。ゲーム内の `CHUSO2000_Cab_Controller_V.xml`（7/11 更新）のハンドルの `COUNTER` は `min=-4, max=7` で、取り込み元と違う。
+`COUNTER` の指定は `min=-7, max=4, clamp=on` で、範囲は -7〜+4（ブレーキ 7 段、力行 4 段）である。非常位置の -8 は、`COUNTER` の外で出す。
+
+この値は、後段の使い方に合わせている。ブレーキは -7 で最大（31）になり、`Main Handle Angle` は -8 と +4 が対称（±0.24）になる。ゲーム内の `CHUSO2000_Cab_Controller_V.xml`（7/11 更新）のハンドルの `COUNTER` は `min=-4, max=7` と記録されていて、この指定とは違う。
 
 ハンドルの出力値（`handle_notch_sw`）は、`not_q` が true のとき -8、false のとき `handle_notch` である。
 
@@ -99,7 +101,7 @@
 | `Main Handle Angle` | `Handle Output Type` が `Angle` のとき `(-x - 2) / 25`、`TETSUDAN MOD` のとき `x`（`x` は `handle_notch_sw`） |
 | `Main Handle Sound` | `handle_notch_sw` の変化が 0 の間 true、変化した tick だけ false の信号を `TOGGLE` に入れた値。`TOGGLE` は入力の立ち上がりで反転する `[unconfirmed]`ので、ノッチが変わるたびに 1 回反転する `[inferred]` |
 
-`control_handle.sw-net` は、ハンドルまわりを取り出したモジュールで、`main.sw-net` からは使っていない。このモジュールは `COUNTER` を `min=-4, max=7` としていて、`main.sw-net` と逆である（コメントに「ミス？」とある）。
+`control_handle.sw-net` は、ハンドルまわりを取り出したモジュールで、`main.sw-net` からは使っていない。このモジュールは `COUNTER` を `min=-4, max=7` としていて、`main.sw-net` と違う（コメントに「ミス？」とある）。
 
 ### 逆転器
 

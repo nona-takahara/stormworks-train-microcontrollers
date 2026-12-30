@@ -83,7 +83,7 @@ module main
   inst BOOL_FUNC_4 notch_up_func (expression="(x|y|z)&w")
     : x=seat_ws_power_repeat, y=seat_ws_power_rise, z=neutral_step_neg, w=handle_emergency_n
     -> out=notch_up
-  inst COUNTER handle_notch (reset_value=0, increment=1, min=4, max=-7, m=1)
+  inst COUNTER handle_notch (reset_value=0, increment=1, min=-7, max=4, m=1)
     : down=notch_down, reset=notch_reset, up=notch_up -> out=notch
   inst CONST const_notch_disengaged (value=-8) : -> value=emergency_notch
   inst NUM_SWITCHBOX handle_notch_sw
