@@ -15,14 +15,6 @@
 - 分からないこと: 1 と 2 が、それぞれどの保安装置か。画面で見える図形が何を示すか。画面で確かめる必要がある。
 - 回答:
 
-### `to NITS` の B5 は常に false でよいか
-
-- 対象: `CHUSO2000_Signal_Gateway`
-- 状況: NITS バスへ出す `to NITS` の B5 は、`CONST_BOOL`（常時 ON）を `NOT` した値、つまり常に false である。B5 に対応する信号源は、どこにもつながっていない。ノード名は `to_nits_reserved_bit_fixed_value`（予約ビットを固定値にしたもの）である。
-- 分からないこと: NITS の仕様で B5 が何を表すか。常に false のままでよいか。
-- 選択肢: 予約ビットなので、false のままでよい／何かをつなぐ予定がある。
-- 回答:
-
 ### `CHUSO1800_Traction_Controller_main_renamed.sw-net` の扱い
 
 - 状況: 利用者の回答は「`rename-and-sort` スキルの残骸なので消してよい」だった。ただし、`CHUSO1800_Traction_Controller/SPEC.md` は、このファイルのノード名（`catenary_input_zero` など）で書いてある。`main.sw-net` は古いノード名で、この名前を持たない。消すと、SPEC が指すノード名が、どのファイルにも無くなる。

@@ -122,6 +122,8 @@ CHUSO Series 2000 で使用されるすべてのコンポジット信号の定�
 
 自分より前の車両の情報が小さい番号のチャンネル (1–15) に並ぶ。自分より後の車両の情報が大きい番号のチャンネル (31–17) に並ぶ。自車情報は ch16。コモンライン情報は ch32。
 
+チャンネルの割付は、NITS Simple Bridge の `Simple IF RX` と同じである。広義の 2000 系列でも、Simple IF はこの割付にそろえる（利用者の決定。2026-12-30）。`Extended Commands RX` は 2000 系独自のままで、そろえない。B31 と B32 は使わない。
+
 | ch | 型 | 信号名 | 備考 |
 |----|-----|--------|------|
 | B1 | bool | 非常ブレーキ | |
@@ -129,16 +131,16 @@ CHUSO Series 2000 で使用されるすべてのコンポジット信号の定�
 | B3 | bool | 故障 | |
 | B4 | bool | A側開扉ならON（1両でも開扉ならON） | |
 | B5 | bool | B側開扉ならON（1両でも開扉ならON） | |
-| B6 | bool | パン上げ | |
-| B7 | bool | パン下げ | |
-| B8 | bool | エンジン始動 | |
-| B9 | bool | エンジン停止 | |
-| B10 | bool | バッテリ起動 | |
-| B11 | bool | バッテリ停止 | |
-| B12 | bool | 0x41の情報更新 | |
-| B13 | bool | ID移行阻止を送信（0x47） | |
-| B14 | bool | ID移行阻止を受信（0x47） | |
-| B15 | bool | ウォッチドッグ | |
+| B6 | bool | ID移行阻止を送信（0x47） | 自車と違う、0 以外の ID を受けた |
+| B7 | bool | ID移行阻止を受信（0x47） | 自車と違う ID を受けた（0 を含む） |
+| B8 | bool | ID移行（0x47） | 自車と同じ ID を受けた |
+| B9 | bool | 0x41–43 を受信した | |
+| B10 | bool | パン上げ | |
+| B11 | bool | パン下げ | |
+| B12 | bool | エンジン始動 | |
+| B13 | bool | エンジン停止 | |
+| B14 | bool | バッテリ起動 | |
+| B15 | bool | バッテリ停止 | |
 | B16 | bool | 前進 | |
 | B17 | bool | 後退 | |
 | B18 | bool | ダイナミックブレーキ自動 | |
@@ -154,13 +156,11 @@ CHUSO Series 2000 で使用されるすべてのコンポジット信号の定�
 | B28 | bool | 扉A閉扉操作 | Type 3 では不使用 |
 | B29 | bool | 扉B開扉操作 | Type 3 では不使用 |
 | B30 | bool | 扉B閉扉操作 | Type 3 では不使用 |
-| B31 | bool | ID移行（0x47） | |
-| B32 | bool | 0x41–43共通情報 B1–B4 の更新 | |
 | N1 | number | ブレーキ [0–31] | |
 | N2 | number | 力行 [0–7] | |
 | N3 | number | ダイナミックブレーキ [0–3] | |
 | N4 | number | 前側両数 | |
-| N5 | number | 前側両数 | |
+| N5 | number | 後側両数 | |
 | N6 | number | 合計両数 | |
 
 ---
@@ -248,7 +248,7 @@ Onecar_Control が前後の入力から出力を作る方法を、下表に示�
 | N6 | number | NITS情報 | F の N6 と B の N6 を FIFO（`n200.lua`）に通した値 |
 | N7 | number | packed bool（N7 内 B1–B15） | F と B のビットを OR（一部は入れ替え） |
 
-B6 と B7 は、Control Commands TX の B6、B7（前後選択の前、後）と同じ意味と読む `[inferred]`。B8 は、Control Commands TX の「単行 前後選択正常」と同じ意味である（verified。利用者の回答）。「前方マスタ」「後方マスタ」と「ゲート後」は、`CHUSO2000_Onecar_Control/SPEC.md` の「有効側の判定」にある。
+B6 と B7 は、Control Commands TX の B6、B7（前後選択の前、後）と同じ意味と読む `[inferred]`。B8 は、Control Commands TX の「単行 前後選択正常」と同じ意味である（verified。利用者の回答）。Signal Gateway は、CC3 の B8 を `to NITS` の B5（NITS Line Node の `Control Input` の B5「単行 前後選択成立」）へ渡す。「前方マスタ」「後方マスタ」と「ゲート後」は、`CHUSO2000_Onecar_Control/SPEC.md` の「有効側の判定」にある。
 
 ---
 

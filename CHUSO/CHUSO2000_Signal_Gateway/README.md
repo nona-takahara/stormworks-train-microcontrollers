@@ -63,13 +63,16 @@ RX・Extended Commands RX・Rolling Stock Settings/Status の各コンポジッ�
 
 `nits_tx_encoder_lua`（`n440.lua`）・`nits_rx_decoder_lua`（`n466.lua`）は
 [`../../NITS_Simple_Bridge/`](../../NITS_Simple_Bridge/)と同名のスクリプトを
-使うが、チャンネル割付は独立している（`NITS_Simple_Bridge/SPEC.md`をそのまま
-本機に適用できない）。ウォッチドッグ回路（6.）の仕組み自体は
+使う。`n466.lua`は同じ内容で、`Simple IF RX`のチャンネル割付も同じである。
+片方を直すときは、もう片方も直す。`n440.lua`の入力の割付は独立している
+（`NITS_Simple_Bridge/SPEC.md`のTX側の説明を、そのまま本機に適用できない）。ウォッチドッグ回路（6.）の仕組み自体は
 [`../../NITS_Simple_Bridge/SPEC.md`](../../NITS_Simple_Bridge/SPEC.md)
 「2. NITS TXフレーム生成」に解析済みの説明がある。
 
 ## 実装状況と方針
 
+- `Simple IF RX` は、NITS Simple Bridge とチャンネル割付をそろえる（利用者の決定。2026-12-30）。以前は B6〜B15、B31、B32 が独自の割付だった。`Extended Commands RX` は独自のままにする。
+- `to NITS` の B5 には、CC3 の B8（単行 前後選択正常）を渡す。NITS Simple Bridge が `Simple IF TX` の B8 を渡すのと同じである。以前は常に false だった。Cab Controller V は B8 を出さないので、Onecar Control のない車両では false のままである。
 - `siv_permission_latch` の許可と禁止の判定は、未実装である。「SIV/MG 起動中・停止中」のステータスビットを流用しているのは暫定である。
 - `cc3_front_id_tx_flag_read`（CC3 B32）は、NITS Simple Bridge で使われているので、維持する。
 - `cross_seat_shio_hou_remote_read` と `cross_seat_su_hou_remote_read` の読みは、`shio_hou`、`su_hou` と切る。完全な地名ではないためである。名前は付け替えた。
