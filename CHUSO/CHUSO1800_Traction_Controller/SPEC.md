@@ -28,14 +28,18 @@
 
 ### 2つの`.sw-net`の関係
 
-このディレクトリには、結線が同じと思われる`.sw-net`が2つある（同じことは確かめていない `[unconfirmed]`）。
+このディレクトリには`.sw-net`が2つある。ポート名の綴りをそろえて`storm-mcl compare-dsl`にかけると、ノード194個は対応するが、次の違いが残る（2026-12-30に確認）。同じ内容ではない。
+
+- `THRESHOLD`6個の`max`が、`main.sw-net`では1、改名版では0である。
+- `PROPERTY_TOGGLE`2個のラベルが違う。
+- Luaノードの`script_ref`が違う。
 
 | ファイル | 位置づけ |
 |---|---|
 | `main.sw-net` | `project.json`が指すファイル。ノード名が古い。ポート名は`Phyics Sensor [+Z is front]`（綴りの誤り）で、Luaノードの`script_ref`は存在しない`scripts/current_sim.lua`を指す |
 | `CHUSO1800_Traction_Controller_main_renamed.sw-net` | 本書が説明するファイル。ノード名を役割に合わせて付け直してある |
 
-`storm-mcl compare-dsl`は、ノード名とポート名が違うため、そのままでは両者を一致と判定しない。どちらを正本にするかは`OPEN_QUESTIONS.md`にある。
+どちらを正本にするかは`OPEN_QUESTIONS.md`にある。
 
 ## 3. 外部入出力
 

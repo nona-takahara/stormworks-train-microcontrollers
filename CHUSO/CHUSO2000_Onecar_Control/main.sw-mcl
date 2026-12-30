@@ -51,7 +51,7 @@
   ],
   "instances": [
     {
-      "id": "n13",
+      "id": "num_cmd_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -1.75,
@@ -59,7 +59,7 @@
       }
     },
     {
-      "id": "n14",
+      "id": "front_cmd_gate_sw",
       "type": "COMPOSITE_SWITCHBOX",
       "position": {
         "x": -5.5,
@@ -67,7 +67,7 @@
       }
     },
     {
-      "id": "n15",
+      "id": "back_cmd_gate_sw",
       "type": "COMPOSITE_SWITCHBOX",
       "position": {
         "x": -5.5,
@@ -75,7 +75,7 @@
       }
     },
     {
-      "id": "n16",
+      "id": "back_active_flag_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -8,
@@ -83,7 +83,7 @@
       }
     },
     {
-      "id": "n17",
+      "id": "front_active_flag_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -8,
@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "n18",
+      "id": "back_inactive_not",
       "type": "NOT",
       "position": {
         "x": -8,
@@ -99,7 +99,7 @@
       }
     },
     {
-      "id": "n19",
+      "id": "front_inactive_not",
       "type": "NOT",
       "position": {
         "x": -8,
@@ -107,7 +107,7 @@
       }
     },
     {
-      "id": "n20",
+      "id": "front_master_gate",
       "type": "AND",
       "position": {
         "x": -6.75,
@@ -115,7 +115,7 @@
       }
     },
     {
-      "id": "n21",
+      "id": "back_master_gate",
       "type": "AND",
       "position": {
         "x": -6.75,
@@ -123,7 +123,7 @@
       }
     },
     {
-      "id": "n22",
+      "id": "front_ch1_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -131,7 +131,7 @@
       }
     },
     {
-      "id": "n23",
+      "id": "back_ch1_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -139,7 +139,7 @@
       }
     },
     {
-      "id": "n24",
+      "id": "front_ch2_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -147,7 +147,7 @@
       }
     },
     {
-      "id": "n25",
+      "id": "back_ch2_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -155,7 +155,7 @@
       }
     },
     {
-      "id": "n26",
+      "id": "back_ch3_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -163,7 +163,7 @@
       }
     },
     {
-      "id": "n27",
+      "id": "front_ch3_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -171,7 +171,7 @@
       }
     },
     {
-      "id": "n28",
+      "id": "front_ch4_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -3,
@@ -179,7 +179,7 @@
       }
     },
     {
-      "id": "n29",
+      "id": "front_ch5_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -3,
@@ -187,7 +187,7 @@
       }
     },
     {
-      "id": "n30",
+      "id": "front_ch6_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -10.5,
@@ -195,7 +195,7 @@
       }
     },
     {
-      "id": "n31",
+      "id": "back_ch6_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -10.5,
@@ -203,7 +203,7 @@
       }
     },
     {
-      "id": "n32",
+      "id": "ch1_num_sum",
       "type": "ADD",
       "position": {
         "x": -3,
@@ -211,7 +211,7 @@
       }
     },
     {
-      "id": "n33",
+      "id": "ch2_num_sum",
       "type": "ADD",
       "position": {
         "x": -3,
@@ -219,7 +219,7 @@
       }
     },
     {
-      "id": "n34",
+      "id": "ch3_num_sum",
       "type": "ADD",
       "position": {
         "x": -3,
@@ -227,7 +227,7 @@
       }
     },
     {
-      "id": "n36",
+      "id": "front_packed_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -235,7 +235,7 @@
       }
     },
     {
-      "id": "n37",
+      "id": "back_packed_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4.25,
@@ -243,7 +243,7 @@
       }
     },
     {
-      "id": "n39",
+      "id": "front_packed_composite",
       "type": "NUMBER_TO_COMPOSITE",
       "position": {
         "x": -3,
@@ -251,7 +251,7 @@
       }
     },
     {
-      "id": "n40",
+      "id": "back_packed_composite",
       "type": "NUMBER_TO_COMPOSITE",
       "position": {
         "x": -3,
@@ -259,7 +259,7 @@
       }
     },
     {
-      "id": "n41",
+      "id": "front_packed_bit1_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -267,7 +267,7 @@
       }
     },
     {
-      "id": "n42",
+      "id": "back_packed_bit1_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "n43",
+      "id": "packed_bit1_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -283,7 +283,7 @@
       }
     },
     {
-      "id": "n44",
+      "id": "packed_bits_bool_composite_write",
       "type": "COMPOSITE_WRITE_BOOLEAN",
       "position": {
         "x": 4.25,
@@ -291,7 +291,7 @@
       }
     },
     {
-      "id": "n45",
+      "id": "packed_bits_num",
       "type": "COMPOSITE_TO_NUMBER",
       "position": {
         "x": 5.5,
@@ -299,7 +299,7 @@
       }
     },
     {
-      "id": "n46",
+      "id": "front_packed_bit2_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -307,7 +307,7 @@
       }
     },
     {
-      "id": "n47",
+      "id": "back_packed_bit2_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -315,7 +315,7 @@
       }
     },
     {
-      "id": "n48",
+      "id": "packed_bit2_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -323,7 +323,7 @@
       }
     },
     {
-      "id": "n49",
+      "id": "front_packed_bit3_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -331,7 +331,7 @@
       }
     },
     {
-      "id": "n50",
+      "id": "back_packed_bit4_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -339,7 +339,7 @@
       }
     },
     {
-      "id": "n51",
+      "id": "packed_bit3_4_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -347,7 +347,7 @@
       }
     },
     {
-      "id": "n52",
+      "id": "front_packed_bit4_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -355,7 +355,7 @@
       }
     },
     {
-      "id": "n53",
+      "id": "back_packed_bit3_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -363,7 +363,7 @@
       }
     },
     {
-      "id": "n54",
+      "id": "packed_bit4_3_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -371,7 +371,7 @@
       }
     },
     {
-      "id": "n55",
+      "id": "front_packed_bit5_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -379,7 +379,7 @@
       }
     },
     {
-      "id": "n56",
+      "id": "back_packed_bit5_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -387,7 +387,7 @@
       }
     },
     {
-      "id": "n57",
+      "id": "packed_bit5_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -395,7 +395,7 @@
       }
     },
     {
-      "id": "n58",
+      "id": "front_packed_bit6_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -403,7 +403,7 @@
       }
     },
     {
-      "id": "n59",
+      "id": "back_packed_bit6_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -411,7 +411,7 @@
       }
     },
     {
-      "id": "n60",
+      "id": "packed_bit6_or",
       "type": "OR",
       "position": {
         "x": -0.5,
@@ -419,7 +419,7 @@
       }
     },
     {
-      "id": "n61",
+      "id": "front_packed_bit8_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -427,7 +427,7 @@
       }
     },
     {
-      "id": "n62",
+      "id": "back_packed_bit8_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -435,7 +435,7 @@
       }
     },
     {
-      "id": "n63",
+      "id": "packed_bit8_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -443,7 +443,7 @@
       }
     },
     {
-      "id": "n64",
+      "id": "front_packed_bit7_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -451,7 +451,7 @@
       }
     },
     {
-      "id": "n65",
+      "id": "back_packed_bit7_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -459,7 +459,7 @@
       }
     },
     {
-      "id": "n66",
+      "id": "front_packed_bit10_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -467,7 +467,7 @@
       }
     },
     {
-      "id": "n67",
+      "id": "back_packed_bit11_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -475,7 +475,7 @@
       }
     },
     {
-      "id": "n68",
+      "id": "packed_bit10_11_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -483,7 +483,7 @@
       }
     },
     {
-      "id": "n69",
+      "id": "front_packed_bit11_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -491,7 +491,7 @@
       }
     },
     {
-      "id": "n70",
+      "id": "back_packed_bit10_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -499,7 +499,7 @@
       }
     },
     {
-      "id": "n71",
+      "id": "packed_bit11_10_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -507,7 +507,7 @@
       }
     },
     {
-      "id": "n72",
+      "id": "front_packed_bit12_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -515,7 +515,7 @@
       }
     },
     {
-      "id": "n73",
+      "id": "back_packed_bit13_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -523,7 +523,7 @@
       }
     },
     {
-      "id": "n74",
+      "id": "packed_bit12_13_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -531,7 +531,7 @@
       }
     },
     {
-      "id": "n75",
+      "id": "front_packed_bit13_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -539,7 +539,7 @@
       }
     },
     {
-      "id": "n76",
+      "id": "back_packed_bit12_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -547,7 +547,7 @@
       }
     },
     {
-      "id": "n77",
+      "id": "packed_bit13_12_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -555,7 +555,7 @@
       }
     },
     {
-      "id": "n78",
+      "id": "front_packed_bit14_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -563,7 +563,7 @@
       }
     },
     {
-      "id": "n79",
+      "id": "back_packed_bit14_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -571,7 +571,7 @@
       }
     },
     {
-      "id": "n80",
+      "id": "packed_bit14_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -579,7 +579,7 @@
       }
     },
     {
-      "id": "n81",
+      "id": "front_packed_bit15_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -587,7 +587,7 @@
       }
     },
     {
-      "id": "n82",
+      "id": "back_packed_bit15_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 0.75,
@@ -595,7 +595,7 @@
       }
     },
     {
-      "id": "n83",
+      "id": "packed_bit15_or",
       "type": "OR",
       "position": {
         "x": 2,
@@ -603,7 +603,7 @@
       }
     },
     {
-      "id": "n84",
+      "id": "bool_cmd_write",
       "type": "COMPOSITE_WRITE_BOOLEAN",
       "position": {
         "x": -1.75,
@@ -611,7 +611,7 @@
       }
     },
     {
-      "id": "n85",
+      "id": "front_ch1_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -619,7 +619,7 @@
       }
     },
     {
-      "id": "n86",
+      "id": "back_ch1_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -627,7 +627,7 @@
       }
     },
     {
-      "id": "n87",
+      "id": "ch1_bool_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -635,7 +635,7 @@
       }
     },
     {
-      "id": "n88",
+      "id": "front_ch2_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -643,7 +643,7 @@
       }
     },
     {
-      "id": "n89",
+      "id": "back_ch2_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -651,7 +651,7 @@
       }
     },
     {
-      "id": "n90",
+      "id": "ch2_bool_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -659,7 +659,7 @@
       }
     },
     {
-      "id": "n91",
+      "id": "front_ch3_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -667,7 +667,7 @@
       }
     },
     {
-      "id": "n92",
+      "id": "back_ch3_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -675,7 +675,7 @@
       }
     },
     {
-      "id": "n93",
+      "id": "ch3_bool_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -683,7 +683,7 @@
       }
     },
     {
-      "id": "n94",
+      "id": "front_ch4_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -691,7 +691,7 @@
       }
     },
     {
-      "id": "n95",
+      "id": "back_ch5_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -699,7 +699,7 @@
       }
     },
     {
-      "id": "n96",
+      "id": "ch4_5_crossed_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -707,7 +707,7 @@
       }
     },
     {
-      "id": "n97",
+      "id": "front_ch5_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -715,7 +715,7 @@
       }
     },
     {
-      "id": "n98",
+      "id": "back_ch4_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -723,7 +723,7 @@
       }
     },
     {
-      "id": "n99",
+      "id": "ch5_4_crossed_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -731,7 +731,7 @@
       }
     },
     {
-      "id": "n100",
+      "id": "either_active_or",
       "type": "OR",
       "position": {
         "x": -11.75,
@@ -739,7 +739,7 @@
       }
     },
     {
-      "id": "n101",
+      "id": "front_ch7_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -8,
@@ -747,7 +747,7 @@
       }
     },
     {
-      "id": "n102",
+      "id": "back_ch7_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -8,
@@ -755,7 +755,7 @@
       }
     },
     {
-      "id": "n103",
+      "id": "ch7_bool_or",
       "type": "OR",
       "position": {
         "x": -11.75,
@@ -763,7 +763,7 @@
       }
     },
     {
-      "id": "n104",
+      "id": "front_active_back_ch7_and",
       "type": "AND",
       "position": {
         "x": -11.75,
@@ -771,7 +771,7 @@
       }
     },
     {
-      "id": "n105",
+      "id": "slave_ch7_and",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -779,7 +779,7 @@
       }
     },
     {
-      "id": "n106",
+      "id": "back_active_front_ch7_and",
       "type": "AND",
       "position": {
         "x": -11.75,
@@ -787,7 +787,7 @@
       }
     },
     {
-      "id": "n107",
+      "id": "front_ch9_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -795,7 +795,7 @@
       }
     },
     {
-      "id": "n108",
+      "id": "back_ch9_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -11.75,
@@ -803,7 +803,7 @@
       }
     },
     {
-      "id": "n109",
+      "id": "ch9_bool_or",
       "type": "OR",
       "position": {
         "x": -10.5,
@@ -811,7 +811,7 @@
       }
     },
     {
-      "id": "n110",
+      "id": "front_ch10_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -819,7 +819,7 @@
       }
     },
     {
-      "id": "n111",
+      "id": "back_ch10_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -827,7 +827,7 @@
       }
     },
     {
-      "id": "n112",
+      "id": "ch10_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -835,7 +835,7 @@
       }
     },
     {
-      "id": "n113",
+      "id": "front_ch11_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -843,7 +843,7 @@
       }
     },
     {
-      "id": "n114",
+      "id": "back_ch11_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -851,7 +851,7 @@
       }
     },
     {
-      "id": "n115",
+      "id": "ch11_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -859,7 +859,7 @@
       }
     },
     {
-      "id": "n116",
+      "id": "front_ch12_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -867,7 +867,7 @@
       }
     },
     {
-      "id": "n117",
+      "id": "back_ch12_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -875,7 +875,7 @@
       }
     },
     {
-      "id": "n118",
+      "id": "ch12_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -883,7 +883,7 @@
       }
     },
     {
-      "id": "n119",
+      "id": "front_ch13_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -891,7 +891,7 @@
       }
     },
     {
-      "id": "n120",
+      "id": "back_ch13_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -899,7 +899,7 @@
       }
     },
     {
-      "id": "n121",
+      "id": "ch13_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -907,7 +907,7 @@
       }
     },
     {
-      "id": "n122",
+      "id": "front_ch14_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -915,7 +915,7 @@
       }
     },
     {
-      "id": "n123",
+      "id": "back_ch14_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -923,7 +923,7 @@
       }
     },
     {
-      "id": "n124",
+      "id": "ch14_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -931,7 +931,7 @@
       }
     },
     {
-      "id": "n125",
+      "id": "front_ch15_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -939,7 +939,7 @@
       }
     },
     {
-      "id": "n126",
+      "id": "back_ch15_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -947,7 +947,7 @@
       }
     },
     {
-      "id": "n127",
+      "id": "ch15_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -955,7 +955,7 @@
       }
     },
     {
-      "id": "n128",
+      "id": "front_ch16_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -963,7 +963,7 @@
       }
     },
     {
-      "id": "n129",
+      "id": "back_ch17_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -971,7 +971,7 @@
       }
     },
     {
-      "id": "n130",
+      "id": "ch16_17_crossed_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -979,7 +979,7 @@
       }
     },
     {
-      "id": "n131",
+      "id": "front_ch17_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -987,7 +987,7 @@
       }
     },
     {
-      "id": "n132",
+      "id": "back_ch16_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -995,7 +995,7 @@
       }
     },
     {
-      "id": "n133",
+      "id": "ch17_16_crossed_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -1003,7 +1003,7 @@
       }
     },
     {
-      "id": "n134",
+      "id": "front_ch18_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -1011,7 +1011,7 @@
       }
     },
     {
-      "id": "n135",
+      "id": "back_ch18_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -1019,7 +1019,7 @@
       }
     },
     {
-      "id": "n140",
+      "id": "ch18_both_and",
       "type": "AND",
       "position": {
         "x": -8,
@@ -1027,7 +1027,7 @@
       }
     },
     {
-      "id": "n141",
+      "id": "front_ch19_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -1035,7 +1035,7 @@
       }
     },
     {
-      "id": "n142",
+      "id": "back_ch19_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -9.25,
@@ -1043,7 +1043,7 @@
       }
     },
     {
-      "id": "n143",
+      "id": "ch19_bool_or",
       "type": "OR",
       "position": {
         "x": -8,
@@ -1051,7 +1051,7 @@
       }
     },
     {
-      "id": "n144",
+      "id": "front_ch20_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1059,7 +1059,7 @@
       }
     },
     {
-      "id": "n145",
+      "id": "back_ch20_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1067,7 +1067,7 @@
       }
     },
     {
-      "id": "n146",
+      "id": "ch20_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1075,7 +1075,7 @@
       }
     },
     {
-      "id": "n147",
+      "id": "front_ch21_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1083,7 +1083,7 @@
       }
     },
     {
-      "id": "n148",
+      "id": "back_ch21_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1091,7 +1091,7 @@
       }
     },
     {
-      "id": "n149",
+      "id": "ch21_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1099,7 +1099,7 @@
       }
     },
     {
-      "id": "n150",
+      "id": "front_ch22_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1107,7 +1107,7 @@
       }
     },
     {
-      "id": "n151",
+      "id": "back_ch22_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1115,7 +1115,7 @@
       }
     },
     {
-      "id": "n152",
+      "id": "ch22_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1123,7 +1123,7 @@
       }
     },
     {
-      "id": "n153",
+      "id": "front_ch23_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1131,7 +1131,7 @@
       }
     },
     {
-      "id": "n154",
+      "id": "back_ch23_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1139,7 +1139,7 @@
       }
     },
     {
-      "id": "n155",
+      "id": "ch23_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1147,7 +1147,7 @@
       }
     },
     {
-      "id": "n156",
+      "id": "front_ch24_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1155,7 +1155,7 @@
       }
     },
     {
-      "id": "n157",
+      "id": "back_ch24_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1163,7 +1163,7 @@
       }
     },
     {
-      "id": "n158",
+      "id": "ch24_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1171,7 +1171,7 @@
       }
     },
     {
-      "id": "n159",
+      "id": "front_ch25_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1179,7 +1179,7 @@
       }
     },
     {
-      "id": "n160",
+      "id": "back_ch25_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1187,7 +1187,7 @@
       }
     },
     {
-      "id": "n161",
+      "id": "ch25_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1195,7 +1195,7 @@
       }
     },
     {
-      "id": "n162",
+      "id": "front_ch26_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1203,7 +1203,7 @@
       }
     },
     {
-      "id": "n163",
+      "id": "back_ch26_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1211,7 +1211,7 @@
       }
     },
     {
-      "id": "n164",
+      "id": "ch26_bool_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1219,7 +1219,7 @@
       }
     },
     {
-      "id": "n165",
+      "id": "front_ch27_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1227,7 +1227,7 @@
       }
     },
     {
-      "id": "n166",
+      "id": "back_ch29_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1235,7 +1235,7 @@
       }
     },
     {
-      "id": "n167",
+      "id": "ch27_29_crossed_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1243,7 +1243,7 @@
       }
     },
     {
-      "id": "n168",
+      "id": "front_ch28_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1251,7 +1251,7 @@
       }
     },
     {
-      "id": "n169",
+      "id": "back_ch30_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1259,7 +1259,7 @@
       }
     },
     {
-      "id": "n170",
+      "id": "ch28_30_crossed_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1267,7 +1267,7 @@
       }
     },
     {
-      "id": "n171",
+      "id": "front_ch29_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1275,7 +1275,7 @@
       }
     },
     {
-      "id": "n172",
+      "id": "back_ch27_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1283,7 +1283,7 @@
       }
     },
     {
-      "id": "n173",
+      "id": "ch29_27_crossed_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1291,7 +1291,7 @@
       }
     },
     {
-      "id": "n174",
+      "id": "front_ch30_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1299,7 +1299,7 @@
       }
     },
     {
-      "id": "n175",
+      "id": "back_ch28_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -6.75,
@@ -1307,7 +1307,7 @@
       }
     },
     {
-      "id": "n176",
+      "id": "ch30_28_crossed_or",
       "type": "OR",
       "position": {
         "x": -5.5,
@@ -1315,7 +1315,7 @@
       }
     },
     {
-      "id": "n177",
+      "id": "front_ch31_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -4.25,
@@ -1323,7 +1323,7 @@
       }
     },
     {
-      "id": "n178",
+      "id": "back_ch31_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -4.25,
@@ -1331,7 +1331,7 @@
       }
     },
     {
-      "id": "n179",
+      "id": "ch31_bool_or",
       "type": "OR",
       "position": {
         "x": -3,
@@ -1339,7 +1339,7 @@
       }
     },
     {
-      "id": "n180",
+      "id": "front_ch32_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -4.25,
@@ -1347,7 +1347,7 @@
       }
     },
     {
-      "id": "n181",
+      "id": "back_ch32_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -4.25,
@@ -1355,7 +1355,7 @@
       }
     },
     {
-      "id": "n182",
+      "id": "ch32_bool_or",
       "type": "OR",
       "position": {
         "x": -3,
@@ -1363,7 +1363,7 @@
       }
     },
     {
-      "id": "n186",
+      "id": "ch32_master_and",
       "type": "AND",
       "position": {
         "x": -3,
@@ -1371,7 +1371,7 @@
       }
     },
     {
-      "id": "n187",
+      "id": "either_master_or",
       "type": "OR",
       "position": {
         "x": -4.25,
@@ -1379,7 +1379,7 @@
       }
     },
     {
-      "id": "n188",
+      "id": "simif_rx_num_swap_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -5.75,
@@ -1387,7 +1387,7 @@
       }
     },
     {
-      "id": "n189",
+      "id": "simif_rx_ch5_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -7,
@@ -1395,7 +1395,7 @@
       }
     },
     {
-      "id": "n190",
+      "id": "simif_rx_ch4_num_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -7,
@@ -1403,7 +1403,7 @@
       }
     },
     {
-      "id": "n192",
+      "id": "simif_rx_bool_swap_write",
       "type": "COMPOSITE_WRITE_BOOLEAN",
       "position": {
         "x": -4.5,
@@ -1411,7 +1411,7 @@
       }
     },
     {
-      "id": "n195",
+      "id": "simif_rx_ch5_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -5.75,
@@ -1419,7 +1419,7 @@
       }
     },
     {
-      "id": "n196",
+      "id": "simif_rx_ch4_bool_read",
       "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": -5.75,
@@ -1427,7 +1427,7 @@
       }
     },
     {
-      "id": "n197",
+      "id": "active_no_slave_ch7",
       "type": "AND",
       "position": {
         "x": -10.5,
@@ -1435,7 +1435,7 @@
       }
     },
     {
-      "id": "n198",
+      "id": "ch7_both_no_slave",
       "type": "AND",
       "position": {
         "x": -10.5,
@@ -1443,7 +1443,7 @@
       }
     },
     {
-      "id": "n199",
+      "id": "slave_ch7_not",
       "type": "NOT",
       "position": {
         "x": -10.5,
@@ -1451,7 +1451,7 @@
       }
     },
     {
-      "id": "n200",
+      "id": "ch6_decoder_lua",
       "type": "LUA",
       "position": {
         "x": -8,
@@ -1459,7 +1459,7 @@
       }
     },
     {
-      "id": "n201",
+      "id": "ch6_lua_input_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -9.25,
@@ -1467,7 +1467,7 @@
       }
     },
     {
-      "id": "n202",
+      "id": "ch6_decoded_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -6.75,
