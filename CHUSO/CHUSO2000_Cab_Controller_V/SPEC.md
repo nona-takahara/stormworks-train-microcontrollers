@@ -6,7 +6,7 @@
 - 表示マイコンへ渡す状態（`Monitor Status`）
 - ハンドル角度、逆転器位置、標識灯などの運転台側の出力
 
-ここに書く事実は `main.sw-net` から読み取ったものである。`main.sw-net` の取り込み元は `CHUSO2000_Cab_Controller_IV.xml` で、ゲーム内の `CHUSO2000_Cab_Controller_V.xml` とは別のファイルである（確認事項を参照）。信号の意味は `SignalComposite.md` の各節に従う。ゲーム内で確かめていない項目には `[unconfirmed]`、コードの配線から推論した項目には `[inferred]` を付ける。
+ここに書く事実は `main.sw-net` から読み取ったものである。`main.sw-net` の取り込み元は `CHUSO2000_Cab_Controller_IV.xml` で、ゲーム内の `CHUSO2000_Cab_Controller_V.xml` とは別のファイルである。車両のマイコンは GitHub にあるものを正規とする（利用者の決定。2026-12-30）。`build.json` の書き出し先は `CHUSO2000_Cab_Controller_V.xml` なので、`export` するとゲーム内の V はこの内容で置き換わる（置き換え前にバックアップが取られる）。信号の意味は `SignalComposite.md` の各節に従う。ゲーム内で確かめていない項目には `[unconfirmed]`、コードの配線から推論した項目には `[inferred]` を付ける。
 
 `switch` が true のとき `a`、false のとき `b` を選ぶ（`COMPOSITE_SWITCHBOX` と `NUM_SWITCHBOX` の両方、verified）。以下の記述は、この対応を前提にしている。
 
