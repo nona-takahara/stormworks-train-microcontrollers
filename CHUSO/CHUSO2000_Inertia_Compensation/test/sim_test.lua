@@ -21,7 +21,7 @@ end
 local function step(sim, a, ab, v)
     local out = sim:step({
         ["Momelink Input"] = { n = { ab, a }, b = {} },
-        ["Inertia Composite"] = { n = { K2, K1, A, B }, b = {} },
+        ["Inertia Composite"] = { n = { K2, K1, A, B, [9] = sim.nd, [10] = sim.nb }, b = {} },
         ["Physics Input (Z+ is front)"] = { n = { [9] = v }, b = {} },
         ["Rail Adhesion"] = sim.mu,
         ["Momelink Line Front"] = { n = {}, b = {} }, ["Momelink Line Back"] = { n = {}, b = {} },
@@ -115,20 +115,16 @@ check("standing with brake does not spin", not out.Slip and not out.Skid and out
 
 sim = new_sim(false)
 sim.mu = 0
-out = run(sim, 60, 1.0, 0, 10)
-check("unconnected adhesion (0) leaves the commands alone",
+out = run(sim, 120, 1.0, 0, 10)
+check("unconnected adhesion (0) is dry: normal demand sticks",
     not out.Slip and math.abs(out.Motor - expect(1.0, 0, 10)) < 1e-9)
+out = run(sim, 120, 2.0, 0, 10)
+check("unconnected adhesion (0) is dry: heavy demand slips", out.Slip)
 
 -- 4. 軸の構成。1 軸駆動 + 4 軸制動(気動車)
 local function axles(nd, nb, wet)
     local s = new_sim(wet)
-    local graph = dofile(arg[1])
-    for _, node in ipairs(graph.nodes) do
-        if node.id == "drive_axles" then node.attrs.value = nd end
-        if node.id == "brake_axles" then node.attrs.value = nb end
-    end
-    s = sim_mod.new(graph)
-    s.mu = wet and 0.08 or 0.25
+    s.nd, s.nb = nd, nb
     return s
 end
 
@@ -154,6 +150,10 @@ out = run(sim, 120, 0.3, 0, 10)
 check("trailer car never spins", not out.Slip and out["Free Wheel Speed"] == 10)
 out = run(sim, 600, 0, 1.0, 10)
 check("trailer car can skid", out.Skid and out["Free Wheel Speed"] < 1)
+
+sim = new_sim(true)
+out = run(sim, 120, 0.3, 0, 10)
+check("no axle counts sent: treated as 4 driven, 4 braked", not out.Slip)
 
 -- 5. 限界を超えて要求が跳んでも、指令は突き出ない
 for _, mu in ipairs({ 0.12, 0.08 }) do

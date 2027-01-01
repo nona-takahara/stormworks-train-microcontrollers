@@ -32,16 +32,21 @@ module main
   inst COMPOSITE_READ_NUMBER speed_read (channel=9) : composite="Physics Input (Z+ is front)" -> out=speed
 
   # --- 粘着の限界 a_lim = μ × g × 85 / (85 + V[km/h])。μ は外の関数が天候から決める ---
-  inst FUNC_NUM_3 adhesion_limit (expression="x*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
+  # μ が 0 以下(未接続を含む)なら、乾燥の 0.25 にする
+  inst FUNC_NUM_3 adhesion_limit (expression="(x+(0.25-x)*(1-clamp(x*1000,0,1)))*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
 
   # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
   # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。
   inst FUNC_NUM_8 motor_command (expression="(a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
   inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
-  # --- 軸の構成(1両4軸)。駆動軸はすべて制動軸に含める ---
-  inst PROPERTY_NUMBER drive_axles (value=4, n="Drive Axles") : -> out=n_drive
-  inst PROPERTY_NUMBER brake_axles (value=4, n="Brake Axles") : -> out=n_brake
+  # --- 軸の構成(1両4軸)。車両ごとの値なので Inertia Composite で受ける。駆動軸はすべて制動軸に含める ---
+  # N5〜N8 は Momelink-A の PID の値の場所で、このマイコンは読まない
+  # 制動軸数が 0(軸数を送っていない)なら、全軸駆動・全軸制動の 4 と 4 にする
+  inst COMPOSITE_READ_NUMBER drive_axles_read (channel=9) : composite="Inertia Composite" -> out=drive_axles_in
+  inst COMPOSITE_READ_NUMBER brake_axles_read (channel=10) : composite="Inertia Composite" -> out=brake_axles_in
+  inst FUNC_NUM_3 drive_axles (expression="x*clamp(y,0,1)+4*(1-clamp(y,0,1))") : x=drive_axles_in, y=brake_axles_in -> out=n_drive
+  inst FUNC_NUM_3 brake_axles (expression="x+4*(1-clamp(x,0,1))") : x=brake_axles_in -> out=n_brake
 
   # --- 軸数から決まる比。走行中は変わらないので、遅延の経路の外で計算する ---
   inst FUNC_NUM_3 drive_share (expression="4/x") : x=n_drive -> out=per_drive
@@ -64,7 +69,7 @@ module main
   # --- 指令の加速度に掛けるずらし量 s と上限 M、足し込み分 P。車輪の状態から決まる ---
   #   車両の加速度(モーター分) = clamp(a + s, −M, M) + P   粘着している間は s + P = 0 で、a がそのまま出る
   #   s と P は、ブレーキ分が同じ tick の値になるように、どちらもブロック 2 段で a_b から作る
-  #   粘着の限界がない(μ = 0)ときは、範囲を広げて素通しする
+  #   起動直後で粘着の限界がまだ 0 のときは、範囲を広げて素通しする
   inst FUNC_NUM_3 brake_effective_calc (expression="x*clamp(y*2,-1,1)") : x=brake_decel, y=speed -> out=brake_effective
   inst FUNC_NUM_8 offset_calc (expression="6*x*y-z*y*w") : x=slip_drive, y=drive_weight, z=brake_effective, w=per_brake -> out=accel_offset
   inst FUNC_NUM_3 limit_calc (expression="x*y+(1-clamp(x*100,0,1))*1000") : x=grip_drive, y=drive_weight -> out=accel_max
