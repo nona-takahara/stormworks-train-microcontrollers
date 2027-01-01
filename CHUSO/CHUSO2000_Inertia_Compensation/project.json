@@ -75,26 +75,6 @@
       }
     },
     {
-      "id": "Slip",
-      "type": "boolean_out",
-      "label": "Slip",
-      "description": "",
-      "nodePosition": {
-        "x": 1,
-        "y": 2
-      }
-    },
-    {
-      "id": "Skid",
-      "type": "boolean_out",
-      "label": "Skid",
-      "description": "",
-      "nodePosition": {
-        "x": 1,
-        "y": 3
-      }
-    },
-    {
       "id": "Rail Adhesion",
       "type": "number_in",
       "label": "Rail Adhesion",

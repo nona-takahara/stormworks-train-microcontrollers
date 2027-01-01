@@ -9,7 +9,7 @@
       "occurrence": 1,
       "position": {
         "x": -5.25,
-        "y": -0.75
+        "y": 1.5
       }
     },
     {
@@ -18,7 +18,7 @@
       "occurrence": 1,
       "position": {
         "x": -5.25,
-        "y": 0
+        "y": -0.75
       }
     },
     {
@@ -27,7 +27,7 @@
       "occurrence": 1,
       "position": {
         "x": -5.25,
-        "y": 1.5
+        "y": 0
       }
     },
     {
@@ -45,7 +45,7 @@
       "occurrence": 1,
       "position": {
         "x": 5.25,
-        "y": 2.25
+        "y": 0
       }
     },
     {
@@ -63,25 +63,7 @@
       "occurrence": 1,
       "position": {
         "x": 5.25,
-        "y": -0.75
-      }
-    },
-    {
-      "name": "Skid",
-      "direction": "out",
-      "occurrence": 1,
-      "position": {
-        "x": 5.25,
         "y": 0.75
-      }
-    },
-    {
-      "name": "Slip",
-      "direction": "out",
-      "occurrence": 1,
-      "position": {
-        "x": 5.25,
-        "y": 0
       }
     },
     {
@@ -90,7 +72,7 @@
       "occurrence": 1,
       "position": {
         "x": 5.25,
-        "y": -1.5
+        "y": -0.75
       }
     }
   ],
@@ -100,7 +82,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -2.75,
-        "y": 3
+        "y": 1.75
       }
     },
     {
@@ -116,7 +98,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -1.5,
-        "y": 3.75
+        "y": -5
       }
     },
     {
@@ -124,7 +106,15 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -2.75,
-        "y": -1
+        "y": -0.25
+      }
+    },
+    {
+      "id": "brake_effective_calc",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -1.5,
+        "y": 0
       }
     },
     {
@@ -139,8 +129,8 @@
       "id": "coeff_a_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.75,
-        "y": -1.75
+        "x": 1.5,
+        "y": 0.75
       }
     },
     {
@@ -148,23 +138,31 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -2.75,
-        "y": -0.25
+        "y": -1.75
       }
     },
     {
       "id": "coeff_k1_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.75,
-        "y": -1
+        "x": 1.5,
+        "y": 4
       }
     },
     {
       "id": "coeff_k2_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.75,
-        "y": 0.5
+        "x": 1.5,
+        "y": 4.75
+      }
+    },
+    {
+      "id": "correction_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 1.5,
+        "y": 1.5
       }
     },
     {
@@ -172,7 +170,7 @@
       "type": "PROPERTY_NUMBER",
       "position": {
         "x": -4,
-        "y": -0.5
+        "y": 0.25
       }
     },
     {
@@ -180,15 +178,7 @@
       "type": "FUNC_NUM_8",
       "position": {
         "x": -1.5,
-        "y": -2.5
-      }
-    },
-    {
-      "id": "drive_error",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": 1.5,
-        "y": -3
+        "y": -3.75
       }
     },
     {
@@ -196,7 +186,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -1.5,
-        "y": -3.75
+        "y": -1.25
       }
     },
     {
@@ -204,7 +194,15 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -2.75,
-        "y": -2.25
+        "y": -3
+      }
+    },
+    {
+      "id": "drive_weight_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -1.5,
+        "y": 1.25
       }
     },
     {
@@ -212,7 +210,7 @@
       "type": "FUNC_NUM_8",
       "position": {
         "x": 0,
-        "y": -1.75
+        "y": -2.5
       }
     },
     {
@@ -220,15 +218,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": 1.5,
-        "y": -4.25
-      }
-    },
-    {
-      "id": "force_correction_sum",
-      "type": "ADD",
-      "position": {
-        "x": 2.75,
-        "y": -0.25
+        "y": -5.5
       }
     },
     {
@@ -236,15 +226,7 @@
       "type": "FUNC_NUM_8",
       "position": {
         "x": -1.5,
-        "y": 0
-      }
-    },
-    {
-      "id": "free_error",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": 1.5,
-        "y": -0.5
+        "y": 2.5
       }
     },
     {
@@ -252,7 +234,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -1.5,
-        "y": 2.5
+        "y": 5
       }
     },
     {
@@ -260,7 +242,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -2.75,
-        "y": 1.75
+        "y": 3
       }
     },
     {
@@ -268,7 +250,7 @@
       "type": "FUNC_NUM_8",
       "position": {
         "x": 0,
-        "y": 0.75
+        "y": 1.25
       }
     },
     {
@@ -276,7 +258,15 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": 1.5,
-        "y": 4.5
+        "y": 5.5
+      }
+    },
+    {
+      "id": "limit_calc",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -284,7 +274,7 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -2.75,
-        "y": -3
+        "y": -1
       }
     },
     {
@@ -292,7 +282,23 @@
       "type": "FUNC_NUM_8",
       "position": {
         "x": 4,
-        "y": -0.5
+        "y": 0.25
+      }
+    },
+    {
+      "id": "offset_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 1.5,
+        "y": -1.75
+      }
+    },
+    {
+      "id": "resist_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 2.75,
+        "y": 0.25
       }
     },
     {
@@ -300,7 +306,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": 1.5,
-        "y": 3.25
+        "y": -3
       }
     },
     {
@@ -308,7 +314,15 @@
       "type": "THRESHOLD",
       "position": {
         "x": 2.75,
-        "y": 2.25
+        "y": -0.5
+      }
+    },
+    {
+      "id": "skid_tooltip",
+      "type": "TOOLTIP_BOOLEAN",
+      "position": {
+        "x": 4,
+        "y": -0.5
       }
     },
     {
@@ -316,7 +330,7 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": 1.5,
-        "y": 2
+        "y": -4.25
       }
     },
     {
@@ -324,7 +338,15 @@
       "type": "THRESHOLD",
       "position": {
         "x": 2.75,
-        "y": 1.5
+        "y": -1.25
+      }
+    },
+    {
+      "id": "slip_tooltip",
+      "type": "TOOLTIP_BOOLEAN",
+      "position": {
+        "x": 4,
+        "y": -1.25
       }
     },
     {
@@ -332,7 +354,7 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -4,
-        "y": 0.25
+        "y": -0.5
       }
     }
   ],

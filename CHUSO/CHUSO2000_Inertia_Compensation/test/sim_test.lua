@@ -19,12 +19,14 @@ local function new_sim(wet)
 end
 
 local function step(sim, a, ab, v)
-    return sim:step({
+    local out = sim:step({
         ["Momelink Input"] = { n = { ab, a }, b = {} },
         ["Inertia Composite"] = { n = { K2, K1, A, B }, b = {} },
         ["Physics Sensor"] = { n = { [9] = v }, b = {} },
         ["Rail Adhesion"] = sim.mu,
     })
+    out.Slip, out.Skid = sim:signal("slipping"), sim:signal("skidding")
+    return out
 end
 
 local function run(sim, ticks, a, ab, v)
@@ -48,7 +50,7 @@ for _, c in ipairs({ { 0.8, 0, 10 }, { 0, 0.9, 15 }, { -0.5, 0.4, 20 }, { -0.8, 
         string.format("m=%.5f b=%.5f", out.Motor, out.Brake))
 end
 
--- 2. 遅延: 入力の変化から指令の変化まで、モーターもブレーキも 2 tick
+-- 2. 遅延: 入力の変化から指令の変化まで 2 tick。走行抵抗の相殺(v)だけは 3 tick
 local function latency(field, before, after)
     local sim = new_sim(false)
     local base = run(sim, 30, before[1], before[2], before[3])[field]
@@ -64,7 +66,8 @@ for _, c in ipairs({
     { "Brake", { 0, 0.5, 10 }, { 0, 0.5, 12 }, "v" },
 }) do
     local n = latency(c[1], c[2], c[3])
-    check(string.format("latency %s -> %s = 2 tick", c[4], c[1]), n == 2, tostring(n))
+    local want = (c[4] == "v" and c[1] == "Motor") and 3 or 2
+    check(string.format("latency %s -> %s = %d tick", c[4], c[1], want), n == want, tostring(n))
 end
 
 -- 3. 車輪の物理(車体の速度は 10 m/s に固定)
@@ -148,5 +151,20 @@ out = run(sim, 120, 0.3, 0, 10)
 check("trailer car never spins", not out.Slip and out["Free Wheel Speed"] == 10)
 out = run(sim, 600, 0, 1.0, 10)
 check("trailer car can skid", out.Skid and out["Free Wheel Speed"] < 1)
+
+-- 5. 限界を超えて要求が跳んでも、指令は突き出ない
+for _, mu in ipairs({ 0.12, 0.08 }) do
+    for _, nd in ipairs({ 4, 1 }) do
+        sim = axles(nd, 4, true)
+        sim.mu = mu
+        local lim, peak = mu * 9.81 * 85 / 121, 0
+        for i = 1, 1200 do
+            out = step(sim, 1.0 - 0.5 * ((i - 1) % 60) / 60, 0, 10)
+            if i > 10 then peak = math.max(peak, force(out, 10)) end
+        end
+        check(string.format("sawtooth never exceeds adhesion (mu=%g, %d driven)", mu, nd), peak <= lim * nd / 4 + 1e-9,
+            string.format("peak %.3f, limit %.3f", peak, lim * nd / 4))
+    end
+end
 
 os.exit(failed == 0 and 0 or 1)

@@ -6,8 +6,6 @@ module main
   port in "Rail Adhesion" : number
   port out "Motor" : number
   port out "Brake" : number
-  port out "Slip" : boolean
-  port out "Skid" : boolean
   port out "Wheel Speed" : number
   port out "Free Wheel Speed" : number
 
@@ -24,8 +22,8 @@ module main
   inst FUNC_NUM_3 adhesion_limit (expression="x*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
 
   # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
-  # 滑っている間の力の差は force_correction として足す。粘着している間は 0。
-  inst FUNC_NUM_8 motor_command (expression="(a*(x+d)+b*y+c*y*abs(y))/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=coeff_k1, c=coeff_k2, d=force_correction -> out="Motor"
+  # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。
+  inst FUNC_NUM_8 motor_command (expression="(a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
   inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
   # --- 軸の構成(1両4軸)。駆動軸はすべて制動軸に含める ---
@@ -35,6 +33,7 @@ module main
   # --- 軸数から決まる比。走行中は変わらないので、遅延の経路の外で計算する ---
   inst FUNC_NUM_3 drive_share (expression="4/x") : x=n_drive -> out=per_drive
   inst FUNC_NUM_3 brake_share (expression="4/x") : x=n_brake -> out=per_brake
+  inst FUNC_NUM_3 drive_weight_share (expression="x/4") : x=n_drive -> out=drive_weight
   inst FUNC_NUM_3 free_share (expression="clamp(y-x,0,4)/4") : x=n_drive, y=n_brake -> out=free_weight
 
   # --- 車輪とレールの物理。制御(再粘着の操作)はここでは行わない ---
@@ -49,16 +48,23 @@ module main
   inst FUNC_NUM_8 drive_wheel_slip (expression="max((y+x/6-clamp(y+x/6,-z/6,z/6))*sgn(a),-abs(a))*sgn(a)*clamp(z*100,0,1)") : x=demand_drive, y=slip_drive, z=grip_drive, a=speed -> out=slip_drive
   inst FUNC_NUM_8 free_wheel_slip (expression="max((y+x/6-clamp(y+x/6,-z/6,z/6))*sgn(a),-abs(a))*sgn(a)*clamp(z*100,0,1)") : x=demand_free, y=slip_free, z=grip_free, a=speed -> out=slip_free
 
-  # 力の差(F − 要求 = clamp(6w, −μ − 要求, μ − 要求))に軸数の重みを掛けて、車両の加速度に戻す
-  inst FUNC_NUM_8 drive_error (expression="clamp(6*w,-a-(x*b-z*clamp(y*2,-1,1)*c),a-(x*b-z*clamp(y*2,-1,1)*c))/b*clamp(a*100,0,1)") : x=motor_accel, y=speed, z=brake_decel, w=slip_drive, a=grip_drive, b=per_drive, c=per_brake -> out=error_drive
-  inst FUNC_NUM_8 free_error (expression="clamp(6*w,-a-(0-z*clamp(y*2,-1,1)*c),a-(0-z*clamp(y*2,-1,1)*c))*b*clamp(a*100,0,1)") : y=speed, z=brake_decel, w=slip_free, a=grip_free, b=free_weight, c=per_brake -> out=error_free
-  inst ADD force_correction_sum : a=error_drive, b=error_free -> out=force_correction
+  # --- 指令の加速度に掛けるずらし量 s と上限 M、足し込み分 P。車輪の状態から決まる ---
+  #   車両の加速度(モーター分) = clamp(a + s, −M, M) + P   粘着している間は s + P = 0 で、a がそのまま出る
+  #   s と P は、ブレーキ分が同じ tick の値になるように、どちらもブロック 2 段で a_b から作る
+  #   粘着の限界がない(μ = 0)ときは、範囲を広げて素通しする
+  inst FUNC_NUM_3 brake_effective_calc (expression="x*clamp(y*2,-1,1)") : x=brake_decel, y=speed -> out=brake_effective
+  inst FUNC_NUM_8 offset_calc (expression="6*x*y-z*y*w") : x=slip_drive, y=drive_weight, z=brake_effective, w=per_brake -> out=accel_offset
+  inst FUNC_NUM_3 limit_calc (expression="x*y+(1-clamp(x*100,0,1))*1000") : x=grip_drive, y=drive_weight -> out=accel_max
+  inst FUNC_NUM_8 correction_calc (expression="x*clamp(y*2,-1,1)+b*clamp(6*w-x*clamp(y*2,-1,1)*c,-d-1000+1000*clamp(d*100,0,1),d+1000-1000*clamp(d*100,0,1))") : x=brake_decel, y=speed, w=slip_free, b=free_weight, c=per_brake, d=grip_free -> out=correction
+  inst FUNC_NUM_8 resist_calc (expression="a*x+b*y+c*y*abs(y)") : x=correction, y=speed, a=coeff_a, b=coeff_k1, c=coeff_k2 -> out=resist
 
   # --- 出力: 車輪の速度換算値と、空転・滑走の状態 ---
   inst FUNC_NUM_3 drive_wheel_speed (expression="x+y") : x=speed, y=slip_drive -> out="Wheel Speed"
   inst FUNC_NUM_3 free_wheel_speed (expression="x+y") : x=speed, y=slip_free -> out="Free Wheel Speed"
   inst FUNC_NUM_3 slip_direction (expression="x*sgn(y)") : x=slip_drive, y=speed -> out=slip_along
   inst FUNC_NUM_3 skid_direction (expression="min(x*sgn(y),z*sgn(y))") : x=slip_drive, y=speed, z=slip_free -> out=skid_along
-  inst THRESHOLD slip_state (min=0.05, max=1000) : value=slip_along -> out="Slip"
-  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=skid_along -> out="Skid"
+  inst THRESHOLD slip_state (min=0.05, max=1000) : value=slip_along -> out=slipping
+  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=skid_along -> out=skidding
+  inst TOOLTIP_BOOLEAN slip_tooltip (label="Slip", on_label="ON", off_label="-") : value=slipping ->
+  inst TOOLTIP_BOOLEAN skid_tooltip (label="Skid", on_label="ON", off_label="-") : value=skidding ->
 end
