@@ -15,7 +15,7 @@ module main
   port out "Brake" : number
   port out "Free Wheel Speed" : number
 
-  # --- 前の車から受け取る (Momelink Line Front) ---
+  # --- 前位車両からの受信データ (Momelink Line Front) ---
   inst COMPOSITE_READ_NUMBER front_id (channel=15) : composite="Momelink Line Front" -> out=front_id
   inst COMPOSITE_READ_NUMBER front_heartbeat (channel=20) : composite="Momelink Line Front" -> out=front_heartbeat
   inst COMPOSITE_READ_NUMBER front_velocity (channel=16) : composite="Momelink Line Front" -> out=front_velocity
@@ -23,7 +23,7 @@ module main
   inst COMPOSITE_READ_NUMBER front_resist_sum (channel=18) : composite="Momelink Line Front" -> out=front_resist_sum
   inst COMPOSITE_READ_NUMBER front_mass_sum (channel=19) : composite="Momelink Line Front" -> out=front_mass_sum
 
-  # --- 後ろの車から受け取る (Momelink Line Back) ---
+  # --- 後位車両からの受信データ (Momelink Line Back) ---
   inst COMPOSITE_READ_NUMBER back_id (channel=15) : composite="Momelink Line Back" -> out=back_id
   inst COMPOSITE_READ_NUMBER back_heartbeat (channel=20) : composite="Momelink Line Back" -> out=back_heartbeat
   inst COMPOSITE_READ_NUMBER back_velocity (channel=16) : composite="Momelink Line Back" -> out=back_velocity
@@ -31,19 +31,19 @@ module main
   inst COMPOSITE_READ_NUMBER back_resist_sum (channel=18) : composite="Momelink Line Back" -> out=back_resist_sum
   inst COMPOSITE_READ_NUMBER back_mass_sum (channel=19) : composite="Momelink Line Back" -> out=back_mass_sum
 
-  # --- 連結の判定。ID が 1911 で、心拍が毎 tick 反転していれば連結中 ---
+  # --- 連結判定。ID が 1911 で、かつハートビートが毎 tick 反転していれば連結状態 ---
   inst DELTA front_heartbeat_delta : a=front_heartbeat -> out=front_heartbeat_delta
   inst FUNC_NUM_3 front_linked (expression="(1-min(abs(x-1911),1))*(abs(y))") : x=front_id, y=front_heartbeat_delta -> out=front_linked
   inst DELTA back_heartbeat_delta : a=back_heartbeat -> out=back_heartbeat_delta
   inst FUNC_NUM_3 back_linked (expression="(1-min(abs(x-1911),1))*(abs(y))") : x=back_id, y=back_heartbeat_delta -> out=back_linked
 
-  # --- 連結した瞬間のパルス ---
+  # --- 連結検出の単発パルス ---
   inst DELTA front_link_change : a=front_linked -> out=front_link_change
   inst FUNC_NUM_1 front_coupled_pulse (expression="x") : x=front_link_change -> out=front_coupled_pulse
   inst DELTA back_link_change : a=back_linked -> out=back_link_change
   inst FUNC_NUM_1 back_coupled_pulse (expression="x") : x=back_link_change -> out=back_coupled_pulse
 
-  # --- 経路の長さを合わせる 1 tick の遅延 ---
+  # --- 演算経路の位相整合用 1 tick 遅延 ---
   inst FUNC_NUM_1 front_velocity_delayed (expression="x") : x=front_velocity -> out=front_velocity_delayed
   inst FUNC_NUM_1 front_resist_sum_delayed (expression="x") : x=front_resist_sum -> out=front_resist_sum_delayed
   inst FUNC_NUM_1 front_mass_sum_delayed (expression="x") : x=front_mass_sum -> out=front_mass_sum_delayed
@@ -51,7 +51,7 @@ module main
   inst FUNC_NUM_1 back_resist_sum_delayed (expression="x") : x=back_resist_sum -> out=back_resist_sum_delayed
   inst FUNC_NUM_1 back_mass_sum_delayed (expression="x") : x=back_mass_sum -> out=back_mass_sum_delayed
 
-  # --- 自車の質量と、質量の積算。to_front は自車と後ろ側、to_back は自車と前側の合計 ---
+  # --- 自車質量と質量の累積和。to_front は自車以後、to_back は自車以前の総質量 ---
   inst PROPERTY_NUMBER main_mass (value=35, n="Main Mass") : -> out=main_mass
   inst COMPOSITE_READ_NUMBER mass_delta (channel=3) : composite="Momelink Input" -> out=mass_delta
   inst ADD own_mass : a=main_mass, b=mass_delta -> out=own_mass
@@ -59,31 +59,31 @@ module main
   inst FUNC_NUM_3 mass_sum_to_back (expression="x*(abs(y))+z") : x=front_mass_sum_delayed, y=front_linked, z=own_mass -> out=mass_sum_to_back
   inst ADD train_mass_plus_own : a=mass_sum_to_front, b=mass_sum_to_back -> out=train_mass_plus_own
 
-  # --- 自車のセンサーと指令 ---
+  # --- 自車のセンサー値と指令値 ---
   inst COMPOSITE_READ_NUMBER motor_accel (channel=2) : composite="Momelink Input" -> out=motor_accel
   inst COMPOSITE_READ_NUMBER brake_decel (channel=1) : composite="Momelink Input" -> out=brake_decel
   inst COMPOSITE_READ_NUMBER speed (channel=9) : composite="Physics Input (Z+ is front)" -> out=speed
   inst COMPOSITE_READ_NUMBER yaw_rate (channel=11) : composite="Physics Input (Z+ is front)" -> out=yaw_rate
   inst COMPOSITE_READ_NUMBER pitch (channel=15) : composite="Physics Input (Z+ is front)" -> out=pitch
 
-  # --- 勾配と曲線抵抗。曲線抵抗は、いったん溜めて少しずつ出してならす ---
+  # --- 勾配加速度と曲線抵抗。曲線抵抗は蓄積と逐次放出で平滑化し、作用区間を分散させる ---
   inst FUNC_NUM_1 slope_accel (expression="-9.8*x*pi2") : x=pitch -> out=slope_accel
   inst FUNC_NUM_3 curve_resist (expression="7.84*abs(x*pi2)/max(abs(y),1)") : x=yaw_rate, y=speed -> out=curve_resist
   inst FUNC_NUM_3 curve_resist_pool (expression="x+y-z") : x=curve_resist, y=curve_resist_pool, z=curve_resist_smoothed -> out=curve_resist_pool
   inst FUNC_NUM_3 curve_resist_smoothed (expression="min(clamp(y,x/100,max(x/10,0.001)),x)") : x=curve_resist_pool, y=curve_resist_smoothed -> out=curve_resist_smoothed
 
-  # --- 走行抵抗と出発抵抗。目標速度が 0 の間は出発抵抗へ寄せる ---
+  # --- 走行抵抗と出発抵抗。目標速度が 0 の間は出発抵抗へ漸次移行する ---
   inst FUNC_NUM_3 running_resist (expression="(12+0.9*abs(x)+0.027*abs(x*x)/(z-y))") : x=speed, y=own_mass, z=train_mass_plus_own -> out=running_resist
   inst THRESHOLD target_is_zero (min=0, max=0) : value=target_velocity -> out=target_is_zero
   inst NOT target_is_moving : a=target_is_zero -> out=target_is_moving
   inst COUNTER start_resist_blend (reset_value=0, increment=0.02, min=0, max=1, clamp="on") : down=target_is_moving, up=target_is_zero -> out=start_resist_blend
   inst FUNC_NUM_3 base_resist (expression="lerp(x/1000,0.03,y)") : x=running_resist, y=start_resist_blend -> out=base_resist
 
-  # --- 自車の分の 1 tick あたりの速度変化(列車全体の質量で割った寄与) ---
+  # --- 自車が分担する 1 tick あたりの速度変化量(編成質量を基準とした寄与分) ---
   inst FUNC_NUM_8 own_drive_dv (expression="(x+a)/60*(y/(z-y))") : x=motor_accel, y=own_mass, z=train_mass_plus_own, a=slope_accel -> out=own_drive_dv
   inst FUNC_NUM_8 own_resist_dv (expression="(x+a+b)/60*(y/(z-y))") : x=brake_decel, y=own_mass, z=train_mass_plus_own, a=base_resist, b=curve_resist_smoothed -> out=own_resist_dv
 
-  # --- 連結時の速度合わせ(運動量の保存) ---
+  # --- 連結時の速度補正(運動量保存) ---
   inst FUNC_NUM_3 front_velocity_before_link (expression="x*(1-z)+y*z") : x=velocity_to_back, y=front_velocity_before_link, z=front_linked -> out=front_velocity_before_link
   inst FUNC_NUM_8 front_coupling_correction (expression="(x-y)*(z-a)/(z+w-a)") : x=front_velocity, y=front_velocity_before_link, z=mass_sum_to_back, w=mass_sum_to_front, a=own_mass -> out=front_coupling_correction
   inst FUNC_NUM_3 front_drive_sum_or_correction (expression="y*max(z,0)+x*(1-max(z,0))") : x=front_drive_sum, y=front_coupling_correction, z=front_coupled_pulse -> out=front_drive_sum_or_correction
@@ -91,24 +91,24 @@ module main
   inst FUNC_NUM_8 back_coupling_correction (expression="(x-y)*(z-a)/(z+w-a)") : x=back_velocity, y=back_velocity_before_link, z=mass_sum_to_front, w=mass_sum_to_back, a=own_mass -> out=back_coupling_correction
   inst FUNC_NUM_3 back_drive_sum_or_correction (expression="y*max(z,0)+x*(1-max(z,0))") : x=back_drive_sum, y=back_coupling_correction, z=back_coupled_pulse -> out=back_drive_sum_or_correction
 
-  # --- 駆動と抵抗の積算 ---
+  # --- 駆動成分と抵抗成分の累積和 ---
   inst FUNC_NUM_3 drive_sum_to_front (expression="x*(abs(y))-z") : x=back_drive_sum_or_correction, y=back_linked, z=own_drive_dv -> out=drive_sum_to_front
   inst FUNC_NUM_3 resist_sum_to_front (expression="x*(abs(y))+z") : x=back_resist_sum_delayed, y=back_linked, z=own_resist_dv -> out=resist_sum_to_front
   inst FUNC_NUM_3 drive_sum_to_back (expression="x*(abs(y))+z") : x=front_drive_sum_or_correction, y=front_linked, z=own_drive_dv -> out=drive_sum_to_back
   inst FUNC_NUM_3 resist_sum_to_back (expression="x*(abs(y))+z") : x=front_resist_sum_delayed, y=front_linked, z=own_resist_dv -> out=resist_sum_to_back
 
-  # --- 目標速度の積分。to_front は後端の車で、to_back は先頭の車で積分し、途中の車は中継する。to_front は符号が逆 ---
+  # --- 目標速度の積分演算。to_front は後尾車、to_back は先頭車が演算し、中間車は中継伝送する。to_front は符号反転 ---
   inst FUNC_NUM_8 velocity_to_front (expression="(z-x-(sgn(z-x)*min(abs(z-x),y)))*(1-a)+(w*a)") : x=drive_sum_to_back, y=resist_sum_to_back, z=velocity_to_front, w=back_velocity_delayed, a=back_linked -> out=velocity_to_front
   inst FUNC_NUM_8 velocity_to_back (expression="(z-x-(sgn(z-x)*min(abs(z-x),y)))*(1-a)+(w*a)") : x=drive_sum_to_front, y=resist_sum_to_front, z=velocity_to_back, w=front_velocity_delayed, a=front_linked -> out=velocity_to_back
   inst FUNC_NUM_3 target_velocity (expression="(y-x)/2") : x=velocity_to_front, y=velocity_to_back, z=own_drive_dv -> out=target_velocity, out="Output / Target velocity [m/s]"
 
-  # --- 連結線へ送る (N15=ID, N16=速度, N17=駆動, N18=抵抗, N19=質量, N20=心拍) ---
+  # --- 車両間伝送データの送信 (N15=ID, N16=速度, N17=駆動成分, N18=抵抗成分, N19=質量, N20=ハートビート) ---
   inst CONST momelink_id (value=1911) : -> value=momelink_id
   inst FUNC_NUM_1 heartbeat (expression="1-x") : x=heartbeat -> out=heartbeat
   inst COMPOSITE_WRITE_NUMBER front_line_write (count=6, offset=15) : in1=momelink_id, in2=velocity_to_front, in3=drive_sum_to_front, in4=resist_sum_to_front, in5=mass_sum_to_front, in6=heartbeat, inc="Additional Data for Front" -> out="Momelink Line Front_2"
   inst COMPOSITE_WRITE_NUMBER back_line_write (count=6, offset=15) : in1=momelink_id, in2=velocity_to_back, in3=drive_sum_to_back, in4=resist_sum_to_back, in5=mass_sum_to_back, in6=heartbeat, inc="Additional Data for Back" -> out="Momelink Line Back_2"
 
-  # --- PID を使う条件 ---
+  # --- PID の有効条件 ---
   inst PROPERTY_DROPDOWN pid_mode (items=[Off=0, "Always On"=1, "Enable by B1"=2], name="PID Mode") : -> out=pid_mode
   inst THRESHOLD mode_is_enable_by_b1 (min=2, max=2) : value=pid_mode -> out=mode_is_enable_by_b1
   inst THRESHOLD mode_is_always_on (min=1, max=1) : value=pid_mode -> out=mode_is_always_on
@@ -116,7 +116,7 @@ module main
   inst AND enabled_by_b1 : a=mode_is_enable_by_b1, b=pid_enable_b1 -> out=enabled_by_b1
   inst AND enabled_always : a=mode_is_always_on, b=pid_not_reset -> out=enabled_always
 
-  # --- PID のリセット。Always On のとき、停止と走行の切り替わりか、速度の飛びで 1 tick 切る ---
+  # --- PID のリセット。Always On 時は、停車状態と走行状態の遷移時、および速度急変時に 1 tick 無効化する ---
   inst THRESHOLD velocity_is_zero (min=0, max=0) : value=target_velocity -> out=velocity_is_zero
   inst PULSE stop_state_changed (mode="both") : a=velocity_is_zero -> out=stop_state_changed
   inst DELTA speed_delta : a=speed -> out=speed_delta
@@ -127,7 +127,7 @@ module main
   inst NOT pid_not_reset : a=pid_reset -> out=pid_not_reset
   inst OR pid_active : a=enabled_by_b1, b=enabled_always -> out=pid_active
 
-  # --- PID の値。Inertia Composite の N5〜N8(P, I, D, Clamp Size)で受け、N8 が 0(送っていない)なら 4 つともプロパティの値を使う ---
+  # --- PID パラメータ。Inertia Composite の N5〜N8(P, I, D, Clamp Size)を受信し、N8 が 0(未受信)の場合は 4 値ともプロパティ値を適用する ---
   inst PROPERTY_NUMBER p_gain_property (value=0, n="P Gain") : -> out=p_gain_property
   inst PROPERTY_NUMBER i_gain_property (value=0, n="I Gain") : -> out=i_gain_property
   inst PROPERTY_NUMBER d_gain_property (value=0, n="D Gain") : -> out=d_gain_property
@@ -141,11 +141,11 @@ module main
   inst FUNC_NUM_3 d_gain (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=inertia_d_gain, y=d_gain_property, z=inertia_clamp_size -> out=d_gain
   inst FUNC_NUM_3 clamp_size (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=inertia_clamp_size, y=clamp_size_property, z=inertia_clamp_size -> out=clamp_size
 
-  # --- PID と出力の制限 ---
+  # --- PID 演算と出力制限 ---
   inst PID_ADVANCED speed_pid : active=pid_active, kd=d_gain, ki=i_gain, kp=p_gain, pv=speed, setpoint=target_velocity -> out=speed_pid
   inst FUNC_NUM_3 pid_output_clamp (expression="clamp(x,-y,y)", p1=3.4028234663852886e+38, p2=3.4028234663852886e+38, p3=3.4028234663852886e+38) : x=speed_pid, y=clamp_size -> out="PID Output"
 
-  # --- 慣性補完マイコンとポートをそろえるための出力。Brake と Rail Adhesion はダミー、Free Wheel Speed は車体の速度をそのまま出す ---
+  # --- 慣性補完マイコンとのポート互換用出力。Brake と Rail Adhesion はダミー、Free Wheel Speed は車体速度の直接出力 ---
   inst CONST brake_dummy (value=0) : -> value="Brake"
   inst FUNC_NUM_1 free_wheel_speed (expression="x") : x=speed -> out="Free Wheel Speed"
 end

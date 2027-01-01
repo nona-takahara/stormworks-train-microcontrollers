@@ -1,4 +1,4 @@
--- PID の値の切り替えと、ダミー出力を疑似実行で確かめる。
+-- PID パラメータの選択とダミー出力の疑似実行による検証。
 -- 使い方(リポジトリ直下で):
 --   node tools/sw-net-sim/build.mjs CHUSO/CHUSO2000_Momelink_A_Advanced/main.sw-net /tmp/momelink_a.graph.lua
 --   lua CHUSO/CHUSO2000_Momelink_A_Advanced/test/sim_test.lua /tmp/momelink_a.graph.lua
@@ -38,11 +38,11 @@ end
 
 -- プロパティの既定値は P, I, D = 0、Clamp Size = 0.4
 local sim, out = run({})
-check("N8 = 0 はプロパティの値", same(gains(sim), { 0, 0, 0, 0.4 }))
+check("N8 = 0 ではプロパティ値を適用", same(gains(sim), { 0, 0, 0, 0.4 }))
 check("Brake は 0", out.Brake == 0)
-check("Free Wheel Speed は車体の速度", out["Free Wheel Speed"] == 12.5)
+check("Free Wheel Speed は車体速度", out["Free Wheel Speed"] == 12.5)
 
-check("N5〜N7 だけ送ってもプロパティの値", same(gains((run({ [5] = 0.3, [6] = 0.01, [7] = 0.02 }))), { 0, 0, 0, 0.4 }))
-check("N8 を送ると N5〜N8 の値", same(gains((run({ [5] = 0.3, [6] = 0.01, [7] = 0.02, [8] = 0.7 }))), { 0.3, 0.01, 0.02, 0.7 }))
+check("N5〜N7 のみの受信ではプロパティ値を適用", same(gains((run({ [5] = 0.3, [6] = 0.01, [7] = 0.02 }))), { 0, 0, 0, 0.4 }))
+check("N8 受信時は N5〜N8 を適用", same(gains((run({ [5] = 0.3, [6] = 0.01, [7] = 0.02, [8] = 0.7 }))), { 0.3, 0.01, 0.02, 0.7 }))
 
 os.exit(failed == 0 and 0 or 1)
