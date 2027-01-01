@@ -373,19 +373,11 @@
       }
     },
     {
-      "id": "to_nits_reserved_bit_fixed_value",
-      "type": "NOT",
+      "id": "cc3_front_single_car_select_ok_read",
+      "type": "COMPOSITE_READ_BOOLEAN",
       "position": {
         "x": 9,
         "y": -0.25
-      }
-    },
-    {
-      "id": "to_nits_reserved_bit_base_const",
-      "type": "CONST_BOOL",
-      "position": {
-        "x": 9,
-        "y": -0.75
       }
     },
     {

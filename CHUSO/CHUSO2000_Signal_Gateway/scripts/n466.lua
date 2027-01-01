@@ -40,9 +40,9 @@ function onTick()
 		op[i] = false
 	end
 
-	output.setBool(31, false)
-	output.setBool(13, false)
-	output.setBool(14, false)
+	output.setBool(6, false)
+	output.setBool(7, false)
+	output.setBool(8, false)
 
 	dt = unpk(input.getNumber(32))
 	local front_car = dt & 31
@@ -61,13 +61,13 @@ function onTick()
 
 		if ch == 0x41 then
 			s41 = i
-			for j = 6, 11 do
-				op[j] = op[j] or gbit(dt, 24 - j)
+			for j = 10, 15 do
+				op[j] = op[j] or gbit(dt, 28 - j)
 			end
 		end
 		if ch == 0x42 then
-			for j = 6, 11 do
-				op[j] = op[j] or gbit(dt, 24 - j)
+			for j = 10, 15 do
+				op[j] = op[j] or gbit(dt, 28 - j)
 			end
 			for j = 19, 26 do
 				op[j] = op[j] or gbit(dt, 30 - j)
@@ -91,12 +91,12 @@ function onTick()
 
 		if ch == 0x47 then
 			if (dt & 0xffffff) == ID then
-				output.setBool(31, true)
+				output.setBool(8, true)
 			else
 				if (dt & 0xffffff) ~= 0 then
-					output.setBool(13, true)
+					output.setBool(6, true)
 				end
-				output.setBool(14, true)
+				output.setBool(7, true)
 			end
 		end
 	end
@@ -114,9 +114,9 @@ function onTick()
 			output.setBool(16, gbit(dt, 8))
 			output.setBool(17, gbit(dt, 9))
 		end
-		output.setBool(12, true)
+		output.setBool(9, true)
 	else
-		output.setBool(12, false)
+		output.setBool(9, false)
 	end
 
 
@@ -132,14 +132,16 @@ function onTick()
 		end
 	end
 
-	for j = 1, 11 do
+	for j = 1, 5 do
 		output.setBool(j, op[j])
+	end
+	for j = 10, 15 do
 		output.setBool(j, op[j])
 	end
 	for j = 19, 30 do
 		output.setBool(j, op[j])
 	end
-	output.setBool(32, s4x)
+	output.setBool(9, s4x)
 
 	output.setNumber(4, front_car)
 	output.setNumber(5, last_car)

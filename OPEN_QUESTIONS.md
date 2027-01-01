@@ -8,14 +8,6 @@
 
 ## 質問
 
-### `to NITS` の B5 は常に false でよいか
-
-- 対象: `CHUSO2000_Signal_Gateway`
-- 状況: NITS バスへ出す `to NITS` の B5 は、`CONST_BOOL`（常時 ON）を `NOT` した値、つまり常に false である。B5 に対応する信号源は、どこにもつながっていない。ノード名は `to_nits_reserved_bit_fixed_value`（予約ビットを固定値にしたもの）である。
-- 分からないこと: NITS の仕様で B5 が何を表すか。常に false のままでよいか。
-- 選択肢: 予約ビットなので、false のままでよい／何かをつなぐ予定がある。
-- 回答:
-
 ### `CHUSO1800_Traction_Controller_main_renamed.sw-net` の扱い
 
 - 状況: 利用者の回答は「`rename-and-sort` スキルの残骸なので消してよい」だった。ただし、2 つのファイルは同じ内容ではない。`THRESHOLD` 6 個の `max`（`main.sw-net` は 1、改名版は 0）、`PROPERTY_TOGGLE` 2 個のラベル、Lua の `script_ref` が違う。`CHUSO1800_Traction_Controller/SPEC.md` は改名版のノード名で書いてある。

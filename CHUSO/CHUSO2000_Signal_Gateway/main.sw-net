@@ -27,9 +27,9 @@ module main
 
   # --- NITS RX: decode incoming NITS bus frame ---
   inst LUA nits_rx_decoder_lua (script_ref="scripts/n466.lua") : composite="from NITS" -> composite=nits_rx_decoder_lua_composite
-  inst COMPOSITE_READ_BOOLEAN rx_addr_conflict_read (channel=13) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_conflict_read_out
-  inst COMPOSITE_READ_BOOLEAN rx_addr_not_mine_read (channel=14) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_not_mine_read_out
-  inst COMPOSITE_READ_BOOLEAN rx_addr_matched_read (channel=31) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_matched_read_out
+  inst COMPOSITE_READ_BOOLEAN rx_addr_conflict_read (channel=6) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_conflict_read_out
+  inst COMPOSITE_READ_BOOLEAN rx_addr_not_mine_read (channel=7) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_not_mine_read_out
+  inst COMPOSITE_READ_BOOLEAN rx_addr_matched_read (channel=8) : composite=nits_rx_decoder_lua_composite -> out=rx_addr_matched_read_out
   inst COMPOSITE_READ_BOOLEAN nits_rx_raw_passthrough_bit (channel=11) : composite="from NITS" -> out=nits_rx_raw_passthrough_bit_out
   inst COMPOSITE_READ_BOOLEAN rx_decoded_op1_read (channel=1) : composite=nits_rx_decoder_lua_composite -> out=rx_decoded_op1_read_out
 
@@ -61,10 +61,9 @@ module main
   inst COMPOSITE_READ_BOOLEAN cc3_front_direction_select_front_read (channel=6) : composite="Control Commands Type 3 front" -> out=cc3_front_direction_select_front_read_out
   inst COMPOSITE_READ_BOOLEAN cc3_front_emergency_brake_read (channel=1) : composite="Control Commands Type 3 front" -> out=cc3_front_emergency_brake_read_out
   inst COMPOSITE_READ_BOOLEAN cc3_front_direction_select_back_read (channel=7) : composite="Control Commands Type 3 front" -> out=cc3_front_direction_select_back_read_out
+  inst COMPOSITE_READ_BOOLEAN cc3_front_single_car_select_ok_read (channel=8) : composite="Control Commands Type 3 front" -> out=cc3_front_single_car_select_ok_read_out
   inst COMPOSITE_READ_BOOLEAN cc3_front_direction_select_conflict_read (channel=9) : composite="Control Commands Type 3 front" -> out=cc3_front_direction_select_conflict_read_out
   inst COMPOSITE_READ_BOOLEAN cc3_front_id_tx_flag_read (channel=32) : composite="Control Commands Type 3 front" -> out=cc3_front_id_tx_flag_read_out
-  inst NOT to_nits_reserved_bit_fixed_value : a=to_nits_reserved_bit_base_const_out -> out=to_nits_reserved_bit_fixed_value_out
-  inst CONST_BOOL to_nits_reserved_bit_base_const : -> out=to_nits_reserved_bit_base_const_out
 
   # --- Car fault aggregation ---
   inst COMPOSITE_READ_BOOLEAN motor_lua_fault_read (channel=1) : composite="Rolling Stock Status w/ Inertia Composite" -> out=motor_lua_fault_read_out
@@ -159,8 +158,8 @@ module main
   inst COMPOSITE_READ_BOOLEAN passenger_info_off_remote_read (channel=20) : composite=nits_rx_decoder_lua_composite -> out=passenger_info_off_remote_read_out
   inst COMPOSITE_READ_BOOLEAN front_pantograph_lock_local_read (channel=16) : composite=door_status_decoder_lua_composite -> out=front_pantograph_lock_local_read_out
   inst COMPOSITE_READ_BOOLEAN front_pantograph_raise_lower_local_read (channel=15) : composite=door_status_decoder_lua_composite -> out=front_pantograph_raise_lower_local_read_out
-  inst COMPOSITE_READ_BOOLEAN pantograph_raise_signal_read (channel=6) : composite=nits_rx_decoder_lua_composite -> out=pantograph_raise_signal_read_out
-  inst COMPOSITE_READ_BOOLEAN pantograph_lower_signal_read (channel=7) : composite=nits_rx_decoder_lua_composite -> out=pantograph_lower_signal_read_out
+  inst COMPOSITE_READ_BOOLEAN pantograph_raise_signal_read (channel=10) : composite=nits_rx_decoder_lua_composite -> out=pantograph_raise_signal_read_out
+  inst COMPOSITE_READ_BOOLEAN pantograph_lower_signal_read (channel=11) : composite=nits_rx_decoder_lua_composite -> out=pantograph_lower_signal_read_out
   inst COMPOSITE_READ_BOOLEAN rear_pantograph_lock_local_read (channel=14) : composite=door_status_decoder_lua_composite -> out=rear_pantograph_lock_local_read_out
   inst COMPOSITE_READ_BOOLEAN rear_pantograph_raise_lower_local_read (channel=13) : composite=door_status_decoder_lua_composite -> out=rear_pantograph_raise_lower_local_read_out
   inst SR_LATCH isolate_via_neighbor_latch : r=isolate_via_neighbor_reset_or_out, s=isolate_via_neighbor_start_read_out -> q=isolate_via_neighbor_latch_q
@@ -254,6 +253,6 @@ module main
   # --- NITS TX: assemble command composite & write to bus ---
   inst COMPOSITE_WRITE_NUMBER nits_tx_number_write (count=6, offset=4) : in1=brake_cylinder_pressure_read_out, in2=motor_current_gated_by_axle_out, in3=simpleif_cmd_value_back_read_out, in4=simpleif_cmd_value_front_read_out, in5=nits_ext_enabled_flag_number_out, in6=total_car_count_for_nits_read_out, inc="Control Commands Type 3 front" -> out=nits_tx_number_write_out
   inst COMPOSITE_WRITE_BOOLEAN nits_tx_command_write (count=7, offset=3) : in1=car_fault_report_or_out, in2="Door Open (A)", in3="Door Open (B)", in4=rx_addr_conflict_read_out, in5=simpleif_interrupt_trigger_or_out, in6=simpleif_push_trigger_or_out, in7=simpleif_override_trigger_or_out, inc=nits_tx_number_write_out -> out=nits_tx_command_write_out
-  inst COMPOSITE_WRITE_BOOLEAN nits_tx_bus_write (count=6, offset=1) : in1=nits_tx_strobe_cap_out, in2=cc3_front_direction_select_front_read_out, in3=cc3_front_direction_select_back_read_out, in4=cc3_front_emergency_brake_read_out, in5=to_nits_reserved_bit_fixed_value_out, in6=cc3_front_direction_select_conflict_read_out, inc=nits_tx_encoder_lua_composite -> out="to NITS"
+  inst COMPOSITE_WRITE_BOOLEAN nits_tx_bus_write (count=6, offset=1) : in1=nits_tx_strobe_cap_out, in2=cc3_front_direction_select_front_read_out, in3=cc3_front_direction_select_back_read_out, in4=cc3_front_emergency_brake_read_out, in5=cc3_front_single_car_select_ok_read_out, in6=cc3_front_direction_select_conflict_read_out, inc=nits_tx_encoder_lua_composite -> out="to NITS"
 
 end
