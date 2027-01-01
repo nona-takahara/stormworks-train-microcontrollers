@@ -28,7 +28,7 @@ local function run(inertia)
 end
 
 local function gains(sim)
-    return { sim:signal("kp_sel"), sim:signal("ki_sel"), sim:signal("kd_sel"), sim:signal("clamp_sel") }
+    return { sim:signal("p_gain"), sim:signal("i_gain"), sim:signal("d_gain"), sim:signal("clamp_size") }
 end
 
 local function same(a, b)

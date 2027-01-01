@@ -26,8 +26,8 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": 15.5,
-        "y": 140
+        "x": 3,
+        "y": 5.5
       }
     },
     {
@@ -71,8 +71,8 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": 12,
-        "y": 12
+        "x": 3,
+        "y": 7.75
       }
     },
     {
@@ -80,8 +80,8 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 13.5,
-        "y": 13.5
+        "x": 10.5,
+        "y": 5
       }
     },
     {
@@ -89,8 +89,8 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 27.5,
-        "y": 333.25
+        "x": 10.5,
+        "y": 6
       }
     },
     {
@@ -132,271 +132,15 @@
   ],
   "instances": [
     {
-      "id": "brake_dummy",
-      "type": "CONST",
-      "position": {
-        "x": 13.5,
-        "y": 12
-      }
-    },
-    {
-      "id": "clamp_read",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": 21.5,
-        "y": 324.25
-      }
-    },
-    {
-      "id": "clamp_select",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 23.25,
-        "y": 326.5
-      }
-    },
-    {
-      "id": "free_wheel_speed",
+      "id": "back_coupled_pulse",
       "type": "FUNC_NUM_1",
-      "position": {
-        "x": 31,
-        "y": 154
-      }
-    },
-    {
-      "id": "kd_read",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": 21.5,
-        "y": 321.25
-      }
-    },
-    {
-      "id": "kd_select",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 23.25,
-        "y": 321.75
-      }
-    },
-    {
-      "id": "ki_read",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": 21.5,
-        "y": 318.25
-      }
-    },
-    {
-      "id": "ki_select",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 23.25,
-        "y": 318.75
-      }
-    },
-    {
-      "id": "kp_read",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": 21.5,
-        "y": 315.25
-      }
-    },
-    {
-      "id": "kp_select",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 23.25,
-        "y": 315.75
-      }
-    },
-    {
-      "id": "n20",
-      "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -0.75,
-        "y": 5.5
-      }
-    },
-    {
-      "id": "n21",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 8.25
-      }
-    },
-    {
-      "id": "n24",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 4.25
-      }
-    },
-    {
-      "id": "n29",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": -8.75,
-        "y": -4.5
-      }
-    },
-    {
-      "id": "n30",
-      "type": "ADD",
-      "position": {
-        "x": -7.5,
-        "y": -4.75
-      }
-    },
-    {
-      "id": "n31",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": -2,
-        "y": 7.25
-      }
-    },
-    {
-      "id": "n34",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 6.25
-      }
-    },
-    {
-      "id": "n35",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 5.25
-      }
-    },
-    {
-      "id": "n44",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": 1.75,
-        "y": 5
-      }
-    },
-    {
-      "id": "n49",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 2
-      }
-    },
-    {
-      "id": "n55",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": 8.25
-      }
-    },
-    {
-      "id": "n61",
-      "type": "CONST",
-      "position": {
-        "x": 1.75,
-        "y": 5.5
-      }
-    },
-    {
-      "id": "n63",
-      "type": "DELTA",
-      "position": {
-        "x": -3.25,
-        "y": 2
-      }
-    },
-    {
-      "id": "n64",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": 3.75
-      }
-    },
-    {
-      "id": "n65",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": 5.75
-      }
-    },
-    {
-      "id": "n66",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": 4.75
-      }
-    },
-    {
-      "id": "n68",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
         "y": 3
       }
     },
     {
-      "id": "n69",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -3.25,
-        "y": 2.5
-      }
-    },
-    {
-      "id": "n70",
-      "type": "DELTA",
-      "position": {
-        "x": -2,
-        "y": 3
-      }
-    },
-    {
-      "id": "n71",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -3.25,
-        "y": 5.75
-      }
-    },
-    {
-      "id": "n72",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": 5.25
-      }
-    },
-    {
-      "id": "n73",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": 4.25
-      }
-    },
-    {
-      "id": "n74",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -0.75,
-        "y": 8.5
-      }
-    },
-    {
-      "id": "n75",
+      "id": "back_coupling_correction",
       "type": "FUNC_NUM_8",
       "position": {
         "x": 0.5,
@@ -404,7 +148,47 @@
       }
     },
     {
-      "id": "n76",
+      "id": "back_drive_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 6.25
+      }
+    },
+    {
+      "id": "back_drive_sum_or_correction",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": 5.75
+      }
+    },
+    {
+      "id": "back_heartbeat",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 2
+      }
+    },
+    {
+      "id": "back_heartbeat_delta",
+      "type": "DELTA",
+      "position": {
+        "x": -3.25,
+        "y": 2
+      }
+    },
+    {
+      "id": "back_id",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 3
+      }
+    },
+    {
+      "id": "back_line_write",
       "type": "COMPOSITE_WRITE_NUMBER",
       "position": {
         "x": -0.75,
@@ -412,255 +196,79 @@
       }
     },
     {
-      "id": "n77",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": 0.5
-      }
-    },
-    {
-      "id": "n78",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": -3.5
-      }
-    },
-    {
-      "id": "n79",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": -2,
-        "y": -0.5
-      }
-    },
-    {
-      "id": "n80",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": -1.5
-      }
-    },
-    {
-      "id": "n81",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": -2.5
-      }
-    },
-    {
-      "id": "n82",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": -5.75
-      }
-    },
-    {
-      "id": "n83",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": 0.5
-      }
-    },
-    {
-      "id": "n84",
-      "type": "DELTA",
-      "position": {
-        "x": -3.25,
-        "y": -5.75
-      }
-    },
-    {
-      "id": "n85",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": -4
-      }
-    },
-    {
-      "id": "n86",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": -2
-      }
-    },
-    {
-      "id": "n87",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -2,
-        "y": -3
-      }
-    },
-    {
-      "id": "n88",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -4.5,
-        "y": -4.75
-      }
-    },
-    {
-      "id": "n89",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -3.25,
-        "y": -5.25
-      }
-    },
-    {
-      "id": "n90",
+      "id": "back_link_change",
       "type": "DELTA",
       "position": {
         "x": -2,
-        "y": -4.75
-      }
-    },
-    {
-      "id": "n91",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -3.25,
-        "y": -2
-      }
-    },
-    {
-      "id": "n92",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": -2.5
-      }
-    },
-    {
-      "id": "n93",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -3.25,
-        "y": -3.5
-      }
-    },
-    {
-      "id": "n94",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -0.75,
-        "y": 0.75
-      }
-    },
-    {
-      "id": "n95",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": 0.5,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "n96",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 4.25,
-        "y": 2.25
-      }
-    },
-    {
-      "id": "n98",
-      "type": "FUNC_NUM_1",
-      "position": {
-        "x": -0.75,
         "y": 3
       }
     },
     {
-      "id": "n99",
+      "id": "back_linked",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "back_mass_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 4.25
+      }
+    },
+    {
+      "id": "back_mass_sum_delayed",
       "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 4.25
+      }
+    },
+    {
+      "id": "back_resist_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "back_resist_sum_delayed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "back_velocity",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 8.25
+      }
+    },
+    {
+      "id": "back_velocity_before_link",
+      "type": "FUNC_NUM_3",
       "position": {
         "x": -0.75,
-        "y": -4.75
+        "y": 8.5
       }
     },
     {
-      "id": "n101",
-      "type": "ADD",
-      "position": {
-        "x": -10,
-        "y": 0.75
-      }
-    },
-    {
-      "id": "n103",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": -7.5,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "n104",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": -7.5,
-        "y": -2.5
-      }
-    },
-    {
-      "id": "n107",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -12.5,
-        "y": 0
-      }
-    },
-    {
-      "id": "n108",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -12.5,
-        "y": -3
-      }
-    },
-    {
-      "id": "n109",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -12.5,
-        "y": 0.5
-      }
-    },
-    {
-      "id": "n113",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -11.25,
-        "y": -3.5
-      }
-    },
-    {
-      "id": "n114",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -11.25,
-        "y": -0.5
-      }
-    },
-    {
-      "id": "n115",
+      "id": "back_velocity_delayed",
       "type": "FUNC_NUM_1",
       "position": {
-        "x": -11.25,
-        "y": 0.5
+        "x": -3.25,
+        "y": 8.25
       }
     },
     {
-      "id": "n119",
+      "id": "base_resist",
       "type": "FUNC_NUM_3",
       "position": {
         "x": -8.75,
@@ -668,55 +276,7 @@
       }
     },
     {
-      "id": "n120",
-      "type": "COUNTER",
-      "position": {
-        "x": -11.25,
-        "y": -2.5
-      }
-    },
-    {
-      "id": "n121",
-      "type": "THRESHOLD",
-      "position": {
-        "x": -13.75,
-        "y": -2
-      }
-    },
-    {
-      "id": "n122",
-      "type": "NOT",
-      "position": {
-        "x": -12.5,
-        "y": -2.25
-      }
-    },
-    {
-      "id": "n123",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -10,
-        "y": -3.5
-      }
-    },
-    {
-      "id": "n124",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": -8.75,
-        "y": -3.5
-      }
-    },
-    {
-      "id": "n128",
-      "type": "COMPOSITE_READ_NUMBER",
-      "position": {
-        "x": -8.75,
-        "y": 1.5
-      }
-    },
-    {
-      "id": "n129",
+      "id": "brake_decel",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -8.75,
@@ -724,127 +284,23 @@
       }
     },
     {
-      "id": "n130",
-      "type": "COMPOSITE_READ_NUMBER",
+      "id": "brake_dummy",
+      "type": "CONST",
       "position": {
-        "x": -8.75,
-        "y": -5
+        "x": 9.25,
+        "y": 5
       }
     },
     {
-      "id": "n141",
-      "type": "PROPERTY_DROPDOWN",
-      "position": {
-        "x": 3,
-        "y": 1.5
-      }
-    },
-    {
-      "id": "n142",
-      "type": "THRESHOLD",
-      "position": {
-        "x": 4.25,
-        "y": 1.5
-      }
-    },
-    {
-      "id": "n143",
-      "type": "THRESHOLD",
-      "position": {
-        "x": 4.25,
-        "y": 0.5
-      }
-    },
-    {
-      "id": "n144",
-      "type": "AND",
-      "position": {
-        "x": 5.5,
-        "y": 1.25
-      }
-    },
-    {
-      "id": "n145",
-      "type": "OR",
+      "id": "clamp_size",
+      "type": "FUNC_NUM_3",
       "position": {
         "x": 6.75,
-        "y": 1.25
+        "y": 6.75
       }
     },
     {
-      "id": "n146",
-      "type": "COMPOSITE_READ_BOOLEAN",
-      "position": {
-        "x": 4.25,
-        "y": 1
-      }
-    },
-    {
-      "id": "n147",
-      "type": "PID_ADVANCED",
-      "position": {
-        "x": 8,
-        "y": 1.5
-      }
-    },
-    {
-      "id": "n148",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": 6.75,
-        "y": 3
-      }
-    },
-    {
-      "id": "n149",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": 6.75,
-        "y": 2.5
-      }
-    },
-    {
-      "id": "n150",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": 6.75,
-        "y": 2
-      }
-    },
-    {
-      "id": "n152",
-      "type": "NOT",
-      "position": {
-        "x": 5.5,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "n153",
-      "type": "THRESHOLD",
-      "position": {
-        "x": 1.75,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "n154",
-      "type": "PULSE",
-      "position": {
-        "x": 3,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "n155",
-      "type": "AND",
-      "position": {
-        "x": 5.5,
-        "y": 0.25
-      }
-    },
-    {
-      "id": "n157",
+      "id": "clamp_size_property",
       "type": "PROPERTY_NUMBER",
       "position": {
         "x": 9.25,
@@ -852,7 +308,415 @@
       }
     },
     {
-      "id": "n158",
+      "id": "curve_resist",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -11.25,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "curve_resist_pool",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -10,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "curve_resist_smoothed",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -8.75,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "d_gain",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 6.75,
+        "y": 6
+      }
+    },
+    {
+      "id": "d_gain_property",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 2
+      }
+    },
+    {
+      "id": "drive_sum_to_back",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "id": "drive_sum_to_front",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 5.75
+      }
+    },
+    {
+      "id": "enabled_always",
+      "type": "AND",
+      "position": {
+        "x": 5.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "enabled_by_b1",
+      "type": "AND",
+      "position": {
+        "x": 5.5,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "free_wheel_speed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": 9.25,
+        "y": 6
+      }
+    },
+    {
+      "id": "front_coupled_pulse",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -0.75,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "front_coupling_correction",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "front_drive_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -1.5
+      }
+    },
+    {
+      "id": "front_drive_sum_or_correction",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": -2
+      }
+    },
+    {
+      "id": "front_heartbeat",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -5.75
+      }
+    },
+    {
+      "id": "front_heartbeat_delta",
+      "type": "DELTA",
+      "position": {
+        "x": -3.25,
+        "y": -5.75
+      }
+    },
+    {
+      "id": "front_id",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "front_line_write",
+      "type": "COMPOSITE_WRITE_NUMBER",
+      "position": {
+        "x": -0.75,
+        "y": 5.5
+      }
+    },
+    {
+      "id": "front_link_change",
+      "type": "DELTA",
+      "position": {
+        "x": -2,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "front_linked",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": -5.25
+      }
+    },
+    {
+      "id": "front_mass_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "front_mass_sum_delayed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "front_resist_sum",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "front_resist_sum_delayed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "front_velocity",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "front_velocity_before_link",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -0.75,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "front_velocity_delayed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "heartbeat",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": 1.75,
+        "y": 5
+      }
+    },
+    {
+      "id": "i_gain",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 6.75,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "i_gain_property",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "inertia_clamp_size",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 4.25,
+        "y": 6.75
+      }
+    },
+    {
+      "id": "inertia_d_gain",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 4.25,
+        "y": 6
+      }
+    },
+    {
+      "id": "inertia_i_gain",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 4.25,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "inertia_p_gain",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 4.25,
+        "y": 4.5
+      }
+    },
+    {
+      "id": "main_mass",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": -4.5
+      }
+    },
+    {
+      "id": "mass_delta",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": -5
+      }
+    },
+    {
+      "id": "mass_sum_to_back",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -4
+      }
+    },
+    {
+      "id": "mass_sum_to_front",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 3.75
+      }
+    },
+    {
+      "id": "mode_is_always_on",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 4.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "mode_is_enable_by_b1",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 4.25,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "momelink_id",
+      "type": "CONST",
+      "position": {
+        "x": 1.75,
+        "y": 5.5
+      }
+    },
+    {
+      "id": "motor_accel",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "own_drive_dv",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -7.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "own_mass",
+      "type": "ADD",
+      "position": {
+        "x": -7.5,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "own_resist_dv",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -7.5,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "p_gain",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 6.75,
+        "y": 4.5
+      }
+    },
+    {
+      "id": "p_gain_property",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 3
+      }
+    },
+    {
+      "id": "pid_active",
+      "type": "OR",
+      "position": {
+        "x": 6.75,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "pid_enable_b1",
+      "type": "COMPOSITE_READ_BOOLEAN",
+      "position": {
+        "x": 4.25,
+        "y": 1
+      }
+    },
+    {
+      "id": "pid_mode",
+      "type": "PROPERTY_DROPDOWN",
+      "position": {
+        "x": 3,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "pid_not_reset",
+      "type": "NOT",
+      "position": {
+        "x": 5.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "pid_output_clamp",
       "type": "FUNC_NUM_3",
       "position": {
         "x": 9.25,
@@ -860,7 +724,7 @@
       }
     },
     {
-      "id": "n159",
+      "id": "pid_reset",
       "type": "OR",
       "position": {
         "x": 4.25,
@@ -868,7 +732,55 @@
       }
     },
     {
-      "id": "n160",
+      "id": "pitch",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "resist_sum_to_back",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -3
+      }
+    },
+    {
+      "id": "resist_sum_to_front",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 4.75
+      }
+    },
+    {
+      "id": "running_resist",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -11.25,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "slope_accel",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -11.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "speed",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "speed_delta",
       "type": "DELTA",
       "position": {
         "x": 1.75,
@@ -876,7 +788,7 @@
       }
     },
     {
-      "id": "n161",
+      "id": "speed_delta_abs",
       "type": "ABS",
       "position": {
         "x": 3,
@@ -884,7 +796,15 @@
       }
     },
     {
-      "id": "n162",
+      "id": "speed_jump_limit",
+      "type": "CONST",
+      "position": {
+        "x": 3,
+        "y": -1.75
+      }
+    },
+    {
+      "id": "speed_jumped",
       "type": "GREATER_THAN",
       "position": {
         "x": 4.25,
@@ -892,11 +812,91 @@
       }
     },
     {
-      "id": "n163",
-      "type": "CONST",
+      "id": "speed_pid",
+      "type": "PID_ADVANCED",
+      "position": {
+        "x": 8,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "start_resist_blend",
+      "type": "COUNTER",
+      "position": {
+        "x": -11.25,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "stop_state_changed",
+      "type": "PULSE",
       "position": {
         "x": 3,
-        "y": -1.75
+        "y": -0.25
+      }
+    },
+    {
+      "id": "target_is_moving",
+      "type": "NOT",
+      "position": {
+        "x": -12.5,
+        "y": -2.25
+      }
+    },
+    {
+      "id": "target_is_zero",
+      "type": "THRESHOLD",
+      "position": {
+        "x": -13.75,
+        "y": -2
+      }
+    },
+    {
+      "id": "target_velocity",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 4.25,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "train_mass_plus_own",
+      "type": "ADD",
+      "position": {
+        "x": -10,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "velocity_is_zero",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 1.75,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "velocity_to_back",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -2,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "velocity_to_front",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -2,
+        "y": 7.25
+      }
+    },
+    {
+      "id": "yaw_rate",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": -3
       }
     }
   ],
