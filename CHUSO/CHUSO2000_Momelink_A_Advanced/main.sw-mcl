@@ -1,0 +1,906 @@
+{
+  "formatVersion": "stormworks-sw-mcl-v1",
+  "sourceName": "CHUSO2000_Momelink_A_Advanced.xml",
+  "moduleId": "main",
+  "ports": [
+    {
+      "name": "Additional Data for Back",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2,
+        "y": -1
+      }
+    },
+    {
+      "name": "Additional Data for Front",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2,
+        "y": 6.75
+      }
+    },
+    {
+      "name": "Inertia Composite",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": 15.5,
+        "y": 140
+      }
+    },
+    {
+      "name": "Momelink Input",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -8.75,
+        "y": 2.75
+      }
+    },
+    {
+      "name": "Momelink Line Back",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -5.75,
+        "y": 6.75
+      }
+    },
+    {
+      "name": "Momelink Line Front",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -5.75,
+        "y": -1
+      }
+    },
+    {
+      "name": "Physics Input (Z+ is front)",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -13.75,
+        "y": 0.5
+      }
+    },
+    {
+      "name": "Rail Adhesion",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "name": "Brake",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 13.5,
+        "y": 13.5
+      }
+    },
+    {
+      "name": "Free Wheel Speed",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 27.5,
+        "y": 333.25
+      }
+    },
+    {
+      "name": "Momelink Line Back_2",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 0.5,
+        "y": -0.75
+      }
+    },
+    {
+      "name": "Momelink Line Front_2",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 1.75,
+        "y": 7
+      }
+    },
+    {
+      "name": "Output / Target velocity [m/s]",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 5.5,
+        "y": 3
+      }
+    },
+    {
+      "name": "PID Output",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 10.5,
+        "y": 2.75
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "brake_dummy",
+      "type": "CONST",
+      "position": {
+        "x": 13.5,
+        "y": 12
+      }
+    },
+    {
+      "id": "clamp_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 21.5,
+        "y": 324.25
+      }
+    },
+    {
+      "id": "clamp_select",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 23.25,
+        "y": 326.5
+      }
+    },
+    {
+      "id": "free_wheel_speed",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": 31,
+        "y": 154
+      }
+    },
+    {
+      "id": "kd_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 21.5,
+        "y": 321.25
+      }
+    },
+    {
+      "id": "kd_select",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 23.25,
+        "y": 321.75
+      }
+    },
+    {
+      "id": "ki_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 21.5,
+        "y": 318.25
+      }
+    },
+    {
+      "id": "ki_select",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 23.25,
+        "y": 318.75
+      }
+    },
+    {
+      "id": "kp_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 21.5,
+        "y": 315.25
+      }
+    },
+    {
+      "id": "kp_select",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 23.25,
+        "y": 315.75
+      }
+    },
+    {
+      "id": "n20",
+      "type": "COMPOSITE_WRITE_NUMBER",
+      "position": {
+        "x": -0.75,
+        "y": 5.5
+      }
+    },
+    {
+      "id": "n21",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 8.25
+      }
+    },
+    {
+      "id": "n24",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 4.25
+      }
+    },
+    {
+      "id": "n29",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": -4.5
+      }
+    },
+    {
+      "id": "n30",
+      "type": "ADD",
+      "position": {
+        "x": -7.5,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "n31",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -2,
+        "y": 7.25
+      }
+    },
+    {
+      "id": "n34",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 6.25
+      }
+    },
+    {
+      "id": "n35",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "n44",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": 1.75,
+        "y": 5
+      }
+    },
+    {
+      "id": "n49",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 2
+      }
+    },
+    {
+      "id": "n55",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 8.25
+      }
+    },
+    {
+      "id": "n61",
+      "type": "CONST",
+      "position": {
+        "x": 1.75,
+        "y": 5.5
+      }
+    },
+    {
+      "id": "n63",
+      "type": "DELTA",
+      "position": {
+        "x": -3.25,
+        "y": 2
+      }
+    },
+    {
+      "id": "n64",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 3.75
+      }
+    },
+    {
+      "id": "n65",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 5.75
+      }
+    },
+    {
+      "id": "n66",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": 4.75
+      }
+    },
+    {
+      "id": "n68",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 3
+      }
+    },
+    {
+      "id": "n69",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "n70",
+      "type": "DELTA",
+      "position": {
+        "x": -2,
+        "y": 3
+      }
+    },
+    {
+      "id": "n71",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": 5.75
+      }
+    },
+    {
+      "id": "n72",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 5.25
+      }
+    },
+    {
+      "id": "n73",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 4.25
+      }
+    },
+    {
+      "id": "n74",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -0.75,
+        "y": 8.5
+      }
+    },
+    {
+      "id": "n75",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0.5,
+        "y": 7.5
+      }
+    },
+    {
+      "id": "n76",
+      "type": "COMPOSITE_WRITE_NUMBER",
+      "position": {
+        "x": -0.75,
+        "y": -2.25
+      }
+    },
+    {
+      "id": "n77",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "n78",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "n79",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -2,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "n80",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -1.5
+      }
+    },
+    {
+      "id": "n81",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "n82",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -5.75
+      }
+    },
+    {
+      "id": "n83",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "n84",
+      "type": "DELTA",
+      "position": {
+        "x": -3.25,
+        "y": -5.75
+      }
+    },
+    {
+      "id": "n85",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -4
+      }
+    },
+    {
+      "id": "n86",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -2
+      }
+    },
+    {
+      "id": "n87",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2,
+        "y": -3
+      }
+    },
+    {
+      "id": "n88",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -4.5,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "n89",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": -5.25
+      }
+    },
+    {
+      "id": "n90",
+      "type": "DELTA",
+      "position": {
+        "x": -2,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "n91",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -3.25,
+        "y": -2
+      }
+    },
+    {
+      "id": "n92",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "n93",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -3.25,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "n94",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -0.75,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "n95",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "n96",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 4.25,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "n98",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -0.75,
+        "y": 3
+      }
+    },
+    {
+      "id": "n99",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -0.75,
+        "y": -4.75
+      }
+    },
+    {
+      "id": "n101",
+      "type": "ADD",
+      "position": {
+        "x": -10,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "n103",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -7.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "n104",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": -7.5,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "n107",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "n108",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": -3
+      }
+    },
+    {
+      "id": "n109",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -12.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "n113",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -11.25,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "n114",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -11.25,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "n115",
+      "type": "FUNC_NUM_1",
+      "position": {
+        "x": -11.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "n119",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -8.75,
+        "y": -2.25
+      }
+    },
+    {
+      "id": "n120",
+      "type": "COUNTER",
+      "position": {
+        "x": -11.25,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "n121",
+      "type": "THRESHOLD",
+      "position": {
+        "x": -13.75,
+        "y": -2
+      }
+    },
+    {
+      "id": "n122",
+      "type": "NOT",
+      "position": {
+        "x": -12.5,
+        "y": -2.25
+      }
+    },
+    {
+      "id": "n123",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -10,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "n124",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -8.75,
+        "y": -3.5
+      }
+    },
+    {
+      "id": "n128",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "n129",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": -0.75
+      }
+    },
+    {
+      "id": "n130",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -8.75,
+        "y": -5
+      }
+    },
+    {
+      "id": "n141",
+      "type": "PROPERTY_DROPDOWN",
+      "position": {
+        "x": 3,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "n142",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 4.25,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "n143",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 4.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "n144",
+      "type": "AND",
+      "position": {
+        "x": 5.5,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "n145",
+      "type": "OR",
+      "position": {
+        "x": 6.75,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "n146",
+      "type": "COMPOSITE_READ_BOOLEAN",
+      "position": {
+        "x": 4.25,
+        "y": 1
+      }
+    },
+    {
+      "id": "n147",
+      "type": "PID_ADVANCED",
+      "position": {
+        "x": 8,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "n148",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 3
+      }
+    },
+    {
+      "id": "n149",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "n150",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 6.75,
+        "y": 2
+      }
+    },
+    {
+      "id": "n152",
+      "type": "NOT",
+      "position": {
+        "x": 5.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "n153",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 1.75,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "n154",
+      "type": "PULSE",
+      "position": {
+        "x": 3,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "n155",
+      "type": "AND",
+      "position": {
+        "x": 5.5,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "n157",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": 9.25,
+        "y": 1.75
+      }
+    },
+    {
+      "id": "n158",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 9.25,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "n159",
+      "type": "OR",
+      "position": {
+        "x": 4.25,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "n160",
+      "type": "DELTA",
+      "position": {
+        "x": 1.75,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "n161",
+      "type": "ABS",
+      "position": {
+        "x": 3,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "n162",
+      "type": "GREATER_THAN",
+      "position": {
+        "x": 4.25,
+        "y": -1.5
+      }
+    },
+    {
+      "id": "n163",
+      "type": "CONST",
+      "position": {
+        "x": 3,
+        "y": -1.75
+      }
+    }
+  ],
+  "warnings": [
+    "Imported 106 nodes, 172 links, and 1 submodules from XML."
+  ]
+}

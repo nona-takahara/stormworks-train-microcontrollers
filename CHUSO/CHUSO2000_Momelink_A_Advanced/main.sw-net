@@ -1,0 +1,116 @@
+# Momelink-A Advanced。仕様は SPEC.md。
+module main
+  port in "Momelink Line Front" : composite
+  port in "Momelink Line Back" : composite
+  port out "Momelink Line Front_2" : composite
+  port out "Momelink Line Back_2" : composite
+  port out "Output / Target velocity [m/s]" : number
+  port in "Physics Input (Z+ is front)" : composite
+  port in "Momelink Input" : composite
+  port in "Additional Data for Front" : composite
+  port in "Additional Data for Back" : composite
+  port out "PID Output" : number
+  port in "Inertia Composite" : composite
+  port in "Rail Adhesion" : number
+  port out "Brake" : number
+  port out "Free Wheel Speed" : number
+
+  inst COMPOSITE_WRITE_NUMBER n20 (count=6, offset=15) : in1=n61_value, in2=n31_out, in3=n65_out, in4=n66_out, in5=n64_out, in6=n44_out, inc="Additional Data for Front" -> out="Momelink Line Front_2"
+  inst COMPOSITE_READ_NUMBER n21 (channel=16) : composite="Momelink Line Back" -> out=n21_out
+  inst COMPOSITE_READ_NUMBER n24 (channel=19) : composite="Momelink Line Back" -> out=n24_out
+  inst PROPERTY_NUMBER n29 (value=35, n="Main Mass") : -> out=n29_out
+  inst ADD n30 : a=n29_out, b=n130_out -> out=n30_out
+  inst FUNC_NUM_8 n31 (expression="(z-x-(sgn(z-x)*min(abs(z-x),y)))*(1-a)+(w*a)") : x=n86_out, y=n87_out, z=n31_out, w=n55_out, a=n69_out -> out=n31_out
+  inst COMPOSITE_READ_NUMBER n34 (channel=17) : composite="Momelink Line Back" -> out=n34_out
+  inst COMPOSITE_READ_NUMBER n35 (channel=18) : composite="Momelink Line Back" -> out=n35_out
+  inst FUNC_NUM_1 n44 (expression="1-x") : x=n44_out -> out=n44_out
+  inst COMPOSITE_READ_NUMBER n49 (channel=20) : composite="Momelink Line Back" -> out=n49_out
+  inst FUNC_NUM_1 n55 (expression="x") : x=n21_out -> out=n55_out
+  inst CONST n61 (value=1911) : -> value=n61_value
+  inst DELTA n63 : a=n49_out -> out=n63_out
+  inst FUNC_NUM_3 n64 (expression="x*(abs(y))+z") : x=n73_out, y=n69_out, z=n30_out -> out=n64_out
+  inst FUNC_NUM_3 n65 (expression="x*(abs(y))-z") : x=n71_out, y=n69_out, z=n103_out -> out=n65_out
+  inst FUNC_NUM_3 n66 (expression="x*(abs(y))+z") : x=n72_out, y=n69_out, z=n104_out -> out=n66_out
+  inst COMPOSITE_READ_NUMBER n68 (channel=15) : composite="Momelink Line Back" -> out=n68_out
+  inst FUNC_NUM_3 n69 (expression="(1-min(abs(x-1911),1))*(abs(y))") : x=n68_out, y=n63_out -> out=n69_out
+  inst DELTA n70 : a=n69_out -> out=n70_out
+  inst FUNC_NUM_3 n71 (expression="y*max(z,0)+x*(1-max(z,0))") : x=n34_out, y=n75_out, z=n98_out -> out=n71_out
+  inst FUNC_NUM_1 n72 (expression="x") : x=n35_out -> out=n72_out
+  inst FUNC_NUM_1 n73 (expression="x") : x=n24_out -> out=n73_out
+  inst FUNC_NUM_3 n74 (expression="x*(1-z)+y*z") : x=n31_out, y=n74_out, z=n69_out -> out=n74_out
+  inst FUNC_NUM_8 n75 (expression="(x-y)*(z-a)/(z+w-a)") : x=n21_out, y=n74_out, z=n64_out, w=n85_out, a=n30_out -> out=n75_out
+  inst COMPOSITE_WRITE_NUMBER n76 (count=6, offset=15) : in1=n61_value, in2=n79_out, in3=n86_out, in4=n87_out, in5=n85_out, in6=n44_out, inc="Additional Data for Back" -> out="Momelink Line Back_2"
+  inst COMPOSITE_READ_NUMBER n77 (channel=16) : composite="Momelink Line Front" -> out=n77_out
+  inst COMPOSITE_READ_NUMBER n78 (channel=19) : composite="Momelink Line Front" -> out=n78_out
+  inst FUNC_NUM_8 n79 (expression="(z-x-(sgn(z-x)*min(abs(z-x),y)))*(1-a)+(w*a)") : x=n65_out, y=n66_out, z=n79_out, w=n83_out, a=n89_out -> out=n79_out
+  inst COMPOSITE_READ_NUMBER n80 (channel=17) : composite="Momelink Line Front" -> out=n80_out
+  inst COMPOSITE_READ_NUMBER n81 (channel=18) : composite="Momelink Line Front" -> out=n81_out
+  inst COMPOSITE_READ_NUMBER n82 (channel=20) : composite="Momelink Line Front" -> out=n82_out
+  inst FUNC_NUM_1 n83 (expression="x") : x=n77_out -> out=n83_out
+  inst DELTA n84 : a=n82_out -> out=n84_out
+  inst FUNC_NUM_3 n85 (expression="x*(abs(y))+z") : x=n93_out, y=n89_out, z=n30_out -> out=n85_out
+  inst FUNC_NUM_3 n86 (expression="x*(abs(y))+z") : x=n91_out, y=n89_out, z=n103_out -> out=n86_out
+  inst FUNC_NUM_3 n87 (expression="x*(abs(y))+z") : x=n92_out, y=n89_out, z=n104_out -> out=n87_out
+  inst COMPOSITE_READ_NUMBER n88 (channel=15) : composite="Momelink Line Front" -> out=n88_out
+  inst FUNC_NUM_3 n89 (expression="(1-min(abs(x-1911),1))*(abs(y))") : x=n88_out, y=n84_out -> out=n89_out
+  inst DELTA n90 : a=n89_out -> out=n90_out
+  inst FUNC_NUM_3 n91 (expression="y*max(z,0)+x*(1-max(z,0))") : x=n80_out, y=n95_out, z=n99_out -> out=n91_out
+  inst FUNC_NUM_1 n92 (expression="x") : x=n81_out -> out=n92_out
+  inst FUNC_NUM_1 n93 (expression="x") : x=n78_out -> out=n93_out
+  inst FUNC_NUM_3 n94 (expression="x*(1-z)+y*z") : x=n79_out, y=n94_out, z=n89_out -> out=n94_out
+  inst FUNC_NUM_8 n95 (expression="(x-y)*(z-a)/(z+w-a)") : x=n77_out, y=n94_out, z=n85_out, w=n64_out, a=n30_out -> out=n95_out
+  inst FUNC_NUM_3 n96 (expression="(y-x)/2") : x=n31_out, y=n79_out, z=n103_out -> out=n96_out, out="Output / Target velocity [m/s]"
+  inst FUNC_NUM_1 n98 (expression="x") : x=n70_out -> out=n98_out
+  inst FUNC_NUM_1 n99 (expression="x") : x=n90_out -> out=n99_out
+  inst ADD n101 : a=n64_out, b=n85_out -> out=n101_out
+  inst FUNC_NUM_8 n103 (expression="(x+a)/60*(y/(z-y))") : x=n128_out, y=n30_out, z=n101_out, a=n115_out -> out=n103_out
+  inst FUNC_NUM_8 n104 (expression="(x+a+b)/60*(y/(z-y))") : x=n129_out, y=n30_out, z=n101_out, a=n119_out, b=n124_out -> out=n104_out
+  inst COMPOSITE_READ_NUMBER n107 (channel=9) : composite="Physics Input (Z+ is front)" -> out=n107_out
+  inst COMPOSITE_READ_NUMBER n108 (channel=11) : composite="Physics Input (Z+ is front)" -> out=n108_out
+  inst COMPOSITE_READ_NUMBER n109 (channel=15) : composite="Physics Input (Z+ is front)" -> out=n109_out
+  inst FUNC_NUM_3 n113 (expression="7.84*abs(x*pi2)/max(abs(y),1)") : x=n108_out, y=n107_out -> out=n113_out
+  inst FUNC_NUM_3 n114 (expression="(12+0.9*abs(x)+0.027*abs(x*x)/(z-y))") : x=n107_out, y=n30_out, z=n101_out -> out=n114_out
+  inst FUNC_NUM_1 n115 (expression="-9.8*x*pi2") : x=n109_out -> out=n115_out
+  inst FUNC_NUM_3 n119 (expression="lerp(x/1000,0.03,y)") : x=n114_out, y=n120_out -> out=n119_out
+  inst COUNTER n120 (reset_value=0, increment=0.02, min=0, max=1, clamp="on") : down=n122_out, up=n121_out -> out=n120_out
+  inst THRESHOLD n121 (min=0, max=0) : value=n96_out -> out=n121_out
+  inst NOT n122 : a=n121_out -> out=n122_out
+  inst FUNC_NUM_3 n123 (expression="x+y-z") : x=n113_out, y=n123_out, z=n124_out -> out=n123_out
+  inst FUNC_NUM_3 n124 (expression="min(clamp(y,x/100,max(x/10,0.001)),x)") : x=n123_out, y=n124_out -> out=n124_out
+  inst COMPOSITE_READ_NUMBER n128 (channel=2) : composite="Momelink Input" -> out=n128_out
+  inst COMPOSITE_READ_NUMBER n129 (channel=1) : composite="Momelink Input" -> out=n129_out
+  inst COMPOSITE_READ_NUMBER n130 (channel=3) : composite="Momelink Input" -> out=n130_out
+  inst PROPERTY_DROPDOWN n141 (items=[Off=0, "Always On"=1, "Enable by B1"=2], name="PID Mode") : -> out=n141_out
+  inst THRESHOLD n142 (min=2, max=2) : value=n141_out -> out=n142_out
+  inst THRESHOLD n143 (min=1, max=1) : value=n141_out -> out=n143_out
+  inst AND n144 : a=n142_out, b=n146_out -> out=n144_out
+  inst OR n145 : a=n144_out, b=n155_out -> out=n145_out
+  inst COMPOSITE_READ_BOOLEAN n146 (channel=1) : composite="Momelink Input" -> out=n146_out
+  inst PID_ADVANCED n147 : active=n145_out, kd=kd_sel, ki=ki_sel, kp=kp_sel, pv=n107_out, setpoint=n96_out -> out=n147_out
+  inst PROPERTY_NUMBER n148 (value=0, n="P Gain") : -> out=n148_out
+  inst PROPERTY_NUMBER n149 (value=0, n="I Gain") : -> out=n149_out
+  inst PROPERTY_NUMBER n150 (value=0, n="D Gain") : -> out=n150_out
+  inst NOT n152 : a=n159_out -> out=n152_out
+  inst THRESHOLD n153 (min=0, max=0) : value=n96_out -> out=n153_out
+  inst PULSE n154 (mode="both") : a=n153_out -> out=n154_out
+  inst AND n155 : a=n143_out, b=n152_out -> out=n155_out
+  inst PROPERTY_NUMBER n157 (value=0.4, n="Clamp Size") : -> out=n157_out
+  inst FUNC_NUM_3 n158 (expression="clamp(x,-y,y)", p1=3.4028234663852886e+38, p2=3.4028234663852886e+38, p3=3.4028234663852886e+38) : x=n147_out, y=clamp_sel -> out="PID Output"
+  inst OR n159 : a=n154_out, b=n162_out -> out=n159_out
+  inst DELTA n160 : a=n107_out -> out=n160_out
+  inst ABS n161 : a=n160_out -> out=n161_out
+  inst GREATER_THAN n162 : a=n161_out, b=n163_value -> out=n162_out
+  inst CONST n163 (value=1) : -> value=n163_value
+  # PID の値は Inertia Composite の N5〜N8(P, I, D, Clamp Size)で受ける。N8 が 0(送っていない)なら 4 つともプロパティの値を使う
+  inst COMPOSITE_READ_NUMBER kp_read (channel=5) : composite="Inertia Composite" -> out=kp_in
+  inst COMPOSITE_READ_NUMBER ki_read (channel=6) : composite="Inertia Composite" -> out=ki_in
+  inst COMPOSITE_READ_NUMBER kd_read (channel=7) : composite="Inertia Composite" -> out=kd_in
+  inst COMPOSITE_READ_NUMBER clamp_read (channel=8) : composite="Inertia Composite" -> out=clamp_in
+  inst FUNC_NUM_3 kp_select (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=kp_in, y=n148_out, z=clamp_in -> out=kp_sel
+  inst FUNC_NUM_3 ki_select (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=ki_in, y=n149_out, z=clamp_in -> out=ki_sel
+  inst FUNC_NUM_3 kd_select (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=kd_in, y=n150_out, z=clamp_in -> out=kd_sel
+  inst FUNC_NUM_3 clamp_select (expression="x*clamp(z*1000,0,1)+y*(1-clamp(z*1000,0,1))") : x=clamp_in, y=n157_out, z=clamp_in -> out=clamp_sel
+  # Free Wheel Speed は空転・滑走を持たないので、車体の速度をそのまま出す。Brake と Rail Adhesion は結線だけのダミー
+  inst CONST brake_dummy (value=0) : -> value="Brake"
+  inst FUNC_NUM_1 free_wheel_speed (expression="x") : x=n107_out -> out="Free Wheel Speed"
+end
