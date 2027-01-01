@@ -9,7 +9,7 @@
       "occurrence": 1,
       "position": {
         "x": -4,
-        "y": 1.25
+        "y": 0
       }
     },
     {
@@ -18,7 +18,7 @@
       "occurrence": 1,
       "position": {
         "x": -4,
-        "y": -1
+        "y": -0.75
       }
     },
     {
@@ -27,7 +27,7 @@
       "occurrence": 1,
       "position": {
         "x": -4,
-        "y": -0.25
+        "y": 0.75
       }
     },
     {
@@ -36,7 +36,7 @@
       "occurrence": 1,
       "position": {
         "x": -4,
-        "y": 0.5
+        "y": 1.5
       }
     },
     {
@@ -45,7 +45,7 @@
       "occurrence": 1,
       "position": {
         "x": 4,
-        "y": -0.25
+        "y": -1.25
       }
     },
     {
@@ -54,7 +54,7 @@
       "occurrence": 1,
       "position": {
         "x": 4,
-        "y": 1.25
+        "y": -0.5
       }
     },
     {
@@ -63,7 +63,7 @@
       "occurrence": 1,
       "position": {
         "x": 4,
-        "y": -1
+        "y": 1.75
       }
     },
     {
@@ -72,7 +72,16 @@
       "occurrence": 1,
       "position": {
         "x": 4,
-        "y": 0.5
+        "y": 1
+      }
+    },
+    {
+      "name": "Wheel Speed",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 4,
+        "y": 0.25
       }
     }
   ],
@@ -82,63 +91,39 @@
       "type": "FUNC_NUM_3",
       "position": {
         "x": -1.5,
-        "y": 1.25
-      }
-    },
-    {
-      "id": "brake_coeff",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 1.5,
-        "y": -1.5
+        "y": 0.25
       }
     },
     {
       "id": "brake_command",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": 2.75,
-        "y": -1.5
+        "x": -1.5,
+        "y": -2.25
       }
     },
     {
       "id": "brake_decel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": -1.5,
-        "y": -1.75
-      }
-    },
-    {
-      "id": "brake_readhesion",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": 0,
-        "y": -2.75
-      }
-    },
-    {
-      "id": "braking_coeff",
-      "type": "FUNC_NUM_3",
-      "position": {
-        "x": 1.5,
-        "y": 1
+        "x": -2.75,
+        "y": -0.75
       }
     },
     {
       "id": "coeff_a_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 0,
-        "y": 3
+        "x": 1.5,
+        "y": -3
       }
     },
     {
       "id": "coeff_b_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 0,
-        "y": 2.25
+        "x": -2.75,
+        "y": 0.75
       }
     },
     {
@@ -146,7 +131,7 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 1.5,
-        "y": 2.25
+        "y": -2.25
       }
     },
     {
@@ -154,67 +139,27 @@
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": 1.5,
-        "y": 3
+        "y": -1.5
       }
     },
     {
-      "id": "drive_readhesion",
-      "type": "FUNC_NUM_8",
-      "position": {
-        "x": 0,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "motor_accel_read",
-      "type": "COMPOSITE_READ_NUMBER",
+      "id": "demand_total",
+      "type": "FUNC_NUM_3",
       "position": {
         "x": -1.5,
         "y": -1
       }
     },
     {
-      "id": "motor_command",
+      "id": "force_correction_calc",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": 2.75,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "readhesion_cut",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": -1.5,
-        "y": -0.25
-      }
-    },
-    {
-      "id": "readhesion_recover",
-      "type": "PROPERTY_NUMBER",
-      "position": {
-        "x": -1.5,
-        "y": 0.5
-      }
-    },
-    {
-      "id": "skid_state",
-      "type": "THRESHOLD",
-      "position": {
         "x": 1.5,
-        "y": -3
+        "y": -0.75
       }
     },
     {
-      "id": "slip_state",
-      "type": "THRESHOLD",
-      "position": {
-        "x": 1.5,
-        "y": -2.25
-      }
-    },
-    {
-      "id": "speed_read",
+      "id": "motor_accel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
         "x": -2.75,
@@ -222,11 +167,83 @@
       }
     },
     {
-      "id": "traction_coeff",
+      "id": "motor_command",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 2.75,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "skid_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 2.75,
+        "y": 2
+      }
+    },
+    {
+      "id": "slide_adhesion_ratio",
+      "type": "CONST",
+      "position": {
+        "x": -1.5,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "slide_half_speed",
+      "type": "CONST",
+      "position": {
+        "x": -1.5,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "slip_direction",
       "type": "FUNC_NUM_3",
       "position": {
         "x": 1.5,
-        "y": -0.25
+        "y": 1.75
+      }
+    },
+    {
+      "id": "slip_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 2.75,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "speed_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -2.75,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "wheel_response",
+      "type": "CONST",
+      "position": {
+        "x": -1.5,
+        "y": 3
+      }
+    },
+    {
+      "id": "wheel_slip",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "wheel_speed_calc",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.5,
+        "y": 3
       }
     }
   ],

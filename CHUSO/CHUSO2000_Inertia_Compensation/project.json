@@ -4,7 +4,7 @@
   "name": "CHUSO 2000 Inertia Compensation",
   "description": "Inertia compensation with simulated wheel slip and skid.",
   "width": 2,
-  "length": 4,
+  "length": 5,
   "icon": [
     "................",
     "................",
@@ -102,6 +102,16 @@
       "nodePosition": {
         "x": 0,
         "y": 3
+      }
+    },
+    {
+      "id": "Wheel Speed",
+      "type": "number_out",
+      "label": "Wheel Speed",
+      "description": "",
+      "nodePosition": {
+        "x": 1,
+        "y": 4
       }
     }
   ],

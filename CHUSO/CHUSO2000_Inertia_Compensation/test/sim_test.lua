@@ -12,15 +12,8 @@ local function check(name, ok, detail)
     if not ok then failed = failed + 1 end
 end
 
-local function new_sim(wet, p, q)
-    local graph = dofile(arg[1])
-    for _, node in ipairs(graph.nodes) do
-        if node.type == "PROPERTY_NUMBER" then
-            if p and node.attrs.n == "Readhesion Cut p" then node.attrs.value = p end
-            if q and node.attrs.n == "Readhesion Recover q" then node.attrs.value = q end
-        end
-    end
-    local sim = sim_mod.new(graph)
+local function new_sim(wet)
+    local sim = sim_mod.new(dofile(arg[1]))
     sim.mu = wet and 0.08 or 0.25
     return sim
 end
@@ -74,57 +67,50 @@ for _, c in ipairs({
     check(string.format("latency %s -> %s = 2 tick", c[4], c[1]), n == 2, tostring(n))
 end
 
--- 3. 湿潤で限界を超える要求は、空転と再粘着を繰り返す。抵抗の相殺は残る
-local function cycle(a, ab, v, flag)
-    local sim = new_sim(true)
-    local onsets, prev_low, min_m, max_m = 0, false, math.huge, -math.huge
-    local out_flag = false
-    for i = 1, 600 do
-        local out = step(sim, a, ab, v)
-        if i > 10 then
-            local value = (flag == "Slip") and out.Motor or out.Brake
-            min_m, max_m = math.min(min_m, value), math.max(max_m, value)
-            local low = value < ((flag == "Slip") and (A * a * 0.5 + K1 * v) or (B * ab / v * 0.5))
-            if low and not prev_low then onsets = onsets + 1 end
-            prev_low = low
-        end
-        out_flag = out_flag or out[flag]
-    end
-    return onsets, out_flag, min_m, max_m
-end
-local sim
-local n, f, lo, hi = cycle(1.0, 0, 10, "Slip")
-check("wet slip repeats", n >= 3 and f, string.format("%d times in 10 s, motor %.4f..%.4f", n, lo, hi))
-check("slip keeps resistance cancel", lo >= K1 * 10)
-n, f, lo, hi = cycle(0, 1.0, 10, "Skid")
-check("wet skid repeats", n >= 3 and f, string.format("%d times in 10 s, brake %.4f..%.4f", n, lo, hi))
-n, f = cycle(0.3, 0, 10, "Slip")
-check("wet, small demand does not slip", not f)
-
--- 4. p と q だけで性格が変わる
-sim = new_sim(true, 0.7, 0) -- 手動復帰: 要求を 0 にするまで戻らない
-local low = run(sim, 600, 1.0, 0, 10).Motor
-check("q=0 holds the cut", run(sim, 300, 1.0, 0, 10).Motor == low and run(sim, 1, 1.0, 0, 10).Slip)
-run(sim, 10, 0, 0, 10)
-check("q=0 recovers after demand returns to 0", not run(sim, 10, 0.3, 0, 10).Slip)
-sim = new_sim(true, 0.05, 0.02) -- 高性能: 限界の近くで細かく絞る
-run(sim, 60, 1.0, 0, 10)
-local worst, sum = math.huge, 0
-for _ = 1, 300 do
-    local accel = (run(sim, 1, 1.0, 0, 10).Motor - K1 * 10 - K2 * 100) / A
-    worst, sum = math.min(worst, accel), sum + accel
-end
+-- 3. 車輪の物理(車体の速度は 10 m/s に固定)
 local limit = 0.08 * 9.81 * 85 / (85 + 36)
-check("fast re-adhesion stays near the limit", worst > limit * 0.85 and sum / 300 < limit * 1.1,
-    string.format("limit %.3f, mean %.3f, min %.3f m/s2", limit, sum / 300, worst))
+local function force(out, v) return (out.Motor * (1 - out.Brake) - K1 * v - K2 * v * math.abs(v)) / A end
+local function ticks_until(sim, n, a, ab, v, done)
+    for i = 1, n do
+        if done(step(sim, a, ab, v)) then return i end
+    end
+end
+
+local sim = new_sim(true)
+local out = run(sim, 120, 0.3, 0, 10)
+check("small demand sticks", not out.Slip and out["Wheel Speed"] == 10)
+
+out = run(sim, 30, 1.0, 0, 10)
+local w30 = out["Wheel Speed"] - 10
+out = run(sim, 60, 1.0, 0, 10)
+local w90 = out["Wheel Speed"] - 10
+check("wheel keeps spinning up while demand exceeds adhesion", out.Slip and w90 > w30 and w30 > 0,
+    string.format("w %.2f -> %.2f m/s", w30, w90))
+check("transmitted force falls below the limit", force(out, 10) < limit * 0.85 and force(out, 10) > limit * 0.6,
+    string.format("force %.3f, limit %.3f", force(out, 10), limit))
+
+local n = ticks_until(sim, 600, 0, 0, 10, function(o) return not o.Slip end)
+check("re-adhesion takes time after demand is cut", n and n > 10, tostring(n) .. " tick")
+out = run(sim, 60, 0, 0, 10)
+check("after re-adhesion the commands are the plain formula", math.abs(out.Motor - expect(0, 0, 10)) < 1e-9)
+
+out = run(sim, 600, 0, 1.0, 10)
+check("heavy braking locks the wheel, not beyond", out.Skid and math.abs(out["Wheel Speed"]) < 1e-9,
+    string.format("wheel %.3f m/s", out["Wheel Speed"]))
+check("locked wheel releases when brake is cut", ticks_until(sim, 900, 0, 0, 10, function(o) return not o.Skid end) ~= nil)
+
 sim = new_sim(true)
-run(sim, 100, 5.0, 0, 10)
-local peak = 0
-for _ = 1, 300 do peak = math.max(peak, run(sim, 1, 5.0, 0, 10).Motor) end
-check("large demand is still cut far enough", run(sim, 1, 5.0, 0, 10).Slip, string.format("peak motor %.4f", peak))
+out = run(sim, 90, -1.0, 0, -10)
+check("reverse spins the same way", out.Slip and out["Wheel Speed"] < -10, string.format("wheel %.2f", out["Wheel Speed"]))
+
+sim = new_sim(true)
+out = run(sim, 120, 0, 1.0, 0)
+check("standing with brake does not spin", not out.Slip and not out.Skid and out.Motor == 0)
 
 sim = new_sim(false)
 sim.mu = 0
-check("unconnected adhesion (0) does not slip", not run(sim, 30, 1.0, 0, 10).Slip)
+out = run(sim, 60, 1.0, 0, 10)
+check("unconnected adhesion (0) leaves the commands alone",
+    not out.Slip and math.abs(out.Motor - expect(1.0, 0, 10)) < 1e-9)
 
 os.exit(failed == 0 and 0 or 1)

@@ -8,6 +8,7 @@ module main
   port out "Brake" : number
   port out "Slip" : boolean
   port out "Skid" : boolean
+  port out "Wheel Speed" : number
 
   # --- 入力 ---
   inst COMPOSITE_READ_NUMBER brake_decel_read (channel=1) : composite="Momelink Input" -> out=brake_decel
@@ -22,23 +23,23 @@ module main
   inst FUNC_NUM_3 adhesion_limit (expression="x*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
 
   # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
-  # 空転・滑走で変わるのは係数だけにして、指令の経路の段数を変えない。
-  inst FUNC_NUM_8 motor_command (expression="(a*max(x*sgn(y),0)*sgn(y)+b*min(x*sgn(y),0)*sgn(y)+c*y+d*y*abs(y))/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b_effective, a=coeff_a_traction, b=coeff_a_braking, c=coeff_k1, d=coeff_k2 -> out="Motor"
-  inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b_effective -> out="Brake"
+  # 滑っている間の力の差は force_correction として足す。粘着している間は 0。
+  inst FUNC_NUM_8 motor_command (expression="(a*(x+d)+b*y+c*y*abs(y))/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=coeff_k1, c=coeff_k2, d=force_correction -> out="Motor"
+  inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
-  # --- 加減速の係数だけを減らす。走行抵抗の相殺(k1, k2)は減らさない ---
-  inst FUNC_NUM_3 traction_coeff (expression="x*(1-y)") : x=coeff_a, y=drive_deficit -> out=coeff_a_traction
-  inst FUNC_NUM_3 braking_coeff (expression="x*(1-y)") : x=coeff_a, y=brake_deficit -> out=coeff_a_braking
-  inst FUNC_NUM_3 brake_coeff (expression="x*(1-y)") : x=coeff_b, y=brake_deficit -> out=coeff_b_effective
+  # --- 車輪とレールの物理。制御(再粘着の操作)はここでは行わない ---
+  #   粘着   μ(w) = 限界 × (r + (1 − r) × w0 ÷ (w0 + |w|))   w は車輪の周速 − 車体の速度 [m/s]
+  #   w ← w + h × (要求 − 伝わる力)   車輪は車体の進む向きと逆には回らない
+  inst CONST slide_adhesion_ratio (value=0.6) : -> value=ratio_r
+  inst CONST slide_half_speed (value=1) : -> value=speed_w0
+  inst CONST wheel_response (value=0.1667) : -> value=response_h
+  inst FUNC_NUM_3 demand_total (expression="x-z*clamp(y*2,-1,1)") : x=motor_accel, y=speed, z=brake_decel -> out=demand
+  inst FUNC_NUM_8 wheel_slip (expression="max((min(abs(y)*1000000,1)*max((y+c*(x-sgn(y)*z*(a+(1-a)*b/(b+abs(y)))))*sgn(y),0)*sgn(y)+(1-min(abs(y)*1000000,1))*c*sgn(x)*max(abs(x)-z,0))*clamp(z*100,0,1)*sgn(d),-abs(d))*sgn(d)") : x=demand, y=slip_speed, z=accel_limit, a=ratio_r, b=speed_w0, c=response_h, d=speed -> out=slip_speed
+  inst FUNC_NUM_8 force_correction_calc (expression="(min(abs(y)*1000000,1)*sgn(y)*z*(a+(1-a)*b/(b+abs(y)))+(1-min(abs(y)*1000000,1))*clamp(x,-z,z)-x)*clamp(z*100,0,1)") : x=demand, y=slip_speed, z=accel_limit, a=ratio_r, b=speed_w0 -> out=force_correction
 
-  # --- 空転・滑走と再粘着: 下げ幅 d を一つの式で決める(力行側と制動側で同じ形) ---
-  #   d = clamp(d + p × [超過] − q, 0, 1) × [要求あり]
-  #   超過: 減らした後の要求 × (1 − d) が限界を超えている(限界が 0 の間は判定しない)
-  #   p は超過の間に 1 tick で絞る量、q は 1 tick で戻す量。q = 0 なら要求が 0 になるまで戻らない
-  inst PROPERTY_NUMBER readhesion_cut (value=0.7, n="Readhesion Cut p") : -> out=readhesion_p
-  inst PROPERTY_NUMBER readhesion_recover (value=0.006, n="Readhesion Recover q") : -> out=readhesion_q
-  inst FUNC_NUM_8 drive_readhesion (expression="clamp(w+a*clamp((max(x*sgn(y),0)*(1-w)-z)*100000,0,1)*clamp(z*100,0,1)-b,0,1)*clamp(x*sgn(y)*100,0,1)") : x=motor_accel, y=speed, z=accel_limit, w=drive_deficit, a=readhesion_p, b=readhesion_q -> out=drive_deficit
-  inst FUNC_NUM_8 brake_readhesion (expression="clamp(w+a*clamp(((z-min(x*sgn(y),0))*(1-w)-c)*100000,0,1)*clamp(c*100,0,1)-b,0,1)*clamp((z-min(x*sgn(y),0))*100,0,1)") : x=motor_accel, y=speed, z=brake_decel, w=brake_deficit, a=readhesion_p, b=readhesion_q, c=accel_limit -> out=brake_deficit
-  inst THRESHOLD slip_state (min=0.001, max=1) : value=drive_deficit -> out="Slip"
-  inst THRESHOLD skid_state (min=0.001, max=1) : value=brake_deficit -> out="Skid"
+  # --- 出力: 車輪の速度換算値と、空転・滑走の状態 ---
+  inst FUNC_NUM_3 wheel_speed_calc (expression="x+y") : x=speed, y=slip_speed -> out="Wheel Speed"
+  inst FUNC_NUM_3 slip_direction (expression="x*sgn(y)") : x=slip_speed, y=speed -> out=slip_along
+  inst THRESHOLD slip_state (min=0.05, max=1000) : value=slip_along -> out="Slip"
+  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=slip_along -> out="Skid"
 end
