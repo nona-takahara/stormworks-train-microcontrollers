@@ -8,7 +8,7 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": -4.5,
+        "x": -5.25,
         "y": -0.75
       }
     },
@@ -17,7 +17,7 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": -4.5,
+        "x": -5.25,
         "y": 0
       }
     },
@@ -26,7 +26,7 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": -4.5,
+        "x": -5.25,
         "y": 1.5
       }
     },
@@ -35,7 +35,7 @@
       "direction": "in",
       "occurrence": 1,
       "position": {
-        "x": -4.5,
+        "x": -5.25,
         "y": 0.75
       }
     },
@@ -44,8 +44,8 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
-        "y": -1.5
+        "x": 5.25,
+        "y": 2.25
       }
     },
     {
@@ -53,7 +53,7 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
+        "x": 5.25,
         "y": 1.5
       }
     },
@@ -62,7 +62,7 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
+        "x": 5.25,
         "y": -0.75
       }
     },
@@ -71,8 +71,8 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
-        "y": 2.25
+        "x": 5.25,
+        "y": 0.75
       }
     },
     {
@@ -80,7 +80,7 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
+        "x": 5.25,
         "y": 0
       }
     },
@@ -89,8 +89,8 @@
       "direction": "out",
       "occurrence": 1,
       "position": {
-        "x": 4.75,
-        "y": 0.75
+        "x": 5.25,
+        "y": -1.5
       }
     }
   ],
@@ -99,39 +99,47 @@
       "id": "adhesion_limit",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": -2,
-        "y": 0.75
+        "x": -2.75,
+        "y": 3
       }
     },
     {
       "id": "brake_axles",
       "type": "PROPERTY_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": 1.5
+        "x": -4,
+        "y": 1
       }
     },
     {
       "id": "brake_command",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": -2,
-        "y": -3
+        "x": -1.5,
+        "y": 3.75
       }
     },
     {
       "id": "brake_decel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": -0.75
+        "x": -2.75,
+        "y": -1
+      }
+    },
+    {
+      "id": "brake_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2.75,
+        "y": 0.5
       }
     },
     {
       "id": "coeff_a_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.25,
+        "x": 2.75,
         "y": -1.75
       }
     },
@@ -139,23 +147,23 @@
       "id": "coeff_b_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": 0
+        "x": -2.75,
+        "y": -0.25
       }
     },
     {
       "id": "coeff_k1_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.25,
-        "y": -0.25
+        "x": 2.75,
+        "y": -1
       }
     },
     {
       "id": "coeff_k2_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": 2.25,
+        "x": 2.75,
         "y": 0.5
       }
     },
@@ -163,31 +171,47 @@
       "id": "drive_axles",
       "type": "PROPERTY_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": 0.75
+        "x": -4,
+        "y": -0.5
       }
     },
     {
       "id": "drive_demand",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": -2,
-        "y": -1.75
+        "x": -1.5,
+        "y": -2.5
       }
     },
     {
       "id": "drive_error",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": 1,
-        "y": -4.25
+        "x": 1.5,
+        "y": -3
+      }
+    },
+    {
+      "id": "drive_grip",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -1.5,
+        "y": -3.75
+      }
+    },
+    {
+      "id": "drive_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2.75,
+        "y": -2.25
       }
     },
     {
       "id": "drive_wheel_slip",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": -0.5,
+        "x": 0,
         "y": -1.75
       }
     },
@@ -195,39 +219,55 @@
       "id": "drive_wheel_speed",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": 1,
-        "y": 3.25
+        "x": 1.5,
+        "y": -4.25
       }
     },
     {
       "id": "force_correction_sum",
       "type": "ADD",
       "position": {
-        "x": 2.25,
-        "y": -1
+        "x": 2.75,
+        "y": -0.25
       }
     },
     {
       "id": "free_demand",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": -2,
-        "y": 2
+        "x": -1.5,
+        "y": 0
       }
     },
     {
       "id": "free_error",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": 1,
-        "y": -1.75
+        "x": 1.5,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "free_grip",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -1.5,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "free_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -2.75,
+        "y": 1.75
       }
     },
     {
       "id": "free_wheel_slip",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": -0.5,
+        "x": 0,
         "y": 0.75
       }
     },
@@ -235,7 +275,7 @@
       "id": "free_wheel_speed",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": 1,
+        "x": 1.5,
         "y": 4.5
       }
     },
@@ -243,15 +283,15 @@
       "id": "motor_accel_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": -1.5
+        "x": -2.75,
+        "y": -3
       }
     },
     {
       "id": "motor_command",
       "type": "FUNC_NUM_8",
       "position": {
-        "x": 3.5,
+        "x": 4,
         "y": -0.5
       }
     },
@@ -259,15 +299,15 @@
       "id": "skid_direction",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": 1,
-        "y": 2
+        "x": 1.5,
+        "y": 3.25
       }
     },
     {
       "id": "skid_state",
       "type": "THRESHOLD",
       "position": {
-        "x": 2.25,
+        "x": 2.75,
         "y": 2.25
       }
     },
@@ -275,15 +315,15 @@
       "id": "slip_direction",
       "type": "FUNC_NUM_3",
       "position": {
-        "x": 1,
-        "y": 0.75
+        "x": 1.5,
+        "y": 2
       }
     },
     {
       "id": "slip_state",
       "type": "THRESHOLD",
       "position": {
-        "x": 2.25,
+        "x": 2.75,
         "y": 1.5
       }
     },
@@ -291,8 +331,8 @@
       "id": "speed_read",
       "type": "COMPOSITE_READ_NUMBER",
       "position": {
-        "x": -3.25,
-        "y": 2.25
+        "x": -4,
+        "y": 0.25
       }
     }
   ],
