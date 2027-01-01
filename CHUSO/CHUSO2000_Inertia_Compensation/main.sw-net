@@ -9,6 +9,7 @@ module main
   port out "Slip" : boolean
   port out "Skid" : boolean
   port out "Wheel Speed" : number
+  port out "Free Wheel Speed" : number
 
   # --- 入力 ---
   inst COMPOSITE_READ_NUMBER brake_decel_read (channel=1) : composite="Momelink Input" -> out=brake_decel
@@ -27,19 +28,29 @@ module main
   inst FUNC_NUM_8 motor_command (expression="(a*(x+d)+b*y+c*y*abs(y))/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=coeff_k1, c=coeff_k2, d=force_correction -> out="Motor"
   inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
+  # --- 軸の構成(1両4軸)。駆動軸はすべて制動軸に含める ---
+  inst PROPERTY_NUMBER drive_axles (value=4, n="Drive Axles") : -> out=n_drive
+  inst PROPERTY_NUMBER brake_axles (value=4, n="Brake Axles") : -> out=n_brake
+
   # --- 車輪とレールの物理。制御(再粘着の操作)はここでは行わない ---
-  #   粘着   μ(w) = 限界 × (r + (1 − r) × w0 ÷ (w0 + |w|))   w は車輪の周速 − 車体の速度 [m/s]
-  #   w ← w + h × (要求 − 伝わる力)   車輪は車体の進む向きと逆には回らない
-  inst CONST slide_adhesion_ratio (value=0.6) : -> value=ratio_r
-  inst CONST slide_half_speed (value=1) : -> value=speed_w0
-  inst CONST wheel_response (value=0.1667) : -> value=response_h
-  inst FUNC_NUM_3 demand_total (expression="x-z*clamp(y*2,-1,1)") : x=motor_accel, y=speed, z=brake_decel -> out=demand
-  inst FUNC_NUM_8 wheel_slip (expression="max((min(abs(y)*1000000,1)*max((y+c*(x-sgn(y)*z*(a+(1-a)*b/(b+abs(y)))))*sgn(y),0)*sgn(y)+(1-min(abs(y)*1000000,1))*c*sgn(x)*max(abs(x)-z,0))*clamp(z*100,0,1)*sgn(d),-abs(d))*sgn(d)") : x=demand, y=slip_speed, z=accel_limit, a=ratio_r, b=speed_w0, c=response_h, d=speed -> out=slip_speed
-  inst FUNC_NUM_8 force_correction_calc (expression="(min(abs(y)*1000000,1)*sgn(y)*z*(a+(1-a)*b/(b+abs(y)))+(1-min(abs(y)*1000000,1))*clamp(x,-z,z)-x)*clamp(z*100,0,1)") : x=demand, y=slip_speed, z=accel_limit, a=ratio_r, b=speed_w0 -> out=force_correction
+  #   車輪は、駆動軸の組と、駆動しない制動軸の組の 2 つ。加減速は 1 軸あたりの負担(車両の加速度 × 4 ÷ 軸数)で比べる
+  #   粘着   μ(w) = 限界 × (0.6 + 0.4 × 1 ÷ (1 + |w|))   w は車輪の周速 − 車体の速度 [m/s]
+  #   w ← w + 0.1667 × (要求 − 伝わる力)   車輪は車体の進む向きと逆には回らない
+  inst FUNC_NUM_8 drive_demand (expression="(x*4/a-z*clamp(y*2,-1,1)*4/b)*clamp(a,0,1)") : x=motor_accel, y=speed, z=brake_decel, a=n_drive, b=n_brake -> out=demand_drive
+  inst FUNC_NUM_8 free_demand (expression="(0-z*clamp(y*2,-1,1)*4/b)*clamp(b-a,0,1)") : y=speed, z=brake_decel, a=n_drive, b=n_brake -> out=demand_free
+  inst FUNC_NUM_8 drive_wheel_slip (expression="max((min(abs(y)*1000000,1)*max((y+0.1667*(x-sgn(y)*z*(0.6+0.4/(1+abs(y)))))*sgn(y),0)*sgn(y)+(1-min(abs(y)*1000000,1))*0.1667*sgn(x)*max(abs(x)-z,0))*clamp(z*100,0,1)*sgn(a),-abs(a))*sgn(a)") : x=demand_drive, y=slip_drive, z=accel_limit, a=speed -> out=slip_drive
+  inst FUNC_NUM_8 free_wheel_slip (expression="max((min(abs(y)*1000000,1)*max((y+0.1667*(x-sgn(y)*z*(0.6+0.4/(1+abs(y)))))*sgn(y),0)*sgn(y)+(1-min(abs(y)*1000000,1))*0.1667*sgn(x)*max(abs(x)-z,0))*clamp(z*100,0,1)*sgn(a),-abs(a))*sgn(a)") : x=demand_free, y=slip_free, z=accel_limit, a=speed -> out=slip_free
+
+  # 力の差(伝わる力 − 要求)は、軸数の重みを付けて車両の加速度に戻す
+  inst FUNC_NUM_8 drive_error (expression="(min(abs(w)*1000000,1)*sgn(w)*a*(0.6+0.4/(1+abs(w)))+(1-min(abs(w)*1000000,1))*clamp((x*4/b-z*clamp(y*2,-1,1)*4/c),-a,a)-((x*4/b-z*clamp(y*2,-1,1)*4/c)))*b/4*clamp(a*100,0,1)") : x=motor_accel, y=speed, z=brake_decel, w=slip_drive, a=accel_limit, b=n_drive, c=n_brake -> out=error_drive
+  inst FUNC_NUM_8 free_error (expression="(min(abs(w)*1000000,1)*sgn(w)*a*(0.6+0.4/(1+abs(w)))+(1-min(abs(w)*1000000,1))*clamp((0-z*clamp(y*2,-1,1)*4/c),-a,a)-((0-z*clamp(y*2,-1,1)*4/c)))*(c-b)/4*clamp(a*100,0,1)") : y=speed, z=brake_decel, w=slip_free, a=accel_limit, b=n_drive, c=n_brake -> out=error_free
+  inst ADD force_correction_sum : a=error_drive, b=error_free -> out=force_correction
 
   # --- 出力: 車輪の速度換算値と、空転・滑走の状態 ---
-  inst FUNC_NUM_3 wheel_speed_calc (expression="x+y") : x=speed, y=slip_speed -> out="Wheel Speed"
-  inst FUNC_NUM_3 slip_direction (expression="x*sgn(y)") : x=slip_speed, y=speed -> out=slip_along
+  inst FUNC_NUM_3 drive_wheel_speed (expression="x+y") : x=speed, y=slip_drive -> out="Wheel Speed"
+  inst FUNC_NUM_3 free_wheel_speed (expression="x+y") : x=speed, y=slip_free -> out="Free Wheel Speed"
+  inst FUNC_NUM_3 slip_direction (expression="x*sgn(y)") : x=slip_drive, y=speed -> out=slip_along
+  inst FUNC_NUM_3 skid_direction (expression="min(x*sgn(y),z*sgn(y))") : x=slip_drive, y=speed, z=slip_free -> out=skid_along
   inst THRESHOLD slip_state (min=0.05, max=1000) : value=slip_along -> out="Slip"
-  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=slip_along -> out="Skid"
+  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=skid_along -> out="Skid"
 end

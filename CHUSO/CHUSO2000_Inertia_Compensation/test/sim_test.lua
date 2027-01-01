@@ -113,4 +113,40 @@ out = run(sim, 60, 1.0, 0, 10)
 check("unconnected adhesion (0) leaves the commands alone",
     not out.Slip and math.abs(out.Motor - expect(1.0, 0, 10)) < 1e-9)
 
+-- 4. 軸の構成。1 軸駆動 + 4 軸制動(気動車)
+local function axles(nd, nb, wet)
+    local s = new_sim(wet)
+    local graph = dofile(arg[1])
+    for _, node in ipairs(graph.nodes) do
+        if node.id == "drive_axles" then node.attrs.value = nd end
+        if node.id == "brake_axles" then node.attrs.value = nb end
+    end
+    s = sim_mod.new(graph)
+    s.mu = wet and 0.08 or 0.25
+    return s
+end
+
+sim = axles(4, 4, true)
+out = run(sim, 120, 0.3, 0, 10)
+check("4 driven axles: 0.3 m/s2 sticks", not out.Slip)
+sim = axles(1, 4, true)
+out = run(sim, 120, 0.3, 0, 10)
+check("1 driven axle: 0.3 m/s2 spins the drive wheel only",
+    out.Slip and out["Wheel Speed"] > 10.5 and out["Free Wheel Speed"] == 10,
+    string.format("drive %.2f free %.2f", out["Wheel Speed"], out["Free Wheel Speed"]))
+check("1 driven axle: only its share of adhesion is lost", force(out, 10) > limit / 4 * 0.6 and force(out, 10) < limit / 4,
+    string.format("force %.3f", force(out, 10)))
+sim = axles(1, 4, false)
+out = run(sim, 60, 0.3, 0, 10)
+check("1 driven axle, dry: plain formula", not out.Slip and math.abs(out.Motor - expect(0.3, 0, 10)) < 1e-9)
+sim = axles(1, 4, true)
+out = run(sim, 600, 0, 1.0, 10)
+check("heavy braking locks both wheel groups", out.Skid and out["Wheel Speed"] == 0 and out["Free Wheel Speed"] == 0,
+    string.format("drive %.2f free %.2f", out["Wheel Speed"], out["Free Wheel Speed"]))
+sim = axles(0, 4, true)
+out = run(sim, 120, 0.3, 0, 10)
+check("trailer car never spins", not out.Slip and out["Free Wheel Speed"] == 10)
+out = run(sim, 600, 0, 1.0, 10)
+check("trailer car can skid", out.Skid and out["Free Wheel Speed"] < 1)
+
 os.exit(failed == 0 and 0 or 1)

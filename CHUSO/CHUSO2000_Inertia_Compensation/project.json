@@ -113,6 +113,16 @@
         "x": 1,
         "y": 4
       }
+    },
+    {
+      "id": "Free Wheel Speed",
+      "type": "number_out",
+      "label": "Free Wheel Speed",
+      "description": "",
+      "nodePosition": {
+        "x": 0,
+        "y": 4
+      }
     }
   ],
   "submodule": {
