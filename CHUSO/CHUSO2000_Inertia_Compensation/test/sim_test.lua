@@ -49,7 +49,7 @@ for _, c in ipairs({ { 0.8, 0, 10 }, { 0, 0.9, 15 }, { -0.5, 0.4, 20 }, { -0.8, 
     local out = run(sim, 30, c[1], c[2], c[3])
     local m, b = expect(c[1], c[2], c[3])
     check(string.format("formula a=%g a_b=%g v=%g", c[1], c[2], c[3]),
-        math.abs(out.Motor - m) < 1e-9 and math.abs(out.Brake - b) < 1e-9 and not out.Slip and not out.Skid,
+        math.abs(out.Motor - m) < 1e-9 and math.abs(out.Brake - math.min(B * c[2] / math.max(math.abs(c[3]), 0.01), 1)) < 1e-9 and not out.Slip and not out.Skid,
         string.format("m=%.5f b=%.5f", out.Motor, out.Brake))
 end
 
@@ -178,7 +178,10 @@ check("additional data is relayed without the Momelink ID",
     front.n[15] == 0 and front.n[16] == 7 and front.b[16] == true and back.n[1] == 3 and back.n[15] == 0)
 
 -- 7. モーター指令は ±1 に収まる(停止間際は b が 1 をまたぐ)
+check("brake holds at standstill", run(new_sim(false), 30, 0, 1.0, 0).Brake == 1)
+check("no brake demand, no brake at standstill", run(new_sim(false), 30, 0, 0, 0).Brake == 0)
 sim = new_sim(false)
+sim.mu = 100 -- 粘着の限界に当てずに、指令の上限を見る
 check("motor command is clamped to 1", run(sim, 30, 100, 0, 10).Motor == 1)
 check("motor command is clamped to -1", run(sim, 30, -100, 0, 10).Motor == -1)
 for _, v in ipairs({ 0.501, 0.499 }) do

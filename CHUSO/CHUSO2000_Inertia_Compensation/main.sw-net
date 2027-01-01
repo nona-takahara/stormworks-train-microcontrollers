@@ -38,7 +38,8 @@ module main
   # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
   # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。指令全体は ±1 に収める。
   inst FUNC_NUM_8 motor_command (expression="clamp((a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y)),-1,1)") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
-  inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
+  # 停車中もブレーキが効くように、割る速度は 0.01 m/s を下限にし、指令は 1 を上限にする
+  inst FUNC_NUM_3 brake_command (expression="min(z*x/max(abs(y),0.01),1)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
   # --- 軸の構成(1両4軸)。車両ごとの値なので Inertia Composite で受ける。駆動軸はすべて制動軸に含める ---
   # N5〜N8 は Momelink-A の PID の値の場所で、このマイコンは読まない
