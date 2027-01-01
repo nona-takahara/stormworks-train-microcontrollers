@@ -177,4 +177,13 @@ local front, back = out["Momelink Line Front_2"], out["Momelink Line Back_2"]
 check("additional data is relayed without the Momelink ID",
     front.n[15] == 0 and front.n[16] == 7 and front.b[16] == true and back.n[1] == 3 and back.n[15] == 0)
 
+-- 7. モーター指令は ±1 に収まる(停止間際は b が 1 をまたぐ)
+sim = new_sim(false)
+check("motor command is clamped to 1", run(sim, 30, 100, 0, 10).Motor == 1)
+check("motor command is clamped to -1", run(sim, 30, -100, 0, 10).Motor == -1)
+for _, v in ipairs({ 0.501, 0.499 }) do
+    out = run(new_sim(false), 30, 0.5, 1.0, v)
+    check(string.format("near stop stays within 1 (v=%g)", v), math.abs(out.Motor) <= 1, string.format("m=%.3f", out.Motor))
+end
+
 os.exit(failed == 0 and 0 or 1)

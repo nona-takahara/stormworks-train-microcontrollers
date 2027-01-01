@@ -36,8 +36,8 @@ module main
   inst FUNC_NUM_3 adhesion_limit (expression="(x+(0.25-x)*(1-clamp(x*1000,0,1)))*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
 
   # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
-  # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。
-  inst FUNC_NUM_8 motor_command (expression="(a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y))") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
+  # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。指令全体は ±1 に収める。
+  inst FUNC_NUM_8 motor_command (expression="clamp((a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y)),-1,1)") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
   inst FUNC_NUM_3 brake_command (expression="z*x/abs(y)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
 
   # --- 軸の構成(1両4軸)。車両ごとの値なので Inertia Composite で受ける。駆動軸はすべて制動軸に含める ---
