@@ -97,11 +97,13 @@ flowchart TD
 
 連結線のチャンネルは、N15 = ID、N16 = 速度、N17 = 駆動の和、N18 = 抵抗の和、N19 = 質量の和、N20 = 心拍。
 
-次は式の形からの推定で、確かめていない `[unconfirmed]`。
+曲線抵抗と PID のリセットの意図は次のとおり。
 
-- `yaw_rate`(N11)と `pitch`(N15)という物理センサーのチャンネルの意味。
 - `curve_resist` の 7.84 は、曲線抵抗 800/R [kg/t] を m/s² にした係数。
-- `curve_resist_pool` と `curve_resist_smoothed` は、曲線抵抗の値の揺れをならすためのもの。
+- `curve_resist_pool` と `curve_resist_smoothed` は、滑らかでない Stormworks の線路に合わせ、抵抗を一点でなく広い区間で受けるためのもの。効果があるかは分かっていない。
+- 速度の飛びで PID を切るのは、壁などへの激突時にフィードバックを切るため。
+
+物理センサーの `yaw_rate`(N11)と `pitch`(N15)というチャンネルの意味は、式の形からの推定で、確かめていない `[unconfirmed]`。
 
 ## 検証
 
