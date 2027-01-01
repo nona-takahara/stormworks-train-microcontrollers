@@ -5,13 +5,27 @@ Momelink の加減速の指令から、モーターとブレーキの指令を�
 
 ## 入出力
 
-チャンネル番号とポート位置は、Momelink-A と Inertia Composite の現物がリポジトリにないための推定である `[unconfirmed]`。
+大きさは 5×2 で、基本配置は Momelink-A Advanced に合わせる(2027-01-01 時点の XML を Nona から受領して照合した)。
+チャンネル番号のうち、`Momelink Input` の N1、N2 と `Physics Input` の N9 は照合済み。`Inertia Composite` は推定である `[unconfirmed]`。
+
+| 位置 (x, z) | このマイコン | Momelink-A の同じ位置 |
+|---|---|---|
+| (3, 1) | `Momelink Input` | `Momelink Input` |
+| (4, 0) | `Physics Input (Z+ is front)` | `Physics Input (Z+ is front)` |
+| (4, 1) | `Motor` | `PID Output` |
+| (3, 0) | `Wheel Speed` | `Output / Target velocity [m/s]` |
+| (2, 1) | `Inertia Composite` | `Additional Data for Front`(composite 入力) |
+| (2, 0) | `Rail Adhesion` | `Additional Data for Back`(型が違うので配線はつながらない) |
+| (1, 1) | `Brake` | `Momelink Line Back`(composite 入力) |
+| (1, 0) | `Free Wheel Speed` | `Momelink Line Back`(composite 出力) |
+
+(0, 0) と (0, 1) は空き。Momelink-A の `Momelink Input` N3(質量の差)は読まない。
 
 | ポート | 型 | 内容 |
 |---|---|---|
 | `Momelink Input` | composite 入力 | N1 ブレーキ分の減速度 a_b [m/s²](0 以上)、N2 モーター分の加速度 a [m/s²](前が正) |
 | `Inertia Composite` | composite 入力 | N1 k2、N2 k1、N3 A、N4 B |
-| `Physics Sensor` | composite 入力 | N9 前後の速度 v [m/s] |
+| `Physics Input (Z+ is front)` | composite 入力 | N9 前後の速度 v [m/s] |
 | `Rail Adhesion` | number 入力 | 粘着係数 μ。湿度と雨から決める関数(これから設計)の出力。0(未接続)なら空転しない |
 | `Motor` / `Brake` | number 出力 | モーター指令 m / ブレーキ指令 b |
 | `Wheel Speed` | number 出力 | 駆動軸の車輪の速度換算値 v + w [m/s]。指令を出す側の検知と絞り込みに使う |

@@ -2,7 +2,7 @@
 module main
   port in "Momelink Input" : composite
   port in "Inertia Composite" : composite
-  port in "Physics Sensor" : composite
+  port in "Physics Input (Z+ is front)" : composite
   port in "Rail Adhesion" : number
   port out "Motor" : number
   port out "Brake" : number
@@ -16,7 +16,7 @@ module main
   inst COMPOSITE_READ_NUMBER coeff_k1_read (channel=2) : composite="Inertia Composite" -> out=coeff_k1
   inst COMPOSITE_READ_NUMBER coeff_a_read (channel=3) : composite="Inertia Composite" -> out=coeff_a
   inst COMPOSITE_READ_NUMBER coeff_b_read (channel=4) : composite="Inertia Composite" -> out=coeff_b
-  inst COMPOSITE_READ_NUMBER speed_read (channel=9) : composite="Physics Sensor" -> out=speed
+  inst COMPOSITE_READ_NUMBER speed_read (channel=9) : composite="Physics Input (Z+ is front)" -> out=speed
 
   # --- 粘着の限界 a_lim = μ × g × 85 / (85 + V[km/h])。μ は外の関数が天候から決める ---
   inst FUNC_NUM_3 adhesion_limit (expression="x*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit

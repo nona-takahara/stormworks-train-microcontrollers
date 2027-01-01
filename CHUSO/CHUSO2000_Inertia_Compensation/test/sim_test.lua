@@ -22,7 +22,7 @@ local function step(sim, a, ab, v)
     local out = sim:step({
         ["Momelink Input"] = { n = { ab, a }, b = {} },
         ["Inertia Composite"] = { n = { K2, K1, A, B }, b = {} },
-        ["Physics Sensor"] = { n = { [9] = v }, b = {} },
+        ["Physics Input (Z+ is front)"] = { n = { [9] = v }, b = {} },
         ["Rail Adhesion"] = sim.mu,
     })
     out.Slip, out.Skid = sim:signal("slipping"), sim:signal("skidding")

@@ -22,7 +22,7 @@
       }
     },
     {
-      "name": "Physics Sensor",
+      "name": "Physics Input (Z+ is front)",
       "direction": "in",
       "occurrence": 1,
       "position": {

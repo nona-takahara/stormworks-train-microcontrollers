@@ -3,8 +3,8 @@
   "sourceName": "CHUSO2000_Inertia_Compensation.xml",
   "name": "CHUSO 2000 Inertia Compensation",
   "description": "Inertia compensation with simulated wheel slip and skid.",
-  "width": 2,
-  "length": 5,
+  "width": 5,
+  "length": 2,
   "icon": [
     "................",
     "................",
@@ -30,8 +30,8 @@
       "label": "Momelink Input",
       "description": "",
       "nodePosition": {
-        "x": 0,
-        "y": 0
+        "x": 3,
+        "y": 1
       }
     },
     {
@@ -40,18 +40,18 @@
       "label": "Inertia Composite",
       "description": "",
       "nodePosition": {
-        "x": 0,
+        "x": 2,
         "y": 1
       }
     },
     {
-      "id": "Physics Sensor",
+      "id": "Physics Input (Z+ is front)",
       "type": "composite_in",
-      "label": "Physics Sensor",
+      "label": "Physics Input (Z+ is front)",
       "description": "",
       "nodePosition": {
-        "x": 0,
-        "y": 2
+        "x": 4,
+        "y": 0
       }
     },
     {
@@ -60,8 +60,8 @@
       "label": "Motor",
       "description": "",
       "nodePosition": {
-        "x": 1,
-        "y": 0
+        "x": 4,
+        "y": 1
       }
     },
     {
@@ -80,8 +80,8 @@
       "label": "Rail Adhesion",
       "description": "",
       "nodePosition": {
-        "x": 0,
-        "y": 3
+        "x": 2,
+        "y": 0
       }
     },
     {
@@ -90,8 +90,8 @@
       "label": "Wheel Speed",
       "description": "",
       "nodePosition": {
-        "x": 1,
-        "y": 4
+        "x": 3,
+        "y": 0
       }
     },
     {
@@ -100,8 +100,8 @@
       "label": "Free Wheel Speed",
       "description": "",
       "nodePosition": {
-        "x": 0,
-        "y": 4
+        "x": 1,
+        "y": 0
       }
     }
   ],
