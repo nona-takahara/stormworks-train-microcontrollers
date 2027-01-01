@@ -54,8 +54,8 @@
 
 - N1〜N4 の並びは、Inertia Composite マイコンの現物と照合していない `[unconfirmed]`。
 - N10 が 0(軸数を送っていない)なら、駆動軸数と制動軸数を 4 と 4 にする。付随車は N9 = 0、N10 = 4 を送る。
-- N5〜N8 は、同じコンポジットに Momelink-A の値を載せるための場所である。Momelink-A 側の読み取りは未対応。
-- リポジトリ内でこのコンポジットを読むのは、Traction Controller(N1〜N4)、`Rolling Stock Settings` として中継する Signal Gateway(B1、B2 を書き足す)、その先の Traction Controller(B1)と Cab Controller(B2)である。N5〜N10 を使うものはない。
+- N5〜N8 は、同じコンポジットに Momelink-A の値を載せるための場所である。[Momelink-A](../CHUSO2000_Momelink_A_Advanced/SPEC.md) が読む。
+- リポジトリ内でこのコンポジットを読むのは、Traction Controller(N1〜N4)、`Rolling Stock Settings` として中継する Signal Gateway(B1、B2 を書き足す)、その先の Traction Controller(B1)と Cab Controller(B2)である。N5〜N8 を使うのは Momelink-A だけで、N9、N10 を使うものはない。
 
 空転と滑走は出力ポートにせず、ツールチップ `Slip`(駆動軸)と `Skid`(どちらかの軸)に表示する。
 

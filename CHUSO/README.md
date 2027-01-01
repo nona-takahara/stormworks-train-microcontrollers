@@ -8,7 +8,8 @@
 - `CHUSO1800_Traction_Controller/`・`CHUSO1800_Traction_Controller_LuaCore/`
 - `CHUSO2000_Cab_Controller_V/`・`CHUSO2000_Cab_Display_IV/`・
   `CHUSO2000_Driver_Assistance_IV/`・`CHUSO2000_Traction_Controller/`・
-  `CHUSO2000_Onecar_Control/`・`CHUSO2000_Door_Min/`・`CHUSO2000_Signal_Gateway/`
+  `CHUSO2000_Onecar_Control/`・`CHUSO2000_Door_Min/`・`CHUSO2000_Signal_Gateway/`・
+  `CHUSO2000_Inertia_Compensation/`・`CHUSO2000_Momelink_A_Advanced/`
 
 ## ドキュメント
 
@@ -32,6 +33,8 @@
 | `CHUSO2000_Cab_Display_IV/` | [`SPEC.md`](./CHUSO2000_Cab_Display_IV/SPEC.md) |
 | `CHUSO2000_Driver_Assistance_IV/` | [`SPEC.md`](./CHUSO2000_Driver_Assistance_IV/SPEC.md) |
 | `CHUSO2000_Traction_Controller/` | [`SPEC.md`](./CHUSO2000_Traction_Controller/SPEC.md) |
+| `CHUSO2000_Inertia_Compensation/` | [`SPEC.md`](./CHUSO2000_Inertia_Compensation/SPEC.md) |
+| `CHUSO2000_Momelink_A_Advanced/` | [`SPEC.md`](./CHUSO2000_Momelink_A_Advanced/SPEC.md) |
 | `CHUSO2000_Onecar_Control/` | [`SPEC.md`](./CHUSO2000_Onecar_Control/SPEC.md) |
 | `CHUSO2000_Door_Min/` | [`SPEC.md`](./CHUSO2000_Door_Min/SPEC.md) |
 | `CHUSO2000_Signal_Gateway/` | [`README.md`](./CHUSO2000_Signal_Gateway/README.md) |
