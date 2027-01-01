@@ -18,7 +18,7 @@ Momelink の加減速の指令から、モーターとブレーキの指令を�
 | (0, 0)、(1, 0) | `Momelink Line Front` / `Back`(出力) | 同じ |
 | (0, 1)、(1, 1) | `Momelink Line Front` / `Back`(入力) | 同じ |
 | (2, 1)、(2, 0) | `Additional Data for Front` / `Back` | 同じ |
-| (2, 0)、(1, 1)、(1, 0) | `Rail Adhesion`、`Brake`、`Free Wheel Speed`(number) | composite のポートに重ねる |
+| (3, 1)、(4, 0)、(0, 0) | `Brake`、`Free Wheel Speed`、`Rail Adhesion`(number) | composite のポートに重ねる |
 
 付加データは、Momelink-A と同じく 1 段で前後の連結線へ中継する。Momelink の演算はしないので、N15(ID 1911)だけ 0 にする。
 N16〜20 と bool はそのまま通る。連結線の入力は読まない(位置を保つために置く)。

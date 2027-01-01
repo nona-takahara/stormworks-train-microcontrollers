@@ -70,7 +70,7 @@
       "label": "Brake",
       "description": "",
       "nodePosition": {
-        "x": 1,
+        "x": 3,
         "y": 1
       }
     },
@@ -80,7 +80,7 @@
       "label": "Rail Adhesion",
       "description": "",
       "nodePosition": {
-        "x": 2,
+        "x": 0,
         "y": 0
       }
     },
@@ -100,7 +100,7 @@
       "label": "Free Wheel Speed",
       "description": "",
       "nodePosition": {
-        "x": 1,
+        "x": 4,
         "y": 0
       }
     },
