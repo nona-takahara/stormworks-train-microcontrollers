@@ -1,0 +1,234 @@
+{
+  "formatVersion": "stormworks-sw-mcl-v1",
+  "sourceName": "/home/user/stormworks-train-microcontrollers/CHUSO/CHUSO2000_Inertia_Compensation/main.sw-net",
+  "moduleId": "main",
+  "ports": [
+    {
+      "name": "Inertia Composite",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -4,
+        "y": 1.25
+      }
+    },
+    {
+      "name": "Momelink Input",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -4,
+        "y": -1
+      }
+    },
+    {
+      "name": "Physics Sensor",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -4,
+        "y": -0.25
+      }
+    },
+    {
+      "name": "Rail Adhesion",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -4,
+        "y": 0.5
+      }
+    },
+    {
+      "name": "Brake",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 4,
+        "y": -0.25
+      }
+    },
+    {
+      "name": "Motor",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 4,
+        "y": 1.25
+      }
+    },
+    {
+      "name": "Skid",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 4,
+        "y": -1
+      }
+    },
+    {
+      "name": "Slip",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 4,
+        "y": 0.5
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "adhesion_limit",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": -1.5,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "brake_coeff",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.5,
+        "y": -1.5
+      }
+    },
+    {
+      "id": "brake_command",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.75,
+        "y": -1.5
+      }
+    },
+    {
+      "id": "brake_decel_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -1.5,
+        "y": -1.75
+      }
+    },
+    {
+      "id": "brake_readhesion",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0,
+        "y": -2.75
+      }
+    },
+    {
+      "id": "braking_coeff",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.5,
+        "y": 1
+      }
+    },
+    {
+      "id": "coeff_a_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 0,
+        "y": 3
+      }
+    },
+    {
+      "id": "coeff_b_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 0,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "coeff_k1_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 1.5,
+        "y": 2.25
+      }
+    },
+    {
+      "id": "coeff_k2_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 1.5,
+        "y": 3
+      }
+    },
+    {
+      "id": "drive_readhesion",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 0,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "motor_accel_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -1.5,
+        "y": -1
+      }
+    },
+    {
+      "id": "motor_command",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 2.75,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "readhesion_cut",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": -1.5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "readhesion_recover",
+      "type": "PROPERTY_NUMBER",
+      "position": {
+        "x": -1.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "skid_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 1.5,
+        "y": -3
+      }
+    },
+    {
+      "id": "slip_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 1.5,
+        "y": -2.25
+      }
+    },
+    {
+      "id": "speed_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -2.75,
+        "y": 0
+      }
+    },
+    {
+      "id": "traction_coeff",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.5,
+        "y": -0.25
+      }
+    }
+  ],
+  "warnings": []
+}
