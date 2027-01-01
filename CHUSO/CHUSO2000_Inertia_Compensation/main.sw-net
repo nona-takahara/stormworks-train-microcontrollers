@@ -9,6 +9,19 @@ module main
   port out "Wheel Speed" : number
   port out "Free Wheel Speed" : number
 
+  port in "Momelink Line Front" : composite
+  port in "Momelink Line Back" : composite
+  port out "Momelink Line Front_2" : composite
+  port out "Momelink Line Back_2" : composite
+  port in "Additional Data for Front" : composite
+  port in "Additional Data for Back" : composite
+
+  # --- 付加データの中継。Momelink-A と同じく 1 段で、付加データを前後の連結線へ出す ---
+  # Momelink の演算はしないので、ID(N15)だけ 0 にして、隣の車に Momelink の値がないことを示す。連結線の入力は読まない
+  inst CONST momelink_absent (value=0) : -> value=momelink_id
+  inst COMPOSITE_WRITE_NUMBER front_line_write (count=1, offset=15) : in1=momelink_id, inc="Additional Data for Front" -> out="Momelink Line Front_2"
+  inst COMPOSITE_WRITE_NUMBER back_line_write (count=1, offset=15) : in1=momelink_id, inc="Additional Data for Back" -> out="Momelink Line Back_2"
+
   # --- 入力 ---
   inst COMPOSITE_READ_NUMBER brake_decel_read (channel=1) : composite="Momelink Input" -> out=brake_decel
   inst COMPOSITE_READ_NUMBER motor_accel_read (channel=2) : composite="Momelink Input" -> out=motor_accel

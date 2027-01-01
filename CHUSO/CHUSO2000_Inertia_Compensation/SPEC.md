@@ -14,12 +14,16 @@ Momelink の加減速の指令から、モーターとブレーキの指令を�
 | (4, 0) | `Physics Input (Z+ is front)` | `Physics Input (Z+ is front)` |
 | (4, 1) | `Motor` | `PID Output` |
 | (3, 0) | `Wheel Speed` | `Output / Target velocity [m/s]` |
-| (2, 1) | `Inertia Composite` | `Additional Data for Front`(composite 入力) |
-| (2, 0) | `Rail Adhesion` | `Additional Data for Back`(型が違うので配線はつながらない) |
-| (1, 1) | `Brake` | `Momelink Line Back`(composite 入力) |
-| (1, 0) | `Free Wheel Speed` | `Momelink Line Back`(composite 出力) |
+| (4, 1) | `Inertia Composite` | 同じ種類のポートはない(number の `Motor` と重ねる) |
+| (0, 0)、(1, 0) | `Momelink Line Front` / `Back`(出力) | 同じ |
+| (0, 1)、(1, 1) | `Momelink Line Front` / `Back`(入力) | 同じ |
+| (2, 1)、(2, 0) | `Additional Data for Front` / `Back` | 同じ |
+| (2, 0)、(1, 1)、(1, 0) | `Rail Adhesion`、`Brake`、`Free Wheel Speed`(number) | composite のポートに重ねる |
 
-(0, 0) と (0, 1) は空き。Momelink-A の `Momelink Input` N3(質量の差)は読まない。
+付加データは、Momelink-A と同じく 1 段で前後の連結線へ中継する。Momelink の演算はしないので、N15(ID 1911)だけ 0 にする。
+N16〜20 と bool はそのまま通る。連結線の入力は読まない(位置を保つために置く)。
+
+Momelink-A の `Momelink Input` N3(質量の差)は読まない。
 
 | ポート | 型 | 内容 |
 |---|---|---|

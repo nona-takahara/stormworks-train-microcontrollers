@@ -40,7 +40,7 @@
       "label": "Inertia Composite",
       "description": "",
       "nodePosition": {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     },
@@ -101,6 +101,66 @@
       "description": "",
       "nodePosition": {
         "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "id": "Momelink Line Front",
+      "type": "composite_in",
+      "label": "Momelink Line Front",
+      "description": null,
+      "nodePosition": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "id": "Momelink Line Back",
+      "type": "composite_in",
+      "label": "Momelink Line Back",
+      "description": null,
+      "nodePosition": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "id": "Momelink Line Front_2",
+      "type": "composite_out",
+      "label": "Momelink Line Front",
+      "description": null,
+      "nodePosition": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Momelink Line Back_2",
+      "type": "composite_out",
+      "label": "Momelink Line Back",
+      "description": null,
+      "nodePosition": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "id": "Additional Data for Front",
+      "type": "composite_in",
+      "label": "Additional Data for Front",
+      "description": "Some channels will be overwritten with Momelink data.",
+      "nodePosition": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "id": "Additional Data for Back",
+      "type": "composite_in",
+      "label": "Additional Data for Back",
+      "description": "Some channels will be overwritten with Momelink data.",
+      "nodePosition": {
+        "x": 2,
         "y": 0
       }
     }

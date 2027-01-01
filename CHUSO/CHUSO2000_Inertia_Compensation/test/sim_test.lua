@@ -24,6 +24,9 @@ local function step(sim, a, ab, v)
         ["Inertia Composite"] = { n = { K2, K1, A, B }, b = {} },
         ["Physics Input (Z+ is front)"] = { n = { [9] = v }, b = {} },
         ["Rail Adhesion"] = sim.mu,
+        ["Momelink Line Front"] = { n = {}, b = {} }, ["Momelink Line Back"] = { n = {}, b = {} },
+        ["Additional Data for Front"] = { n = { [15] = 1911, [16] = 7 }, b = { [16] = true } },
+        ["Additional Data for Back"] = { n = { [1] = 3 }, b = {} },
     })
     out.Slip, out.Skid = sim:signal("slipping"), sim:signal("skidding")
     return out
@@ -166,5 +169,12 @@ for _, mu in ipairs({ 0.12, 0.08 }) do
             string.format("peak %.3f, limit %.3f", peak, lim * nd / 4))
     end
 end
+
+-- 6. 付加データは連結線へ 1 tick で中継し、Momelink の ID だけ消す
+sim = new_sim(false)
+out = step(sim, 0, 0, 0)
+local front, back = out["Momelink Line Front_2"], out["Momelink Line Back_2"]
+check("additional data is relayed without the Momelink ID",
+    front.n[15] == 0 and front.n[16] == 7 and front.b[16] == true and back.n[1] == 3 and back.n[15] == 0)
 
 os.exit(failed == 0 and 0 or 1)
