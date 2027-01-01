@@ -1,0 +1,456 @@
+{
+  "formatVersion": "stormworks-sw-mcl-v1",
+  "sourceName": "/home/user/stormworks-train-microcontrollers/CHUSO/CHUSO2000_Inertia_Compensation/main.sw-net",
+  "moduleId": "main",
+  "ports": [
+    {
+      "name": "Additional Data for Back",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -6.25,
+        "y": 0.25
+      }
+    },
+    {
+      "name": "Additional Data for Front",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -6.25,
+        "y": -0.5
+      }
+    },
+    {
+      "name": "Inertia Composite",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2.5,
+        "y": 1.5
+      }
+    },
+    {
+      "name": "Momelink Input",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2.5,
+        "y": -0.75
+      }
+    },
+    {
+      "name": "Momelink Line Back",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -7.75,
+        "y": 0.25
+      }
+    },
+    {
+      "name": "Momelink Line Front",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -9,
+        "y": 0.25
+      }
+    },
+    {
+      "name": "Physics Input (Z+ is front)",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2.5,
+        "y": 0
+      }
+    },
+    {
+      "name": "Rail Adhesion",
+      "direction": "in",
+      "occurrence": 1,
+      "position": {
+        "x": -2.5,
+        "y": 0.75
+      }
+    },
+    {
+      "name": "Brake",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 9.25,
+        "y": 0
+      }
+    },
+    {
+      "name": "Free Wheel Speed",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 9.25,
+        "y": 1.5
+      }
+    },
+    {
+      "name": "Momelink Line Back_2",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": -3.75,
+        "y": 0.75
+      }
+    },
+    {
+      "name": "Momelink Line Front_2",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": -3.75,
+        "y": 0
+      }
+    },
+    {
+      "name": "Motor",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 9.25,
+        "y": 0.75
+      }
+    },
+    {
+      "name": "Wheel Speed",
+      "direction": "out",
+      "occurrence": 1,
+      "position": {
+        "x": 9.25,
+        "y": -0.75
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "adhesion_limit",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.25,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "back_line_write",
+      "type": "COMPOSITE_WRITE_NUMBER",
+      "position": {
+        "x": -5,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "brake_axles",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "id": "brake_axles_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -1.25,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "brake_command",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.5,
+        "y": -5
+      }
+    },
+    {
+      "id": "brake_decel_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 1.25,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "brake_effective_calc",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.5,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "brake_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.25,
+        "y": 3
+      }
+    },
+    {
+      "id": "coeff_a_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 5.5,
+        "y": 0.75
+      }
+    },
+    {
+      "id": "coeff_b_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 1.25,
+        "y": -1
+      }
+    },
+    {
+      "id": "coeff_k1_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 5.5,
+        "y": 4
+      }
+    },
+    {
+      "id": "coeff_k2_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 5.5,
+        "y": 4.75
+      }
+    },
+    {
+      "id": "correction_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 5.5,
+        "y": 1.5
+      }
+    },
+    {
+      "id": "drive_axles",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 0,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "drive_axles_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": -1.25,
+        "y": 0
+      }
+    },
+    {
+      "id": "drive_demand",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 2.5,
+        "y": -3.75
+      }
+    },
+    {
+      "id": "drive_grip",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "drive_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.25,
+        "y": -3
+      }
+    },
+    {
+      "id": "drive_weight_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.5,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "drive_wheel_slip",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 4,
+        "y": -2.5
+      }
+    },
+    {
+      "id": "drive_wheel_speed",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 5.5,
+        "y": -5.5
+      }
+    },
+    {
+      "id": "free_demand",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 2.5,
+        "y": 5
+      }
+    },
+    {
+      "id": "free_grip",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 2.5,
+        "y": 2.5
+      }
+    },
+    {
+      "id": "free_share",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 1.25,
+        "y": 1.75
+      }
+    },
+    {
+      "id": "free_wheel_slip",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 4,
+        "y": 1.25
+      }
+    },
+    {
+      "id": "free_wheel_speed",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 5.5,
+        "y": 5.5
+      }
+    },
+    {
+      "id": "front_line_write",
+      "type": "COMPOSITE_WRITE_NUMBER",
+      "position": {
+        "x": -5,
+        "y": -0.25
+      }
+    },
+    {
+      "id": "limit_calc",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "id": "momelink_absent",
+      "type": "CONST",
+      "position": {
+        "x": -6.25,
+        "y": 1
+      }
+    },
+    {
+      "id": "motor_accel_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 1.25,
+        "y": -1.75
+      }
+    },
+    {
+      "id": "motor_command",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 8,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "offset_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 5.5,
+        "y": -1.75
+      }
+    },
+    {
+      "id": "resist_calc",
+      "type": "FUNC_NUM_8",
+      "position": {
+        "x": 6.75,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "skid_direction",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 5.5,
+        "y": -3
+      }
+    },
+    {
+      "id": "skid_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 6.75,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "skid_tooltip",
+      "type": "TOOLTIP_BOOLEAN",
+      "position": {
+        "x": 8,
+        "y": -0.5
+      }
+    },
+    {
+      "id": "slip_direction",
+      "type": "FUNC_NUM_3",
+      "position": {
+        "x": 5.5,
+        "y": -4.25
+      }
+    },
+    {
+      "id": "slip_state",
+      "type": "THRESHOLD",
+      "position": {
+        "x": 6.75,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "slip_tooltip",
+      "type": "TOOLTIP_BOOLEAN",
+      "position": {
+        "x": 8,
+        "y": -1.25
+      }
+    },
+    {
+      "id": "speed_read",
+      "type": "COMPOSITE_READ_NUMBER",
+      "position": {
+        "x": 0,
+        "y": -1
+      }
+    }
+  ],
+  "warnings": []
+}

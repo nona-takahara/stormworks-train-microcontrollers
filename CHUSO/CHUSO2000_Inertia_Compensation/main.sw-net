@@ -1,0 +1,89 @@
+# 慣性補完(空転・滑走の再現つき)。仕様は SPEC.md。
+module main
+  port in "Momelink Input" : composite
+  port in "Inertia Composite" : composite
+  port in "Physics Input (Z+ is front)" : composite
+  port in "Rail Adhesion" : number
+  port out "Motor" : number
+  port out "Brake" : number
+  port out "Wheel Speed" : number
+  port out "Free Wheel Speed" : number
+
+  port in "Momelink Line Front" : composite
+  port in "Momelink Line Back" : composite
+  port out "Momelink Line Front_2" : composite
+  port out "Momelink Line Back_2" : composite
+  port in "Additional Data for Front" : composite
+  port in "Additional Data for Back" : composite
+
+  # --- 付加データの中継。Momelink-A と同じく 1 段で、付加データを前後の連結線へ出す ---
+  # Momelink の演算はしないので、ID(N15)だけ 0 にして、隣の車に Momelink の値がないことを示す。連結線の入力は読まない
+  inst CONST momelink_absent (value=0) : -> value=momelink_id
+  inst COMPOSITE_WRITE_NUMBER front_line_write (count=1, offset=15) : in1=momelink_id, inc="Additional Data for Front" -> out="Momelink Line Front_2"
+  inst COMPOSITE_WRITE_NUMBER back_line_write (count=1, offset=15) : in1=momelink_id, inc="Additional Data for Back" -> out="Momelink Line Back_2"
+
+  # --- 入力 ---
+  inst COMPOSITE_READ_NUMBER brake_decel_read (channel=1) : composite="Momelink Input" -> out=brake_decel
+  inst COMPOSITE_READ_NUMBER motor_accel_read (channel=2) : composite="Momelink Input" -> out=motor_accel
+  inst COMPOSITE_READ_NUMBER coeff_k2_read (channel=1) : composite="Inertia Composite" -> out=coeff_k2
+  inst COMPOSITE_READ_NUMBER coeff_k1_read (channel=2) : composite="Inertia Composite" -> out=coeff_k1
+  inst COMPOSITE_READ_NUMBER coeff_a_read (channel=3) : composite="Inertia Composite" -> out=coeff_a
+  inst COMPOSITE_READ_NUMBER coeff_b_read (channel=4) : composite="Inertia Composite" -> out=coeff_b
+  inst COMPOSITE_READ_NUMBER speed_read (channel=9) : composite="Physics Input (Z+ is front)" -> out=speed
+
+  # --- 粘着の限界 a_lim = μ × g × 85 / (85 + V[km/h])。μ は外の関数が天候から決める ---
+  # μ が 0 以下(未接続を含む)なら、乾燥の 0.25 にする
+  inst FUNC_NUM_3 adhesion_limit (expression="(x+(0.25-x)*(1-clamp(x*1000,0,1)))*9.81*85/(85+3.6*abs(y))") : x="Rail Adhesion", y=speed -> out=accel_limit
+
+  # --- 指令の経路: 入力 → 読み取り(1 tick) → 指令(1 tick) の 2 tick。ここに段を足さない ---
+  # 指令の加速度は、車輪の状態から決まるずらし量と上限(後ろの節)を掛けてから式に入れる。走行抵抗と足し込み分は resist。指令全体は ±1 に収める。
+  inst FUNC_NUM_8 motor_command (expression="clamp((a*clamp(x+b,-c,c)+d)/(1-w*z/abs(y)),-1,1)") : x=motor_accel, y=speed, z=brake_decel, w=coeff_b, a=coeff_a, b=accel_offset, c=accel_max, d=resist -> out="Motor"
+  # 停車中もブレーキが効くように、割る速度は 0.01 m/s を下限にし、指令は 1 を上限にする
+  inst FUNC_NUM_3 brake_command (expression="min(z*x/max(abs(y),0.01),1)") : x=brake_decel, y=speed, z=coeff_b -> out="Brake"
+
+  # --- 軸の構成(1両4軸)。車両ごとの値なので Inertia Composite で受ける。駆動軸はすべて制動軸に含める ---
+  # N5〜N8 は Momelink-A の PID の値の場所で、このマイコンは読まない
+  # 制動軸数が 0(軸数を送っていない)なら、全軸駆動・全軸制動の 4 と 4 にする
+  inst COMPOSITE_READ_NUMBER drive_axles_read (channel=9) : composite="Inertia Composite" -> out=drive_axles_in
+  inst COMPOSITE_READ_NUMBER brake_axles_read (channel=10) : composite="Inertia Composite" -> out=brake_axles_in
+  inst FUNC_NUM_3 drive_axles (expression="x*clamp(y,0,1)+4*(1-clamp(y,0,1))") : x=drive_axles_in, y=brake_axles_in -> out=n_drive
+  inst FUNC_NUM_3 brake_axles (expression="x+4*(1-clamp(x,0,1))") : x=brake_axles_in -> out=n_brake
+
+  # --- 軸数から決まる比。走行中は変わらないので、遅延の経路の外で計算する ---
+  inst FUNC_NUM_3 drive_share (expression="4/x") : x=n_drive -> out=per_drive
+  inst FUNC_NUM_3 brake_share (expression="4/x") : x=n_brake -> out=per_brake
+  inst FUNC_NUM_3 drive_weight_share (expression="x/4") : x=n_drive -> out=drive_weight
+  inst FUNC_NUM_3 free_share (expression="clamp(y-x,0,4)/4") : x=n_drive, y=n_brake -> out=free_weight
+
+  # --- 車輪とレールの物理。制御(再粘着の操作)はここでは行わない ---
+  #   車輪は、駆動軸の組と、駆動しない制動軸の組の 2 つ。加減速は 1 軸あたりの負担(車両の加速度 × 4 ÷ 軸数)で比べる
+  #   粘着 μ(w) = 限界 × (0.6 + 0.4 ÷ (1 + |w|))   w は車輪の周速 − 車体の速度 [m/s]
+  #   力   F = clamp(要求 + 6w, −μ, μ)              6 = 1 tick で速度差をなくすのに要る力の換算
+  #   車輪 w ← w + (要求 − F) ÷ 6                   車輪は車体の進む向きと逆には回らない
+  inst FUNC_NUM_8 drive_demand (expression="(x*a-z*clamp(y*2,-1,1)*b)*clamp(a,0,1)") : x=motor_accel, y=speed, z=brake_decel, a=per_drive, b=per_brake -> out=demand_drive
+  inst FUNC_NUM_8 free_demand (expression="(0-z*clamp(y*2,-1,1)*b)*clamp(a,0,1)") : y=speed, z=brake_decel, a=free_weight, b=per_brake -> out=demand_free
+  inst FUNC_NUM_3 drive_grip (expression="x*(0.6+0.4/(1+abs(y)))") : x=accel_limit, y=slip_drive -> out=grip_drive
+  inst FUNC_NUM_3 free_grip (expression="x*(0.6+0.4/(1+abs(y)))") : x=accel_limit, y=slip_free -> out=grip_free
+  inst FUNC_NUM_8 drive_wheel_slip (expression="max((y+x/6-clamp(y+x/6,-z/6,z/6))*sgn(a),-abs(a))*sgn(a)*clamp(z*100,0,1)") : x=demand_drive, y=slip_drive, z=grip_drive, a=speed -> out=slip_drive
+  inst FUNC_NUM_8 free_wheel_slip (expression="max((y+x/6-clamp(y+x/6,-z/6,z/6))*sgn(a),-abs(a))*sgn(a)*clamp(z*100,0,1)") : x=demand_free, y=slip_free, z=grip_free, a=speed -> out=slip_free
+
+  # --- 指令の加速度に掛けるずらし量 s と上限 M、足し込み分 P。車輪の状態から決まる ---
+  #   車両の加速度(モーター分) = clamp(a + s, −M, M) + P   粘着している間は s + P = 0 で、a がそのまま出る
+  #   s と P は、ブレーキ分が同じ tick の値になるように、どちらもブロック 2 段で a_b から作る
+  #   起動直後で粘着の限界がまだ 0 のときは、範囲を広げて素通しする
+  inst FUNC_NUM_3 brake_effective_calc (expression="x*clamp(y*2,-1,1)") : x=brake_decel, y=speed -> out=brake_effective
+  inst FUNC_NUM_8 offset_calc (expression="6*x*y-z*y*w") : x=slip_drive, y=drive_weight, z=brake_effective, w=per_brake -> out=accel_offset
+  inst FUNC_NUM_3 limit_calc (expression="x*y+(1-clamp(x*100,0,1))*1000") : x=grip_drive, y=drive_weight -> out=accel_max
+  inst FUNC_NUM_8 correction_calc (expression="x*clamp(y*2,-1,1)+b*clamp(6*w-x*clamp(y*2,-1,1)*c,-d-1000+1000*clamp(d*100,0,1),d+1000-1000*clamp(d*100,0,1))") : x=brake_decel, y=speed, w=slip_free, b=free_weight, c=per_brake, d=grip_free -> out=correction
+  inst FUNC_NUM_8 resist_calc (expression="a*x+b*y+c*y*abs(y)") : x=correction, y=speed, a=coeff_a, b=coeff_k1, c=coeff_k2 -> out=resist
+
+  # --- 出力: 車輪の速度換算値と、空転・滑走の状態 ---
+  inst FUNC_NUM_3 drive_wheel_speed (expression="x+y") : x=speed, y=slip_drive -> out="Wheel Speed"
+  inst FUNC_NUM_3 free_wheel_speed (expression="x+y") : x=speed, y=slip_free -> out="Free Wheel Speed"
+  inst FUNC_NUM_3 slip_direction (expression="x*sgn(y)") : x=slip_drive, y=speed -> out=slip_along
+  inst FUNC_NUM_3 skid_direction (expression="min(x*sgn(y),z*sgn(y))") : x=slip_drive, y=speed, z=slip_free -> out=skid_along
+  inst THRESHOLD slip_state (min=0.05, max=1000) : value=slip_along -> out=slipping
+  inst THRESHOLD skid_state (min=-1000, max=-0.05) : value=skid_along -> out=skidding
+  inst TOOLTIP_BOOLEAN slip_tooltip (label="Slip", on_label="ON", off_label="-") : value=slipping ->
+  inst TOOLTIP_BOOLEAN skid_tooltip (label="Skid", on_label="ON", off_label="-") : value=skidding ->
+end

@@ -63,6 +63,7 @@ local PORT_KINDS = {
     PROPERTY_NUMBER = { inputs = {}, outputs = { out = "number" } },
     PROPERTY_DROPDOWN = { inputs = {}, outputs = { out = "number" } },
     COMPOSITE_READ_NUMBER = { inputs = { composite = "composite" }, outputs = { out = "number" } },
+    TOOLTIP_BOOLEAN = { inputs = { value = "boolean" }, outputs = {} },
     COMPOSITE_READ_BOOLEAN = { inputs = { composite = "composite" }, outputs = { out = "boolean" } },
     COMPOSITE_WRITE_NUMBER = {
         inputs = { inc = "composite" }, outputs = { out = "composite" },
@@ -314,6 +315,9 @@ end
 EVAL.CAPACITOR = function(node, ins, state) return { out = eval_capacitor(node, ins.enable, state) } end
 EVAL.BLINKER = function(node, ins, state) return { out = eval_blinker(node, ins.enable, state) } end
 EVAL.PULSE = function(node, ins, state) return { out = eval_pulse(node, ins.a, state) } end
+
+-- 表示だけのゲートで、出力はない。
+EVAL.TOOLTIP_BOOLEAN = function() return {} end
 
 EVAL.COMPOSITE_READ_NUMBER = function(node, ins)
     local ch = node.attrs.channel or 1

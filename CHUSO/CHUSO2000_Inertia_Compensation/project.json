@@ -1,0 +1,173 @@
+{
+  "formatVersion": "stormworks-project-json-v11",
+  "sourceName": "CHUSO2000_Inertia_Compensation.xml",
+  "name": "CHUSO 2000 Inertia Compensation",
+  "description": "Inertia compensation with simulated wheel slip and skid.",
+  "width": 5,
+  "length": 2,
+  "icon": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "nodes": [
+    {
+      "id": "Momelink Input",
+      "type": "composite_in",
+      "label": "Momelink Input",
+      "description": "",
+      "nodePosition": {
+        "x": 3,
+        "y": 1
+      }
+    },
+    {
+      "id": "Inertia Composite",
+      "type": "composite_in",
+      "label": "Inertia Composite",
+      "description": "",
+      "nodePosition": {
+        "x": 4,
+        "y": 1
+      }
+    },
+    {
+      "id": "Physics Input (Z+ is front)",
+      "type": "composite_in",
+      "label": "Physics Input (Z+ is front)",
+      "description": "",
+      "nodePosition": {
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "id": "Motor",
+      "type": "number_out",
+      "label": "Motor",
+      "description": "",
+      "nodePosition": {
+        "x": 4,
+        "y": 1
+      }
+    },
+    {
+      "id": "Brake",
+      "type": "number_out",
+      "label": "Brake",
+      "description": "",
+      "nodePosition": {
+        "x": 3,
+        "y": 1
+      }
+    },
+    {
+      "id": "Rail Adhesion",
+      "type": "number_in",
+      "label": "Rail Adhesion",
+      "description": "",
+      "nodePosition": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Wheel Speed",
+      "type": "number_out",
+      "label": "Wheel Speed",
+      "description": "",
+      "nodePosition": {
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "id": "Free Wheel Speed",
+      "type": "number_out",
+      "label": "Free Wheel Speed",
+      "description": "",
+      "nodePosition": {
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "id": "Momelink Line Front",
+      "type": "composite_in",
+      "label": "Momelink Line Front",
+      "description": null,
+      "nodePosition": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "id": "Momelink Line Back",
+      "type": "composite_in",
+      "label": "Momelink Line Back",
+      "description": null,
+      "nodePosition": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "id": "Momelink Line Front_2",
+      "type": "composite_out",
+      "label": "Momelink Line Front",
+      "description": null,
+      "nodePosition": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Momelink Line Back_2",
+      "type": "composite_out",
+      "label": "Momelink Line Back",
+      "description": null,
+      "nodePosition": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "id": "Additional Data for Front",
+      "type": "composite_in",
+      "label": "Additional Data for Front",
+      "description": "Some channels will be overwritten with Momelink data.",
+      "nodePosition": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "id": "Additional Data for Back",
+      "type": "composite_in",
+      "label": "Additional Data for Back",
+      "description": "Some channels will be overwritten with Momelink data.",
+      "nodePosition": {
+        "x": 2,
+        "y": 0
+      }
+    }
+  ],
+  "submodule": {
+    "name": "main",
+    "relativePath": "main.sw-net"
+  },
+  "warnings": []
+}
