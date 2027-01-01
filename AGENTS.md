@@ -118,6 +118,8 @@ Lua ならソースと生成物の回帰テスト、生成物ならサイズと�
 
 コマンドの引数は、`vehicles/` からの相対パス（例: `CHUSO2000/CHUSO2000_2001`）で、拡張子は省ける。
 
+`vehicle-scan` / `vehicle-swap` / `vehicle-install` は、複数の指定と `--all`（`vehicles/` の全ビークル）も受ける。`--all` では、`vehicle-swap` は対応表に `project` が一つも無いビークルを、`vehicle-install` は `vehicle-out/` に無いビークルを飛ばす。複数を処理するときは、1両が失敗しても残りを続け、最後に失敗を返す。`vehicle-swap` は対象の前回の出力を先に消すので、失敗したり飛ばされたりしたビークルの古い出力は設置されない。ゲーム側は平らなので、設置する中に同じファイル名があれば、`vehicle-install` は何も置かずに止まる。
+
 差し替えは二段に分けている。`vehicle-swap` は `vehicles/` を読み、結果を `vehicle-out/` に書き出すだけで、ゲーム側には触れない。中身を確かめてから、`vehicle-install` が `vehicle-out/` をゲーム側へ置く。
 
 この二つには、確認も `MICROCONTROLLER_APPROVAL.txt` も要らない。上書きの事故から戻れる手段を、承認ではなく `vehicle-install` が必ず取るバックアップで担保するためである。バックアップが取れなければ、`vehicle-install` は置き換えずに止まる。

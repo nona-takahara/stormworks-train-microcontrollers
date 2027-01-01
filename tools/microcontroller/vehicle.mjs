@@ -209,6 +209,99 @@ function requireVehiclesDir(config) {
     return config.vehiclesDir;
 }
 
+// vehicles/ 配下の全ビークル(*.xml)を、vehicles/ からの相対パス(拡張子なし)で列挙する。
+export function discoverVehicles(vehicleSourceDir, fsApi = fs) {
+    if (!fsApi.existsSync(vehicleSourceDir)) return [];
+    const found = [];
+    const visit = (directory, prefix) => {
+        for (const entry of fsApi.readdirSync(directory, { withFileTypes: true })) {
+            if (entry.isDirectory()) visit(path.join(directory, entry.name), `${prefix}${entry.name}/`);
+            else if (entry.name.endsWith(".xml")) found.push(`${prefix}${entry.name.slice(0, -".xml".length)}`);
+        }
+    };
+    visit(vehicleSourceDir, "");
+    return found.sort((a, b) => a.localeCompare(b));
+}
+
+// プロジェクトからのマイコン生成。一括のときに同じプロジェクトを何度も作り直さないよう、XMLを覚えておく。
+// 差し替えは値の注入で中身を書き換えるので、解析は呼ばれるたびにやり直す。
+function createGenerator(config, adapter, dependencies) {
+    const fsApi = dependencies.fs ?? fs;
+    const cache = new Map();
+    let projects;
+    return async (projectId) => {
+        if (!cache.has(projectId)) {
+            projects ??= (dependencies.discoverProjects ?? discoverProjectJsonProjects)(config.repoRoot);
+            const project = projects.find((candidate) => candidate.id === projectId);
+            if (!project) throw new Error(`Unknown project: ${projectId}`);
+            cache.set(projectId, await withGeneratedXml(config, project, adapter, dependencies,
+                (xml) => new Uint8Array(fsApi.readFileSync(xml))));
+        }
+        return parseMicrocontrollerXml(cache.get(projectId));
+    };
+}
+
+// ゲーム側は平らなので、系列が違っても同じファイル名のビークルは上書きし合う。
+// Windowsは大文字小文字を区別しないので、それも同じ名前とみなす。
+function assertUniqueFileNames(vehicles) {
+    const byName = new Map();
+    for (const vehicle of vehicles) {
+        const key = vehicle.fileName.toLowerCase();
+        if (byName.has(key)) {
+            throw new Error(`Vehicles share the file name in the game folder: ${byName.get(key)}, ${vehicle.id}`);
+        }
+        byName.set(key, vehicle.id);
+    }
+}
+
+// 複数のビークルを順に処理する。1両の失敗でほかを止めず、最後にまとめて失敗にする。
+// all のときは、まだ対象にできないビークル(対応表が未記入、書き出していない)を飛ばす。
+export async function runVehicleBatch(command, names, all, config, adapter, dependencies = {}) {
+    const fsApi = dependencies.fs ?? fs;
+    const log = dependencies.log ?? console.log;
+    const vehicles = (all ? discoverVehicles(config.vehicleSourceDir, fsApi) : names)
+        .map((name) => resolveVehicle(config, name));
+    if (vehicles.length === 0) throw new Error(`No vehicles in ${config.vehicleSourceDir}`);
+    const ids = vehicles.map((vehicle) => vehicle.id);
+    const repeated = ids.find((id, index) => ids.indexOf(id) !== index);
+    if (repeated) throw new Error(`Vehicle specified more than once: ${repeated}`);
+    if (command === "vehicle-install") {
+        requireVehiclesDir(config);
+        assertUniqueFileNames(all ? vehicles.filter((v) => fsApi.existsSync(v.out)) : vehicles);
+    }
+
+    const skipReason = (vehicle) => {
+        if (command === "vehicle-swap" && !readMap(vehicle.map, fsApi).some((entry) => entry.project)) {
+            return "no project in the map";
+        }
+        if (command === "vehicle-install" && !fsApi.existsSync(vehicle.out)) return "not in vehicle-out/";
+        return undefined;
+    };
+
+    const shared = { ...dependencies, generate: dependencies.generate ?? createGenerator(config, adapter, dependencies) };
+    const skipped = [];
+    const failed = [];
+    for (const vehicle of vehicles) {
+        log(`[${vehicle.id}] ${command}`);
+        try {
+            const reason = all ? skipReason(vehicle) : undefined;
+            if (reason) {
+                // 前回の出力が残ると、vehicle-install --all が古い内容を置いてしまう。
+                if (command === "vehicle-swap") fsApi.rmSync(vehicle.out, { force: true });
+                log(`  skip    ${reason}`);
+                skipped.push(vehicle.id);
+                continue;
+            }
+            await runVehicleCommand(command, vehicle.id, config, adapter, shared);
+        } catch (error) {
+            log(`  ERROR   ${error.message}`);
+            failed.push(vehicle.id);
+        }
+    }
+    log(`${command}: ${vehicles.length - skipped.length - failed.length} done, ${skipped.length} skipped, ${failed.length} failed`);
+    if (failed.length > 0) throw new Error(`${command} failed for: ${failed.join(", ")}`);
+}
+
 export async function runVehicleCommand(command, name, config, adapter, dependencies = {}) {
     const fsApi = dependencies.fs ?? fs;
     const log = dependencies.log ?? console.log;
@@ -224,17 +317,13 @@ export async function runVehicleCommand(command, name, config, adapter, dependen
     }
 
     if (command === "vehicle-swap") {
+        // 失敗したときに前回の出力が残ると、そのまま vehicle-install できてしまうので、先に消す。
+        fsApi.rmSync(vehicle.out, { force: true });
         const entries = readMap(vehicle.map, fsApi);
         if (entries.length === 0) throw new Error(`No entries in ${vehicle.map}; run vehicle-scan first`);
-        const projects = (dependencies.discoverProjects ?? discoverProjectJsonProjects)(config.repoRoot);
         // 差し替えの途中で失敗したとき、手元にも中途半端な出力を残さない。
         // 出力は全エントリの処理が成功した後で、一度に書く。
-        const generate = async (projectId) => {
-            const project = projects.find((candidate) => candidate.id === projectId);
-            if (!project) throw new Error(`Unknown project: ${projectId}`);
-            return withGeneratedXml(config, project, adapter, dependencies,
-                (xml) => parseMicrocontrollerXml(new Uint8Array(fsApi.readFileSync(xml))));
-        };
+        const generate = dependencies.generate ?? createGenerator(config, adapter, dependencies);
         const source = new Uint8Array(fsApi.readFileSync(vehicle.source));
         const { xml, reports, unlisted } = await swapVehicle(source, entries, generate);
         fsApi.mkdirSync(path.dirname(vehicle.out), { recursive: true });
